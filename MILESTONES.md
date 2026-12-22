@@ -16,6 +16,7 @@
 | 2026-12-22 16:57–16:59 | 同视频答案复用、人工分歧模拟、工作台和回放测试 | [第二轮报告](risk_uav/cost_v2/README.md) · [工作台](risk_uav/cost_v2/review_chains.html) · [成对统计](risk_uav/cost_v2/results/extended_paired.csv) · [压力测试](risk_uav/cost_v2/results/extended_stress.csv) |
 | 2026-12-22 17:00 | 第二轮实验和复核工作台归档 | [3e83f30 完整快照](https://github.com/rui52866/paper/tree/3e83f30ab9197dc49dec58a8ce8121442315ecea/risk_uav/cost_v2) · [下载该版本仓库](https://github.com/rui52866/paper/archive/3e83f30ab9197dc49dec58a8ce8121442315ecea.zip) · [下载轨迹链工作台](https://raw.githubusercontent.com/rui52866/paper/3e83f30ab9197dc49dec58a8ce8121442315ecea/risk_uav/cost_v2/review_chains.html) |
 | 2026-12-22 17:43–17:51 | 首次实际回答回放和风险诊断 | [研究工作日志](WORKLOG.md) · 原始答卷和图像保留在本地 |
+| 2026-12-22 20:09–20:11 | [首版工作日志 45718ab](https://github.com/rui52866/paper/commit/45718ab5d4b53e9230caef6f9d6f73462684590b)与本地回放测试 | [运行说明](risk_uav/cost_v2/REPLAY.md) · [后续实验方案](risk_uav/cost_v2/ENDPOINT_PLAN.md) |
 
 ## 从仓库根目录运行
 

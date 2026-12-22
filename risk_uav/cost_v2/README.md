@@ -4,6 +4,8 @@
 
 [复核工作台](review_chains.html)　[同一事件的成对比较](results/extended_paired.csv)　[逐事件台账](results/SORT30_d2_extended.csv.gz)　[模拟人工分歧](results/extended_stress.csv)　[回到第一轮](../REPORT.md)
 
+后续进展见 [工作日志](../../WORKLOG.md)。[本地回放实际回答](REPLAY.md) · [轨迹首尾证据实验方案](ENDPOINT_PLAN.md)
+
 ## 先看能省多少
 
 在 3,356 个 SORT 候选事件上，复用人工审核的扩展方案模拟需要 **2,692 次复核**，比旧版自适应等待少 313 次，比固定两帧少 167 次。这里用官方标注模拟人工回答。每检查一个断点都计费，包括决定一条链能否继续的首个断点，未找到可用候选同样计入人工。数据来自之前多次查看的 UAVDT 20 段视频，时间窗口和规则在探索后选取。尚无新视频、独立人工复核或真实计时的验证。
