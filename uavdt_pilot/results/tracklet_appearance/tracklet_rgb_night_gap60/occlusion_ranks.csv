@@ -1,0 +1,12 @@
+﻿sequence,after_track,method,alternatives,eligible,best_true_rank,top1,top1_before_track
+M1001,5043,endpoint,3,3,2,unknown,5018
+M1001,5043,bidirectional_motion,3,3,1,correct,5000
+M1001,5043,grounding_dino_hard,3,0,,deferred,
+M1001,5043,grounding_dino_soft,3,3,1,correct,5000
+M1001,5043,rgb_histogram_two_frames,3,3,2,unknown,5014
+M1001,5043,motion_rgb_histogram_two_frames,3,3,1,correct,5000
+M1001,5043,appearance_two_frames,3,3,1,correct,5000
+M1001,5043,motion_appearance_one_frame,3,3,1,correct,5000
+M1001,5043,motion_appearance_two_frames,3,3,1,correct,5000
+M1001,5043,motion_appearance_available_frames,3,3,1,correct,5000
+M1001,5043,motion_appearance_two_frames_and_semantic,3,3,1,correct,5000

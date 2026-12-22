@@ -1,0 +1,4 @@
+﻿weather,sequences,gt_boxes,det_missing,track_missing,both_missing,det_present_track_missing,det_missing_track_present,preserved,restart,wrong_target,mutual_swap,unresolved
+daylight,12,208452,33101,90784,32905,57879,196,0,3,0,0,6
+fog,3,90500,27563,65987,27533,38454,30,0,0,0,0,0
+night,5,41954,2176,8015,2158,5857,18,1,0,0,0,1

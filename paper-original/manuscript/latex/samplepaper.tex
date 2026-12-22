@@ -1,0 +1,295 @@
+\documentclass[runningheads]{llncs}
+
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{url}
+
+\begin{document}
+
+\title{A General Framework for Semi-Automatic Annotation Based on 3D-2D Geometry-Semantic Consistency for Embodied AI}
+\titlerunning{3D-2D Geometry-Semantic Consistency Annotation}
+
+\author{
+Wenhui Rui\inst{1}\orcidID{0009-0004-0174-3161} \and
+Jianyong Zheng\inst{1}\thanks{Corresponding author.} \and
+Zhifa Hu\inst{2} \and
+Yang Zheng\inst{1}
+}
+
+\authorrunning{W. Rui et al.}
+
+\institute{
+School of Future Technology, Shanghai University, Shanghai 200444, China\\
+\email{zhengjy@shu.edu.cn}
+\and
+School of Mechatronic Engineering and Automation, Shanghai University, Shanghai 200444, China
+}
+
+\maketitle
+
+\begin{abstract}
+Large-scale, high-fidelity multimodal perception data are essential for the rapid development of embodied AI systems. However, existing automated annotation pipelines still suffer from mismatches between 3D physical geometry and 2D visual semantics, which may lead to cross-modal spatial misalignment in generated annotations. To address this issue, this paper proposes a semi-automatic annotation framework based on 3D-2D geometry-semantic consistency. The framework establishes a homogeneous spatial mapping from 3D geometric proposals to 2D image regions, using projected geometric priors to constrain open-vocabulary semantic verification. In this way, geometric priors from 3D detectors and semantic cues from 2D vision foundation models can be integrated into a structured annotation pipeline.
+
+To alleviate proposal loss caused by missed detections during zero-shot semantic verification, this paper further introduces a soft refinement mechanism based on confidence recalibration. Preliminary experiments on the nuScenes-mini validation set indicate that strict geometry-semantic filtering can reduce the average orientation error of retained car proposals by 22.9\%, although it also introduces substantial proposal-retention loss. The soft refinement mechanism preserves candidate coverage by recalibrating confidence scores, making it more suitable for active review prioritization than direct geometric correction. This work mitigates geometry-semantic inconsistency in heterogeneous sensor annotation and provides a practical path toward low-cost, standardized, and scalable annotation pipelines for embodied AI.
+
+\keywords{Embodied AI \and 3D-2D Geometry-Semantic Consistency \and Semi-Automatic Annotation \and Cross-Modal Projection \and Vision Foundation Models \and nuScenes}
+\end{abstract}
+
+\section{Introduction}
+
+\subsection{Background and Motivation}
+
+The rapid development of embodied agents in fields such as autonomous driving and robotic control has significantly enhanced the ability of intelligent systems to perceive and interact with complex real-world environments \cite{duan2022survey}. In this process, 3D scene understanding and 2D image semantic parsing constitute the foundation of environmental perception \cite{bevfusion,pointpainting}, and both tasks rely heavily on large-scale and accurate multimodal annotations. As perception models grow larger and application scenarios become more diverse, the cost of acquiring high-quality annotated data has increased substantially, becoming a major bottleneck for rapid model development. In high-dimensional multi-sensor scenarios, purely manual annotation is costly and no longer efficient enough to support rapid algorithm iteration.
+
+\subsection{Limitations of Existing Methods}
+
+To reduce this data bottleneck, various automatic and semi-automatic annotation pipelines have been developed \cite{offboard}. Early low-cost pipelines aimed to reduce the dependence on expensive 3D ground-truth labels. For example, the 2D weakly supervised implicit rendering method VSRD \cite{vsrd}, due to the inherent ambiguity of 2D-to-3D projection, is prone to geometric distortion when handling occluded or textureless regions. As a result, it can only generate coarse 3D bounding boxes, which are insufficient for high-precision physical interaction tasks.
+
+To improve coarse geometric estimates, SLF \cite{slf} proposed a prompt-based refined training-free paradigm. This method only requires 2D points or bounding boxes as prior cues and fits the geometry and 6-DoF pose of the target in 3D space through gradient descent, improving the geometric accuracy of the target in 3D space. However, SLF highly depends on the accuracy of the initial 2D prompts and remains constrained by closed-set shape priors. When facing unseen long-tail obstacles in open-world autonomous driving scenarios, such as irregularly shaped vehicles or scattered objects, the system lacks cross-category semantic generalization and inference capabilities.
+
+To address closed-set limitations and improve semantic generalization, recent frameworks represented by OpenBox \cite{openbox} leverage 2D vision foundation models to associate image-level semantic cues with 3D point clouds. In this context, Grounding DINO \cite{groundingdino} provides a representative open-vocabulary detector for extracting category-aware 2D semantic evidence. However, because this paradigm is largely dominated by 2D semantic detections, it may produce inconsistent 2D-3D correspondences during zero-shot inference, leading to geometry-semantic conflicts and spatial misalignment.
+
+In summary, establishing reliable correspondence between 3D physical geometry and open-vocabulary 2D visual semantics remains an important problem in multimodal joint annotation. It should be emphasized that this work does not aim to design a new 3D detector or a new vision foundation model. Instead, it focuses on how existing 3D geometric detectors and 2D open-vocabulary models can be coupled through explicit spatial consistency constraints for semi-automatic annotation.
+
+Different from prior methods that mainly focus on generating 3D boxes from 2D prompts or improving 3D detection accuracy, this work focuses on the verification stage of semi-automatic annotation. The proposed framework does not simply concatenate a 3D detector and a 2D foundation model. Instead, it uses projected 3D physical priors to define image-space verification regions, converts cross-modal agreement into a geometry-semantic consistency score, and links this score to automatic acceptance, confidence recalibration, and active human review. This annotation-oriented decision process distinguishes the proposed framework from detection-oriented multimodal fusion pipelines.
+
+The main contributions of this work are summarized as follows:
+\begin{itemize}
+\item We formulate semi-automatic annotation as a 3D-2D geometry-semantic consistency verification problem, shifting the focus from independent detection outputs to annotation-oriented cross-modal agreement checking.
+\item We propose a projection-constrained semantic verification strategy, where 3D proposals serve as physical priors to restrict open-vocabulary 2D verification regions, reducing unconstrained semantic detections in the image plane.
+\item We design hard and soft refinement strategies for annotation decision making. Hard refinement accepts only highly consistent proposals, while soft refinement preserves uncertain candidates through confidence recalibration and routes them to active human review.
+\end{itemize}
+
+\section{A General Framework for Joint Annotation in Embodied AI}
+
+\subsection{Overall Architecture Design}
+
+The proposed framework aims to reduce geometry-semantic misalignment in multimodal perception data annotation. Given a set of 3D point clouds and synchronously collected 2D images from heterogeneous sensors, the goal is to produce consistent 3D bounding boxes with reliable geometric parameters and semantic labels.
+
+The pipeline consists of three modules: 3D geometric proposal generation, 2D semantic verification with projected spatial constraints, and cross-modal geometry-semantic consistency verification with soft refinement. This modular structure allows the 3D detector and the 2D vision foundation model to be updated independently, making the framework suitable for scalable annotation pipelines.
+
+A direct combination of 3D detectors and 2D foundation models is non-trivial because their outputs are defined in different spaces, have different confidence distributions, and may fail under different conditions. The proposed framework explicitly bridges this gap through calibrated projection, sparse spatial constraint generation, consistency scoring, and confidence recalibration. In engineering deployment, large-scale sensor data can be processed in batches. Samples with high geometry-semantic consistency can be accepted automatically, while uncertain or conflicting samples are sent to an active review queue for local verification and correction. This design reduces unnecessary manual intervention while retaining human supervision for difficult cases.
+
+\subsection{Cross-Modal Spatiotemporal Alignment and Motion Compensation}
+
+When an embodied agent collects multimodal data in a dynamic environment, there is often an inherent time difference $\Delta t$ in the sampling frequencies and trigger mechanisms of heterogeneous sensors. If spatial projection is performed directly, the displacement and rotational distortion caused by ego-vehicle motion may lead to severe geometric misalignment. Therefore, to establish a strict 3D-2D correspondence, the proposed framework first introduces a cross-modal homogeneous spatiotemporal projection model with motion compensation.
+
+Let any point in the point cloud space collected at time $t_1$ be represented in homogeneous coordinates as $P_{lidar}=(x,y,z,1)^T$; let the corresponding homogeneous coordinate on the image pixel plane collected at time $t_2$ be $p_{uv}=(u,v,1)^T$. Define $T^B_A \in \mathbb{R}^{4 \times 4}$ as the homogeneous transformation matrix from coordinate system $A$ to coordinate system $B$. To reduce the impact of $\Delta t$, the ego-vehicle pose at time $t_2$ is calculated using Spherical Linear Interpolation (Slerp). The complete perspective projection cascade equation from the LiDAR coordinate to the pixel plane is defined as:
+\begin{equation}
+p_{uv} \sim K \cdot T^{cam}_{ego}(t_2) \cdot T^{ego}_{global}(t_2) \cdot T^{global}_{ego}(t_1) \cdot T^{ego}_{lidar} \cdot P_{lidar}
+\end{equation}
+where $K \in \mathbb{R}^{3 \times 3}$ is the camera intrinsic matrix, and the operator $\sim$ represents scale equivalence in homogeneous coordinates. All transformation matrices follow the source-to-target convention, and the cascade maps LiDAR-frame points at timestamp $t_1$ to the camera frame at image timestamp $t_2$ before applying camera intrinsics. For simplicity, this projection process is denoted as the mapping function $\Pi_{proj}(\cdot)$ below.
+
+\subsection{Stage One: 3D Geometric Proposal Generation}
+
+The preprocessed 3D point cloud $P$ is input into an abstract 3D geometric proposal generator $F_{3D}$, which outputs a set of 3D spatial bounding volumes $B_{3D}$ with confidence scores. To ensure the generality of the pipeline, this generator can be flexibly instantiated as various 3D object detectors, such as voxel-based perception networks built on mature algorithm libraries \cite{voxelnet,pointpillars}. Each generated 3D proposal $B_i \in B_{3D}$ can be parameterized as:
+\begin{equation}
+B_i=(x_c,y_c,z_c,l,w,h,\theta,c,s)
+\end{equation}
+where $(x_c,y_c,z_c)$ represents the geometric center of the target in 3D space, and $l,w,h$ characterize the length, width, and height of the proposal box, respectively. $\theta$ is the yaw angle from the bird's-eye-view perspective, $c$ is the initial category label predicted by the generator, and $s$ is the detection confidence score of the proposal. The system sets an initial truncation threshold $\tau_{3d}$ and only retains geometric proposals that satisfy $s \geq \tau_{3d}$ for subsequent cross-modal verification.
+
+\subsection{Stage Two: Cross-Modal Sparse Spatial Constraint Generation and 2D Semantic Verification}
+
+To reduce unconstrained open-vocabulary inference in the 2D image plane, this stage projects 3D geometric priors into 2D sparse spatial constraints.
+
+\textbf{Center Point Projection.}
+First, the geometric center of the 3D proposal $C_{3D}=(x_c,y_c,z_c)^T$ is extracted. Using the spatiotemporal projection cascade equation $\Pi_{proj}(\cdot)$ derived in Section 2.2, it is mapped to the camera's 2D image plane to obtain the projected 2D target center $C_{2D}$:
+\begin{equation}
+C_{2D}=\Pi_{proj}(C_{3D})
+\end{equation}
+
+\textbf{Physical Envelope Box Projection.}
+The 8 physical corner points $\{V_k\}_{k=1}^{8}$ of $B_i$ are extracted in 3D space and projected onto the 2D image plane. The 2D circumscribed rectangular envelope $Box_{2D}$ is defined as the extremal envelope of all projected corner points in the $u$ and $v$ pixel coordinate directions:
+\begin{equation}
+Box_{2D}=
+\left[
+\min_k(u_k),\min_k(v_k),\max_k(u_k),\max_k(v_k)
+\right]
+\end{equation}
+
+To compensate for projection parallax and visual receptive-field deviation, a padded envelope $Box^{pad}_{2D}$ is further generated by expanding $Box_{2D}$ with the spatial tolerance $\tau_{pad}$ and clipping the result to the image boundary. Subsequently, the projected center and padded envelope are used as spatial constraints for the zero-shot vision foundation model $F_{VFM}$. In practice, the open-vocabulary detector is guided by text prompts, while the projected 2D envelope restricts the candidate image region for semantic verification. The model outputs a semantic validation box $B_{val}$:
+\begin{equation}
+B_{val}=F_{VFM}(I,c,Box^{pad}_{2D})
+\end{equation}
+
+\subsection{Stage Three: Cross-Modal Geometry-Semantic Consistency Verification and Active Review}
+
+To address missed detections and semantic ambiguity during zero-shot verification, the system uses the 2D open-vocabulary verifier $F_{VFM}$ to validate each projected 3D proposal within its corresponding image region. The proposal category $c$ is translated into explicit text prompts, and the verifier generates the semantic validation box $B_{val}$. The projected 2D envelope $Box^{pad}_{2D}$ is treated as the image-space geometric prior of the 3D proposal. We define the cross-modal spatial Intersection over Union as the core metric for geometry-semantic consistency:
+\begin{equation}
+IoU_{sync}=
+\frac{Area(Box^{pad}_{2D} \cap B_{val})}
+{Area(Box^{pad}_{2D} \cup B_{val})}
+\end{equation}
+
+Ideally, strict spatial consistency filtering, namely hard refinement, can retain proposals with stronger geometry-semantic agreement. However, because 2D vision foundation models may experience zero-shot missed detections when facing complex occlusions or sparse unstructured scenes, strict hard filtering may remove potentially valid 3D proposals and reduce candidate coverage. To alleviate this issue, this stage introduces a soft refinement mechanism as a fallback strategy for unmatched or uncertain proposals.
+
+Based on the quantitative results of $IoU_{sync}$, we design an active review branching function $Decision(B_i)$ containing a soft refinement strategy, and set a consistency judgment threshold $\tau_{iou}$:
+\begin{itemize}
+\item \textbf{Automatic Acceptance:} If $IoU_{sync} \geq \tau_{iou}$ and the cross-modal detection confidences are both high, the proposal is considered consistent in both 3D geometry and 2D semantics. This 3D proposal and its corresponding 2D semantic label can be accepted as high-confidence annotation data.
+\item \textbf{Soft Refinement and Active Review:} If $IoU_{sync}<\tau_{iou}$, the proposal is considered to involve a potential geometry-semantic conflict. Instead of directly discarding the sample, the system applies confidence decay to it: $s'=s \cdot \lambda$, where $\lambda$ is the soft refinement penalty factor. Meanwhile, the frame and its conflicting regions are routed to the active review queue. Only difficult samples are handed over to annotators for local verification and fine-tuning, thereby reducing the overall cost of manual review.
+\end{itemize}
+
+\section{Experiments and Analysis}
+
+\subsection{Framework Instantiation Details}
+
+To verify the feasibility of the proposed 3D-2D consistency semi-automatic annotation framework, we used the following engineering instantiation and parameter configurations:
+\begin{itemize}
+\item \textbf{3D Geometric Proposal Generator:} The experiment is based on the MMDetection3D framework \cite{mmdetection3d} and uses the CenterPoint model \cite{centerpoint} as the baseline for 3D proposal generation. This model takes voxel features as input and outputs initial 3D bounding boxes including translation, rotation, and size.
+\item \textbf{2D Semantic Verifier:} The 2D semantic verifier is instantiated as Grounding DINO, a zero-shot object detection foundation model based on the Swin-Transformer architecture. The detection text prompts are set to a unified vocabulary covering core dynamic obstacles in the environment, such as ``car, truck, bus, pedestrian, bicycle, motorcycle, traffic cone, barrier'', and the 2D detection confidence threshold is set to 0.35.
+\item \textbf{Cross-Modal Alignment Parameters:} During 3D-to-2D perspective projection, a spatial tolerance threshold of $\tau_{pad}=50$ pixels is introduced for the projected 2D envelope to compensate for the natural deviation between the 3D proposal center and the 2D visual receptive field.
+\item \textbf{Refinement Strategy Configuration:} In the soft refinement mode, the confidence penalty factor is set to $\lambda=0.1$, meaning that the final detection confidence of 3D proposals that fail the visual semantic consistency check is decayed to 10\% of the original score.
+\end{itemize}
+
+\subsection{Dataset and Evaluation Settings}
+
+The experiment was conducted on the nuScenes-mini validation set \cite{nuscenes}, a compact subset of the public nuScenes autonomous driving dataset. This validation set contains 81 urban scene samples and provides synchronized 32-beam LiDAR point clouds and six surround-view cameras with $1600 \times 900$ pixel images. Since the experiments are conducted on the nuScenes-mini validation set, the results are intended as a preliminary feasibility verification rather than a comprehensive evaluation of generalization.
+
+For evaluation, we report mean Average Precision (mAP), nuScenes Detection Score (NDS), mean Average Translation Error (mATE), and mean Average Orientation Error (mAOE). mAP and NDS measure detection performance, while mATE and mAOE reflect the geometric accuracy of generated annotation proposals. Lower mATE and mAOE values indicate better geometric accuracy.
+
+\subsection{Quantitative Results and Comparative Analysis}
+
+This section compares the system perception and annotation performance under three different strategies: the original baseline, the hard refinement mechanism, and the soft refinement mechanism. The core quantitative results are shown in Table \ref{tab:results}.
+
+\begin{table}
+\caption{3D object detection and geometric error performance of different refinement strategies on the nuScenes-mini validation set.}
+\label{tab:results}
+\centering
+\begin{tabular}{lccccc}
+\hline
+Experimental Scheme & mAP $\uparrow$ & NDS $\uparrow$ & Total Proposals & Car mATE $\downarrow$ & Car mAOE $\downarrow$ \\
+\hline
+Baseline (CenterPoint) & 0.5273 & 0.5456 & 11,715 & 0.194 & 0.192 \\
+Hard Refinement & 0.3284 & 0.4026 & 2,312 & 0.186 & 0.148 \\
+Soft Refinement & 0.4979 & 0.5261 & 11,715 & 0.228 & 0.223 \\
+\hline
+\end{tabular}
+\end{table}
+
+To further clarify the annotation-oriented role of the refinement strategies, we analyze proposal-level decision outcomes derived from the quantitative results. As shown in Table \ref{tab:decision}, hard refinement identifies 2,312 high-consistency proposals and directly discards 9,403 unmatched or inconsistent proposals, resulting in a retention rate of only 19.7\%. In contrast, soft refinement keeps the same 2,312 high-consistency proposals as reliable candidates, but sends the remaining 9,403 uncertain proposals to the active review queue after confidence recalibration rather than removing them. Therefore, soft refinement changes the role of consistency verification from binary rejection to review prioritization, which is more suitable for semi-automatic annotation scenarios where false rejection may increase manual correction costs.
+
+\begin{table}
+\caption{Proposal-level decision analysis derived from hard and soft refinement results on the nuScenes-mini validation set.}
+\label{tab:decision}
+\centering
+\begin{tabular}{lcccc}
+\hline
+Strategy & Original Proposals & High-Consistency Proposals & Remaining Proposals & Retention Rate \\
+\hline
+Hard Refinement & 11,715 & 2,312 & 9,403 discarded & 19.7\% \\
+Soft Refinement & 11,715 & 2,312 & 9,403 sent to review & 100.0\% \\
+\hline
+\end{tabular}
+\end{table}
+
+Since the current study is based on a compact validation subset, the proposal-level decision analysis is intended to explain the behavior of the annotation pipeline rather than to claim comprehensive generalization.
+
+\textbf{Geometric Quality of Retained Proposals under Hard Refinement Strategy.}
+After mandatory geometry-semantic consistency filtering, the total number of generated proposals decreases from 11,715 to 2,312, filtering out nearly 80\% of the candidate boxes. This explains the mAP drop from 0.5273 to 0.3284, which is primarily attributed to missed detections by the 2D foundation model during zero-shot inference. However, among the retained high-confidence proposals, the geometric accuracy improves. Taking the core category ``Car'' as an example, its average orientation error decreases from 0.192 to 0.148, corresponding to a 22.9\% reduction. This indicates that cross-modal consistency verification can reduce heading-angle ambiguity for retained proposals.
+
+\textbf{Performance Balance of Soft Refinement Strategy.}
+To address the proposal-retention loss caused by hard refinement, the soft refinement mechanism mainly serves as a recall-preserving confidence recalibration strategy. By applying confidence decay rather than directly removing unmatched boxes, the system preserves all 11,715 proposals and recovers the mAP and NDS to 0.4979 and 0.5261, respectively, which are close to the baseline results. However, the Car mATE and Car mAOE of soft refinement are not improved over the baseline. This indicates that soft refinement should not be interpreted as a direct geometric correction method. Instead, its main value lies in avoiding excessive false rejection caused by hard filtering and in ranking uncertain samples for active human review.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.98\textwidth]{experiment_result_1.png}
+\caption{Comparison of refinement strategies on the nuScenes-mini validation set. Subfigure (a) reports detection performance, where mAP and NDS are higher-is-better metrics. Subfigure (b) reports geometric errors for cars, where mATE and mAOE are lower-is-better metrics. Hard refinement improves the orientation accuracy of retained car proposals but causes severe proposal reduction, while soft refinement preserves candidate coverage through confidence recalibration.}
+\label{fig:quantitative}
+\end{figure}
+
+\subsection{Qualitative Visual Analysis}
+
+To further examine the working mechanism of the cross-modal interaction framework in real scenes, this paper presents qualitative visual results of the consistency verification process.
+
+Fig. \ref{fig:singleview} shows a single-view example of the proposed consistency verification. The projected 3D proposal provides a spatial region constraint on the image plane, while the open-vocabulary semantic verifier generates a validation box in the corresponding region. Their spatial overlap is then used to determine whether the 3D geometric prior and the 2D semantic response are consistent.
+
+As shown in Fig. \ref{fig:multiview}, the geometric priors generated by the underlying 3D detector are projected into the image plane as spatial constraints. The Grounding DINO verifier then generates semantic validation boxes under the corresponding text prompts. Through 3D-2D joint feature mapping and spatial overlap calculation, the system can identify false positive or inconsistent detections caused by point cloud sparsity, long-distance observation, or semantic ambiguity. This demonstrates the complementary relationship between 3D geometric priors and 2D image semantics in complex urban scenes.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.85\textwidth]{experiment_result_2.png}
+\caption{Visualization of cross-modal geometry-semantic consistency verification. The solid green lines represent the bounding box and center point of the 3D proposal projected onto 2D, while the dashed red lines represent the semantic validation box generated by Grounding DINO. By comparing their spatial overlap, the system can determine the annotation consistency.}
+\label{fig:singleview}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.95\textwidth]{experiment_result_3.png}\\[0.15cm]
+\includegraphics[width=0.95\textwidth]{experiment_result_4.png}\\[0.15cm]
+\includegraphics[width=0.95\textwidth]{experiment_result_5.png}
+\caption{Comparison of multimodal object detection in complex urban scenes. From top to bottom: (a) geometric prior boxes generated by the low-level 3D detector (green boxes), (b) 2D semantic validation boxes generated by Grounding DINO (red boxes), and (c) 3D-2D box-level projection consistency results.}
+\label{fig:multiview}
+\end{figure}
+
+\subsection{Failure Analysis and Robustness Discussion}
+
+In early strict consistency matching experiments, the system encountered an extreme case in which all samples were filtered out. Further analysis identified two main causes:
+\begin{enumerate}
+\item A natural projection parallax exists between the physical center of a LiDAR-based 3D annotation and the semantic center of the corresponding 2D visual region.
+\item A text-level mismatch exists between closed-set category labels containing underscores and the open-vocabulary outputs of the foundation model.
+\end{enumerate}
+
+These issues were mitigated by introducing dynamic spatial envelopes and fuzzy text matching into the consistency evaluation. This observation suggests that cross-modal consistency checking is sensitive to projection tolerance and category-name normalization. Therefore, spatial padding and text normalization are necessary engineering components for deploying the proposed framework in unstructured embodied AI environments.
+
+\section{Conclusion}
+
+Aiming at the mismatch between 3D geometry and 2D semantics in multimodal perception for embodied AI, this paper proposes a semi-automatic annotation framework based on cross-modal geometry-semantic consistency. By establishing a homogeneous spatial mapping, the framework projects 3D physical geometric priors into 2D image regions and uses them to constrain open-vocabulary semantic verification. This design enables the structured integration of physical priors and open-set semantics without requiring a new 3D detector or a new vision foundation model.
+
+Preliminary experiments on the nuScenes-mini validation set show that strict consistency filtering can improve the geometric quality of retained proposals, especially reducing the car orientation error from 0.192 to 0.148. However, hard refinement also leads to substantial proposal reduction and lower mAP/NDS. The proposed soft refinement mechanism alleviates this issue by recalibrating confidence scores instead of directly discarding unmatched proposals. The results indicate that soft refinement is more suitable for preserving candidate coverage and prioritizing active human review than for directly improving geometric errors.
+
+This work provides a practical step toward reducing geometry-semantic inconsistency and offers a standardized deployment path for automated data cleaning and cross-modal alignment. The current evaluation is limited to the nuScenes-mini validation set, so the results should be interpreted as preliminary feasibility evidence rather than comprehensive proof of generalization. Future work will evaluate the framework on the full nuScenes dataset and more diverse embodied perception benchmarks. In addition, continuous temporal information will be explored to construct a 4D joint annotation pipeline for more stable and coherent dynamic environment perception.
+
+\begin{credits}
+\subsubsection{\ackname}
+This research was supported by the laboratory of the Future Technology College, Shanghai University. The authors thank their supervisors for guidance during the experimental design and paper writing process.
+
+\subsubsection{\discintname}
+The authors declare no competing interests relevant to the content of this article.
+\end{credits}
+
+\begin{thebibliography}{13}
+
+\bibitem{duan2022survey}
+Duan, J., Yu, S., Tan, H.L., et al.: A survey of embodied AI: From simulators to research tasks. IEEE Transactions on Emerging Topics in Computational Intelligence 6(2), 230--244 (2022)
+
+\bibitem{bevfusion}
+Liu, Z., Tang, H., Amini, A., et al.: BEVFusion: Multi-task multi-sensor fusion with unified bird's-eye view representation. In: 2023 IEEE International Conference on Robotics and Automation (ICRA), pp. 2774--2781. IEEE (2023)
+
+\bibitem{pointpainting}
+Vora, S., Lang, A.H., Helou, B., et al.: PointPainting: Sequential fusion for 3D object detection. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), pp. 4604--4612 (2020)
+
+\bibitem{offboard}
+Qi, C.R., Yin, Z., Chen, Y., et al.: Offboard 3D object detection from point cloud sequences. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), pp. 6134--6144 (2021)
+
+\bibitem{vsrd}
+Liu, Z., Wang, Y., Qi, C.R., et al.: VSRD: Instance-aware volumetric silhouette rendering for weakly supervised 3D object detection. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), pp. 10214--10224 (2024)
+
+\bibitem{slf}
+Li, J., Chen, Y., Zhang, Z., et al.: Segment, Lift and Fit: Automatic 3D shape labeling from 2D prompts. In: European Conference on Computer Vision (ECCV). Springer Nature Switzerland, Cham (2024)
+
+\bibitem{openbox}
+Lee, I.J., Kim, M., Ryu, K., Musacchio, P., Park, J.: OpenBox: Annotate Any Bounding Boxes in 3D. arXiv preprint arXiv:2512.01352 (2025). Accepted by NeurIPS 2025. \url{https://doi.org/10.48550/arXiv.2512.01352}
+
+\bibitem{groundingdino}
+Liu, S., Zeng, Z., Ren, T., et al.: Grounding DINO: Marrying DINO with grounded pre-training for open-set object detection. arXiv preprint arXiv:2303.05499 (2023)
+
+\bibitem{voxelnet}
+Zhou, Y., Tuzel, O.: VoxelNet: End-to-end learning for point cloud based 3D object detection. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), pp. 4490--4499 (2018)
+
+\bibitem{pointpillars}
+Lang, A.H., Vora, S., Caesar, H., et al.: PointPillars: Fast encoders for object detection from point clouds. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), pp. 12697--12705 (2019)
+
+\bibitem{mmdetection3d}
+MMDetection3D Contributors: MMDetection3D: OpenMMLab next-generation platform for general 3D object detection. \url{https://github.com/open-mmlab/mmdetection3d} (2020)
+
+\bibitem{centerpoint}
+Yin, T., Zhou, X., Kr\"ahenb\"uhl, P.: Center-based 3D object detection and tracking. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), pp. 11784--11793 (2021)
+
+\bibitem{nuscenes}
+Caesar, H., Bankiti, V., Lang, A.H., et al.: nuScenes: A multimodal dataset for autonomous driving. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), pp. 11621--11631 (2020)
+
+\end{thebibliography}
+
+\end{document}

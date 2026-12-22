@@ -1,0 +1,5 @@
+﻿sequence,after_track,method,alternatives,eligible,best_true_rank,top1,top1_before_track
+M1001,5043,endpoint,4,4,3,unknown,5002
+M1001,5043,bidirectional_motion,4,4,1,correct,5000
+M1001,5043,public_detector_hard,4,4,1,correct,5000
+M1001,5043,public_detector_soft,4,4,1,correct,5000

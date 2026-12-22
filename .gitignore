@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+.DS_Store
+Thumbs.db
+/uavdt_pilot/data/official_toolkit/
+/uavdt_pilot/data/*.zip
+/uavdt_pilot/data/grounding_dino_tiny/
+/uavdt_pilot/data/rgb_smoke/M*/
+/uavdt_pilot/data/rgb_long_gap/M*/
+/uavdt_pilot/data/modern_tracker/ultralytics_config/
+*.safetensors
+*.pth
+*.pt
+*.ckpt

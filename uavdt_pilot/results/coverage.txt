@@ -1,0 +1,4 @@
+IoU: 0.5
+Official test sequences: 20
+Analyzed: 20
+Missing: (none)

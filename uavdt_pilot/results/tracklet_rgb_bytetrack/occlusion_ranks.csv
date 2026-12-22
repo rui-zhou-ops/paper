@@ -1,0 +1,13 @@
+﻿sequence,after_track,method,alternatives,eligible,best_true_rank,top1,top1_before_track
+M1303,55,endpoint,2,2,1,correct,6
+M1303,55,bidirectional_motion,2,2,1,correct,6
+M1303,55,public_detector_hard,2,2,1,correct,6
+M1303,55,public_detector_soft,2,2,1,correct,6
+M1303,60,endpoint,3,3,1,correct,10
+M1303,60,bidirectional_motion,3,3,1,correct,10
+M1303,60,public_detector_hard,3,3,1,correct,10
+M1303,60,public_detector_soft,3,3,1,correct,10
+M1303,62,endpoint,3,3,2,wrong,10
+M1303,62,bidirectional_motion,3,3,1,correct,29
+M1303,62,public_detector_hard,3,3,1,correct,29
+M1303,62,public_detector_soft,3,3,1,correct,29

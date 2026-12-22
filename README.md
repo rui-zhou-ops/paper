@@ -1,0 +1,14 @@
+# 车辆标注与无人机轨迹复接研究资料
+
+这个仓库归档了 ICSI 2026 小论文相关资料，以及在 UAVDT 上开展的无人机车辆轨迹复接预实验。
+
+| 内容 | 入口 |
+| --- | --- |
+| 小论文 | [Word、PDF、Camera-ready 和 LaTeX 源稿](paper-original/manuscript/) |
+| 汇报与图表 | [汇报 PPT、讲稿和逐页解读](paper-original/presentation/) · [原始制图 PDF](paper-original/figures/) |
+| 原小论文代码 | [CenterPoint 自定义推理脚本及依赖](paper-original/README.md) |
+| UAVDT 实验 | [错误归因](uavdt_pilot/README.md) · [轨迹复接和外观实验报告](uavdt_pilot/TRACKLET_PILOT.md) · [逐事件与分组结果](uavdt_pilot/results/) |
+| 复现 | [输入获取、帧清单和运行命令](uavdt_pilot/REPRODUCE.md) |
+| 新论文 | [预实验结论、待做实验和期刊评估](RESEARCH_NOTES.md) |
+
+UAVDT 与 nuScenes 原始数据、模型权重和缓存通过复现说明中的来源获取。结果目录保存研究产生的逐候选 CSV、汇总表和 ByteTrack 预测。原始数据的使用条件见 [UAVDT](https://sites.google.com/view/grli-uavdt) 和 [nuScenes](https://www.nuscenes.org/terms-of-use)。
