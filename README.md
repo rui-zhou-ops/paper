@@ -14,6 +14,7 @@
 | 新论文 | [预实验结论、待做实验和期刊评估](RESEARCH_NOTES.md) |
 | 风险感知轨迹标注 | [时间线与版本入口](MILESTONES.md) · [研究报告](risk_uav/REPORT.md) · [复现代码](risk_uav/README.md) · [复核工具](risk_uav/UAVDT_review_online.html) |
 | 人工标注成本 | [第二轮实验](risk_uav/cost_v2/README.md) · [轨迹链工作台](risk_uav/cost_v2/review_chains.html) · [成对比较](risk_uav/cost_v2/results/extended_paired.csv) |
+| 实际回答与独立盲查 | [本地回放](risk_uav/cost_v2/REPLAY.md) · [端点实验结果](risk_uav/cost_v2/ENDPOINT_RESULTS.md) · [抽样和停止规则](risk_uav/cost_v2/AUDIT_PLAN.md) |
 | Mathematics 投稿 | [LaTeX 写作骨架、编译和打包说明](submission/mathematics/README.md) |
 
 UAVDT 与 nuScenes 原始数据、模型权重和缓存通过复现说明中的来源获取。结果目录保存研究产生的逐候选 CSV、汇总表和 ByteTrack 预测。原始数据的使用条件见 [UAVDT](https://sites.google.com/view/grli-uavdt) 和 [nuScenes](https://www.nuscenes.org/terms-of-use)。

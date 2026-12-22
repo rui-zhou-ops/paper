@@ -4,7 +4,7 @@
 
 [复核工作台](review_chains.html)　[同一事件的成对比较](results/extended_paired.csv)　[逐事件台账](results/SORT30_d2_extended.csv.gz)　[模拟人工分歧](results/extended_stress.csv)　[回到第一轮](../REPORT.md)
 
-后续进展见 [工作日志](../../WORKLOG.md)。[本地回放实际回答](REPLAY.md) · [轨迹首尾证据实验方案](ENDPOINT_PLAN.md)
+后续进展见 [工作日志](../../WORKLOG.md)。[本地回放实际回答](REPLAY.md) · [轨迹首尾证据实验方案](ENDPOINT_PLAN.md) · [实验结果](ENDPOINT_RESULTS.md) · [随机盲查](AUDIT_PLAN.md)
 
 ## 先看能省多少
 

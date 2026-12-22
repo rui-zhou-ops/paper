@@ -25,3 +25,8 @@ followup.html
 /UAVDT_review.html
 /.ruff_cache/
 **/.ruff_cache/
+audit_manifest.json
+blind-*.html
+blind-*.csv
+UAVDT-review-*.zip
+endpoint_replay_*.csv

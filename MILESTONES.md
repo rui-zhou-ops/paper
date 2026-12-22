@@ -17,6 +17,8 @@
 | 2026-12-22 17:00 | 第二轮实验和复核工作台归档 | [3e83f30 完整快照](https://github.com/rui52866/paper/tree/3e83f30ab9197dc49dec58a8ce8121442315ecea/risk_uav/cost_v2) · [下载该版本仓库](https://github.com/rui52866/paper/archive/3e83f30ab9197dc49dec58a8ce8121442315ecea.zip) · [下载轨迹链工作台](https://raw.githubusercontent.com/rui52866/paper/3e83f30ab9197dc49dec58a8ce8121442315ecea/risk_uav/cost_v2/review_chains.html) |
 | 2026-12-22 17:43–17:51 | 首次实际回答回放和风险诊断 | [研究工作日志](WORKLOG.md) · 原始答卷和图像保留在本地 |
 | 2026-12-22 20:09–20:11 | [首版工作日志 45718ab](https://github.com/rui52866/paper/commit/45718ab5d4b53e9230caef6f9d6f73462684590b)与本地回放测试 | [运行说明](risk_uav/cost_v2/REPLAY.md) · [后续实验方案](risk_uav/cost_v2/ENDPOINT_PLAN.md) |
+| 2026-12-22 20:12–20:14 | [端点方案 d624235](https://github.com/rui52866/paper/commit/d6242356bc850407b34f497f6771862825f9a636)与负结果 | [实验结论与命令](risk_uav/cost_v2/ENDPOINT_RESULTS.md) · [五折分数](risk_uav/cost_v2/results/endpoint_scores.csv) |
+| 2026-12-22 20:15–20:18 | [盲查方案 0536e5b](https://github.com/rui52866/paper/commit/0536e5be4ba151d59e11f7914e71a1f251e60f8c)与离线测试 | [随机抽查](risk_uav/cost_v2/blind_audit.py) · [工作日志与接续说明](WORKLOG.md) |
 
 ## 从仓库根目录运行
 
