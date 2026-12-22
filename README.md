@@ -2,6 +2,8 @@
 
 这个仓库归档了 ICSI 2026 小论文相关资料，以及在 UAVDT 上开展的无人机车辆轨迹复接预实验。
 
+**接续研究请先读 [工作日志](WORKLOG.md)**，再查 [时间线与固定版本](MILESTONES.md)。
+
 | 内容 | 入口 |
 | --- | --- |
 | 小论文 | [Word、PDF、Camera-ready 和 LaTeX 源稿](paper-original/manuscript/) |

@@ -15,6 +15,7 @@
 | 2026-12-22 16:54–16:56 | 先复核最不确定处，模拟减少重复检查 | [轨迹链算法](risk_uav/cost_v2/chains.py) · [参数扫描](risk_uav/cost_v2/results/SORT30_chains.csv) |
 | 2026-12-22 16:57–16:59 | 同视频答案复用、人工分歧模拟、工作台和回放测试 | [第二轮报告](risk_uav/cost_v2/README.md) · [工作台](risk_uav/cost_v2/review_chains.html) · [成对统计](risk_uav/cost_v2/results/extended_paired.csv) · [压力测试](risk_uav/cost_v2/results/extended_stress.csv) |
 | 2026-12-22 17:00 | 第二轮实验和复核工作台归档 | [3e83f30 完整快照](https://github.com/rui52866/paper/tree/3e83f30ab9197dc49dec58a8ce8121442315ecea/risk_uav/cost_v2) · [下载该版本仓库](https://github.com/rui52866/paper/archive/3e83f30ab9197dc49dec58a8ce8121442315ecea.zip) · [下载轨迹链工作台](https://raw.githubusercontent.com/rui52866/paper/3e83f30ab9197dc49dec58a8ce8121442315ecea/risk_uav/cost_v2/review_chains.html) |
+| 2026-12-22 17:43–17:51 | 首次实际回答回放和风险诊断 | [研究工作日志](WORKLOG.md) · 原始答卷和图像保留在本地 |
 
 ## 从仓库根目录运行
 

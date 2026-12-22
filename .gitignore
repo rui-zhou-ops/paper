@@ -15,3 +15,13 @@ Thumbs.db
 *.pth
 *.pt
 *.ckpt
+
+# Keep participant records, images and local audit outputs out of Git.
+/private_review/
+chain-review*.csv
+chain-followup*.csv
+followup_key.csv
+followup.html
+/UAVDT_review.html
+/.ruff_cache/
+**/.ruff_cache/
