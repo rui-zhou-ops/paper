@@ -44,3 +44,9 @@ figures/        # 稿件引用的图片，按实际文件路径放置
 ```
 
 若正文拆成多个 `.tex` 文件，将被 `\input` 或 `\include` 引入的文件也放入 ZIP。提交前用这个 ZIP 在新目录里重新编译一次，确认引用、图表和作者信息都正常。
+
+## 两阶段盲查方法与成本分析草稿（2026-12-22）
+
+[两页独立预览](../../risk_uav/cost_v2/results/audit_draft.pdf) · [英文方法](audit_methods.tex) · [英文结果](audit_results.tex) · [研究口径](../../risk_uav/cost_v2/AUDIT_COST.md)
+
+在本目录连续运行两次 `pdflatex audit_draft.tex` 可生成独立预览。正式合稿时，在 Materials and Methods 中使用 `\input{audit_methods}`，在 Results 中使用 `\input{audit_results}`。已用官方 ACS 类在临时工程中完成两处插入的编译检查，保留 main.tex 作为写作骨架。该草稿报告设计分析，独立复核与完整工时尚未测得，不能当作投稿终稿。

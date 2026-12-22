@@ -19,6 +19,7 @@
 | 2026-12-22 20:09–20:11 | [首版工作日志 45718ab](https://github.com/rui52866/paper/commit/45718ab5d4b53e9230caef6f9d6f73462684590b)与本地回放测试 | [运行说明](risk_uav/cost_v2/REPLAY.md) · [后续实验方案](risk_uav/cost_v2/ENDPOINT_PLAN.md) |
 | 2026-12-22 20:12–20:14 | [端点方案 d624235](https://github.com/rui52866/paper/commit/d6242356bc850407b34f497f6771862825f9a636)与负结果 | [实验结论与命令](risk_uav/cost_v2/ENDPOINT_RESULTS.md) · [五折分数](risk_uav/cost_v2/results/endpoint_scores.csv) |
 | 2026-12-22 20:15–20:18 | [盲查方案 0536e5b](https://github.com/rui52866/paper/commit/0536e5be4ba151d59e11f7914e71a1f251e60f8c)与离线测试 | [随机抽查](risk_uav/cost_v2/blind_audit.py) · [工作日志与接续说明](WORKLOG.md) |
+| 2026-12-22 20:43–20:54 | 首批交接、盲查期望成本与英文方法稿 | [成本分析](risk_uav/cost_v2/AUDIT_COST.md) · [计算器](risk_uav/cost_v2/audit_cost.html) · [方法 PDF](risk_uav/cost_v2/results/audit_draft.pdf) · [工时表](risk_uav/cost_v2/results/timing_template.csv) |
 
 ## 从仓库根目录运行
 

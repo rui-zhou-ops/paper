@@ -30,3 +30,5 @@ blind-*.html
 blind-*.csv
 UAVDT-review-*.zip
 endpoint_replay_*.csv
+time-study*.csv
+UAVDT-blind-*.zip

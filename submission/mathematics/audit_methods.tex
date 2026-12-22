@@ -1,0 +1,40 @@
+\subsection{A two-stage audit of proposed tracklet links}
+\label{sec:two_stage_links}
+
+In offline video annotation, a reviewer checks one gap in a chain of vehicle tracks. A same-vehicle decision can trigger proposed links at nearby gaps. We audit these inferred links separately because the original reviewer did not inspect them.
+
+A second reviewer independently inspects two frames on each side of a sampled gap. For each of $N$ proposed links, define $Z_i=0$ if this reviewer would confirm the same vehicle, and $Z_i=1$ for either a different vehicle or insufficient evidence. Let $K=\sum_{i=1}^N Z_i$. We condition on the proposal set and these potential judgments. This assumes that changing the presentation order does not change a judgment. No independence assumption across vehicles or videos is needed under this sampling design.
+
+\paragraph{Sampling and stopping.}
+Draw a uniform random permutation of the $N$ links and write $X_n$ for the number of unconfirmed links in its first $n$ positions. For $0\leq x\leq n$, the probability mass is
+\begin{equation}
+ h_n(x;K)=\Pr_K(X_n=x)
+ =\frac{\binom{K}{x}\binom{N-K}{n-x}}{\binom{N}{n}} .
+\end{equation}
+A binomial coefficient with an infeasible lower index is zero. Inspect $a$ links. Release the uninspected links if $X_a=0$. If $X_a\geq3$, return the remaining links to manual review. Otherwise inspect another $b-a$ links and release the remainder only if $X_b\leq2$. Inspected items leave the automatic pool regardless of the decision.
+
+\paragraph{Exact release probability.}
+The first-stage release probability is $p_a=h_a(0;K)$. For $x\in\{1,2\}$, the probability of reaching stage two and releasing with $X_b=x$ is
+\begin{equation}
+ p_{b,x}=h_b(x;K)
+ \left(1-\frac{\binom{b-a}{x}}{\binom{b}{x}}\right).
+ \label{eq:release_paths}
+\end{equation}
+Indeed, conditional on $X_b=x$, the $x$ unconfirmed items occupy a uniform subset of the first $b$ positions. The first stage continues precisely when at least one of these positions is among the first $a$. This excludes paths already released at stage one.
+
+For a tolerance $\tau$, the probability of releasing a remainder whose unconfirmed fraction exceeds $\tau$ is
+\begin{equation}
+ R_K(a,b)= p_a\,\mathbf{1}\{K>\tau(N-a)\}
+ +\sum_{x=1}^{2}p_{b,x}\,\mathbf{1}\{K-x>\tau(N-b)\}.
+ \label{eq:unsafe_release}
+\end{equation}
+We evaluate $\max_{0\leq K\leq N}R_K(a,b)$ over integer $K$. This is a joint repeated-sampling probability. Conditioning on release would give a different quantity. Neither quantity establishes the physical identity of a vehicle.
+
+\paragraph{Manual workload.}
+Let $T$ count all candidate events. Charge one manual decision per event except those released without inspection. With $g=h_a(1;K)+h_a(2;K)$, the expected audit size and the expected total manual workload are
+\begin{align}
+ \mathbb{E}_K[A]&=a+(b-a)g,\\
+ \mathbb{E}_K[M]&=T-(N-a)p_a-(N-b)(p_{b,1}+p_{b,2}).
+ \label{eq:manual_load}
+\end{align}
+If release fails, all $T$ events incur a manual charge. An inspected event is counted only once. These equations measure task counts. Different per-task durations and additional adjudication require separate time measurements.

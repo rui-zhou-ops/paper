@@ -1,0 +1,121 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>盲查能省多少人工？｜无人机轨迹复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172e40;background:#f3f6f7;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1110px;margin:0 auto;padding:32px 24px 52px}header,aside,article,details{background:#fff;border:1px solid #dce6eb;border-radius:16px;padding:22px 25px}
+header{background:#123245;color:white;padding:25px 30px}h1,h2,h3,p{margin:0 0 9px}h1{font-size:clamp(25px,4vw,36px);line-height:1.4}h2{font-size:20px}h3{font-size:16px}
+p:last-child{margin:0}.cap{color:#9ee3d3;font-weight:650;font-size:13px;letter-spacing:.09em;margin-bottom:9px}
+.fine,small{font-size:14px;color:#506878}section{display:grid;grid-template-columns:292px minmax(0,1fr);gap:15px}
+article,aside,details{margin-top:15px;min-width:0}aside{padding:22px}input,button{font:inherit;color:inherit}
+label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+input[type=number]{min-width:0;width:78px;text-align:right;padding:4px 6px;border:1px solid #b9ccd6;border-radius:6px}
+input[type=range]{width:100%;accent-color:#0b7869}button{cursor:pointer;background:#f2f7f9;padding:5px 11px;border:1px solid #cbdadf;border-radius:6px;font-size:14px}button:hover,button.active{background:#d7f2eb;border-color:#178673;color:#006252}
+.controls{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}.rule{border-top:1px solid #dfebef;margin:18px 0 13px}
+.output{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:15px}.tile{background:#f1f6f7;border-radius:10px;padding:12px}
+.tile b{display:block;font-size:clamp(17px,2.6vw,27px);line-height:1.4}.tile small{display:block}.good,.key{color:#057967}.bad{color:#9d4023}
+svg{width:100%;height:auto;display:block}#curve{touch-action:pan-y;cursor:crosshair}.legend{display:flex;flex-wrap:wrap;gap:5px 20px;font-size:14px}
+.note{margin-top:14px;padding:12px 15px;background:#eff7f4;border-left:4px solid #178473;border-radius:5px}
+.scroll{overflow-x:auto;margin:12px 0}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:15px}
+td,th{border-bottom:1px solid #dfe8ed;text-align:right;padding:8px 10px}th{background:#f2f6f8;color:#3d5a6c;font-size:14px}
+td:first-child,th:first-child{text-align:left}tbody tr:first-child{font-weight:700;background:#e4f4ef}
+summary{font-weight:650;cursor:pointer}details p{margin-top:12px}footer{margin-top:18px}
+@media(max-width:800px){main{padding:12px}header,article,aside,details{padding:17px}section{display:block}.tile{padding:8px}small,.tile small{font-size:12px}.output{gap:5px}.tile b{font-size:19px}body{font-size:15px}#curve{min-width:455px}}
+</style></head><body><main>
+<header><div class="cap">UAVDT　 /　人工成本推算　 /　录入假设即可离线计算</div>
+<h1>盲查通过和退回人工，各要花多少工夫？</h1>
+<p>3,356 个断点中，657 条自动建议进入抽查池。试着改变独立复核员可能不认可的条数，观察总工作量。这里没有新答卷，所有结果均为条件推算。</p></header>
+<section><aside>
+<h2>调整假设</h2>
+<label for="k">未通过条数 K<input type="number" min="0" max="657" step="1" value="10" id="k"></label>
+<input aria-label="调节未通过条数" type="range" id="range" min="0" max="657" step="1" value="10">
+<div id="rate" class="key"></div><div class="fine">若把 657 条全部交给同一个人独立判断，预计有多少条会被判为不同车或无法判断？</div>
+<div class="controls" id="presets"></div>
+<div class="rule"></div>
+<h3>每次处理用时（秒）</h3>
+<label for="normal">常规处理<input id="normal" type="number" min=".1" step=".1" max="3600" value="2.5"></label>
+<label for="anchor">重点断点<input id="anchor" type="number" min=".1" step=".1" max="3600" value="2.5"></label>
+<label for="audit">独立盲查<input id="audit" type="number" min=".1" step=".1" max="3600" value="2.5"></label>
+<p class="fine" style="margin:12px 0">默认值仅供演示。总用时未计下载、返工及协调成本。</p>
+<button id="reset">恢复演示值</button>
+</aside>
+<article>
+<h2>本轮冻结方案　36 ＋ 37</h2>
+<div class="output" aria-live="polite"><div class="tile"><small>预计盲查条数</small><b id="count"></b></div><div class="tile"><small>整批通过概率</small><b id="pass"></b></div><div class="tile"><small>预计少处理</small><b id="saving"></b></div></div>
+<div id="cost" class="fine"></div>
+<div class="rule"></div>
+<h3>平均少处理的次数随 K 如何变化</h3>
+<div class="legend"><span style="color:#087561">━ 本轮 36 ＋ 37</span><span style="color:#995122">┄ 后续研究 36 ＋ 30</span><span style="color:#486caf">━ 单次查 63 条</span></div>
+<div class="scroll"><svg id="curve" viewBox="0 0 620 245" role="img" aria-label="不同抽样方法相对固定两帧策略的预计任务量变化"></svg></div>
+<p class="fine">横轴为未通过条数 K，纵轴为相对固定等待两帧的平均节省次数。负数表示增加工作。点击曲线区域可调整 K。</p>
+<div class="note" id="message"></div>
+</article></section>
+<article><h2>同一假设下的五种抽查方案</h2>
+<p class="fine">“预计人工”包括已问的 400 个断点、2,280 项普通事件、19 个定向退回项、抽查项，以及证据不足时转回人工的剩余建议。固定等待两帧的参照工作量为 2,859 项。</p>
+<div class="scroll"><table><thead><tr><th>方案</th><th>通过概率</th><th>预计抽查</th><th>预计再退回</th><th>预计人工</th><th>净少处理</th><th>用时差（分）</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="fine">最后一列为固定两帧用时减去各方案用时。单查 30 条要求全部同车，单查 63 或 73 条允许最多 2 条未通过。阈值与抽查次数会共同影响后续退回量。</p></article>
+<details><summary>计算方法与适用条件</summary>
+<p>两阶段首轮抽 36 条，全部为同车时通过，至少 3 条未通过时证据不足。其余情况追加一批，两批累计最多 2 条未通过时通过。本轮第二批固定为 37 条。追加 30 条只用于未来同规模设计的比较。</p>
+<p>按不放回简单随机抽样计算各分支的超几何概率。第一轮通过保留 621 条，第二轮通过保留 584 条，未通过时所有未查建议退回人工。人工处理次数按每个事件收费一次。时间模型将 19 个定向退回项和未查退回项按普通处理计费。</p>
+<p>假设对每个断点的判断事先固定。抽查试图限制的是“剩余项目中人工未通过比例大于 10% 却仍放行”的总体抽样概率。本轮最坏值为 3.69%，未来备选为 4.89%。这不是在给定已经通过时的错误概率。原始参考标注有 112/657 条未确认，即 17.05%。该数值与这里的 K 无法直接换算。</p>
+</details>
+<footer class="fine">研究情景计算器　·　无真实答卷或源图像　·　2026-12-22</footer></main>
+<script>
+const $=s=>document.querySelector(s),N=657
+const designs=[['本轮 36 ＋ 37',36,73],['备选 36 ＋ 30',36,66],['单查 30',0,30],['单查 63',0,63],['单查 73',0,73]]
+function choose(n,k){
+ if(k<0||k>n)return 0
+ let v=1
+ for(let j=1;j<=k;j++)v*= (n-j+1)/j
+ return v
+}
+function evaluate(k,[name,a,b]){
+ const prob=(x,n)=>choose(k,x)*choose(N-k,n-x)/choose(N,n)
+ const p1=a?prob(0,a):0,go=a?prob(1,a)+prob(2,a):0
+ let p2=0
+ for(let x=0;x<=(b===30?0:2);x++)p2+=prob(x,b)*(a?1-choose(b-a,x)/choose(b,x):1)
+ const n=a?a+go*(b-a):b,kept=(N-a)*p1+(N-b)*p2,back=Math.max(0,N-kept-n)
+ return {name,n,back,pass:p1+p2,manual:3356-kept,saved:kept-497}
+}
+const data=designs.map(d=>Array.from({length:658},(_,k)=>evaluate(k,d)))
+let K=10,end=40
+const money=x=>(x>0?'+':'')+x.toFixed(1)
+const fmt=x=>(100*x).toFixed(1)+'%'
+const color=x=>x>=0?'good':'bad'
+function chart(){
+ end=K<=40?40:K<=100?100:657
+ const X=k=>57+546*k/end,Y=y=>16+(150-y)*190/650
+ let svg=''
+ for(const v of [100,0,-100,-200,-300,-400,-500]){
+  svg+='<line x1="57" x2="603" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="'+(v===0?'#678193':'#dfe7ec')+'"/><text x="47" text-anchor="end" y="'+(Y(v)+4)+'">'+v+'</text>'
+ }
+ for(let j=0;j<=5;j++){let k=Math.round(end*j/5);svg+='<text y="228" text-anchor="middle" x="'+X(k)+'">'+k+'</text>'}
+ for(const [i,c] of [[3,'#486caf'],[1,'#a75923'],[0,'#087561']]){
+  const pts=data[i].slice(0,end+1).map((v,j)=>X(j)+','+Y(v.saved)).join(' ')
+  svg+='<polyline points="'+pts+'" fill="none" stroke="'+c+'" stroke-width="'+(i===0?3:2)+'" stroke-dasharray="'+(i===1?'6 4':'none')+'"/>'
+ }
+ svg+='<line x1="'+X(K)+'" x2="'+X(K)+'" y1="12" y2="206" stroke="#2d506c" stroke-dasharray="3 4"/><circle cx="'+X(K)+'" cy="'+Y(data[0][K].saved)+'" r="5" stroke="#fff" stroke-width="2" fill="#006851"/>'
+ $('#curve').innerHTML='<g font-size="13" fill="#4b6172">'+svg+'</g>'
+}
+function render(k){
+ K=Math.max(0,Math.min(N,Math.round(k)));$('#k').value=K;$('#range').value=K
+ const t=id=>Math.max(.1,Math.min(3600,Number($(id).value)||.1))
+ const base=2859*t('#normal')
+ const diff=v=>(base-400*t('#anchor')-(2299+v.back)*t('#normal')-v.n*t('#audit'))/60
+ const r=data[0][K]
+ $('#rate').textContent=K+' / 657　·　'+(K*100/N).toFixed(2)+'%'
+ $('#count').textContent=r.n.toFixed(1);$('#pass').textContent=fmt(r.pass)
+ $('#saving').className=color(r.saved);$('#saving').textContent=money(r.saved)
+ $('#cost').textContent='按当前用时假设，固定两帧需 '+(base/60).toFixed(1)+' 分钟。本轮预计需 '+(base/60-diff(r)).toFixed(1)+' 分钟，'+(diff(r)>=0?'少用 ':'多用 ')+Math.abs(diff(r)).toFixed(1)+' 分钟。'
+ $('#message').textContent='如果 K 为 '+K+'，证据不足的概率为 '+fmt(1-r.pass)+'。平均会有 '+r.back.toFixed(1)+' 条未查建议退回人工。当前规则下，K 为 14 时平均少处理 0.8 项，K 为 15 时平均多处理 16.4 项。'
+ $('#rows').innerHTML=data.map(d=>d[K]).map(v=>'<tr><td>'+v.name+'</td><td>'+fmt(v.pass)+'</td><td>'+v.n.toFixed(1)+'</td><td>'+v.back.toFixed(1)+'</td><td>'+v.manual.toFixed(1)+'</td><td class="'+color(v.saved)+'">'+money(v.saved)+'</td><td class="'+color(diff(v))+'">'+money(diff(v))+'</td></tr>').join('')
+ document.querySelectorAll('#presets button').forEach(b=>b.classList.toggle('active',Number(b.textContent)===K))
+ chart()
+}
+for(const k of [0,7,10,14,15,33,66]){const b=document.createElement('button');b.textContent=k;b.onclick=()=>render(k);$('#presets').append(b)}
+$('#curve').onclick=e=>{const box=e.currentTarget.getBoundingClientRect();render(end*((e.clientX-box.left)*620/box.width-57)/546)}
+$('#range').oninput=e=>render(+e.target.value)
+$('#k').onchange=e=>render(+e.target.value)
+for(const id of ['normal','anchor','audit'])$('#'+id).onchange=e=>{e.target.value=Math.min(3600,Math.max(.1,+e.target.value));render(K)}
+$('#reset').onclick=()=>{for(const id of ['normal','anchor','audit'])$('#'+id).value=2.5;render(10)}
+render(K)
+</script></body></html>

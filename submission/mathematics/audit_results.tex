@@ -1,0 +1,34 @@
+\subsection{Workload sensitivity in the UAVDT replay}
+\label{sec:audit_replay_results}
+
+The replay comprised $T=3{,}356$ candidate events in 20 UAVDT sequences. A fixed two-frame policy assigned 2,859 events to manual review. The chain workflow used 400 recorded judgments, left 2,280 ordinary events for manual handling, and proposed 676 links. An exploratory identity-score threshold of 0.95 returned 19 links to the manual queue, including dependent links farther along the same chain. This left $N=657$ proposals for the audit.
+
+Under the original benchmark matching rule, 545 of these 657 links had matching reference identities, none had conflicting reference identities, and 112 remained unresolved. Counting unresolved links conservatively yields $112/657=17.05\%$, above the 10\% target. The 112 unresolved reference cases do not identify the independent reviewer's $K$. No independent audit responses were available for this analysis.
+
+\paragraph{Frozen audit design.}
+The protocol specified $a=36$ and $b=73$ before the random sample was drawn. With $\tau=0.10$, enumeration of all 658 possible values of $K$ gives a maximum unsafe-release probability of 3.6912\% at $K=63$. Successful release at the first or second stage would save 124 or 87 manual decisions, respectively, relative to the two-frame policy. An inconclusive audit would instead add 497 decisions. Table~\ref{tab:audit_cost} includes all three outcomes.
+
+\begin{table}[htbp]
+\centering
+\caption{Conditional projections for the frozen protocol. $K$ is a hypothetical population count. Positive savings indicate fewer expected manual decisions than the fixed two-frame policy.}
+\label{tab:audit_cost}
+\begin{tabular}{rrrrr}
+\hline
+$K$ & Release (\%) & Mean audit size & Mean manual count & Savings\\
+\hline
+0  & 100.00 & 36.00 & 2735.00 & 124.00\\
+7  & 97.07 & 47.94 & 2764.22 & 94.78\\
+10 & 92.08 & 51.51 & 2797.26 & 61.74\\
+14 & 82.39 & 54.98 & 2858.17 & 0.83\\
+15 & 79.60 & 55.65 & 2875.37 & $-16.37$\\
+33 & 31.36 & 57.59 & 3167.36 & $-308.36$\\
+\hline
+\end{tabular}
+\end{table}
+
+The expected saving is positive only for $K\leq14$. Even with a release probability near 80\% at $K=15$, the cost of returning the entire remainder outweighs the savings from successful releases. A single inspection of 63 links allowing at most two unconfirmed cases saves 25.77 decisions in expectation at $K=13$, compared with 17.41 for the frozen design. The two-stage design does not uniformly minimize total workload across sampling plans.
+
+\paragraph{Prospective design comparison.}
+For future cohorts of the same size, we held $a=36$ and both stopping thresholds fixed. We minimized $b$ over $37,\ldots,73$ subject to $\max_K R_K(36,b)\leq0.05$. The smallest feasible total was 66. The maximum risk was 4.8863\% at 66 and 5.1244\% at 65. This comparison preserves the decision-level risk constraint without asserting the original stage-specific confidence limits for a shorter audit.
+
+For a fixed random order, reducing $b$ leaves the first decision unchanged. On a continuation path, the number of unconfirmed items cannot decrease as more items are examined. Any release at a larger $b$ would therefore also occur at a smaller $b$, leaving at least as many items uninspected. The smallest feasible $b$ consequently minimizes the manual count within this restricted family. The current audit retains its original total of 73. External replication and measured completion times remain necessary.
