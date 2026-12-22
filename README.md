@@ -10,5 +10,6 @@
 | UAVDT 实验 | [错误归因](uavdt_pilot/README.md) · [轨迹复接和外观实验报告](uavdt_pilot/TRACKLET_PILOT.md) · [逐事件与分组结果](uavdt_pilot/results/) |
 | 复现 | [输入获取、帧清单和运行命令](uavdt_pilot/REPRODUCE.md) |
 | 新论文 | [预实验结论、待做实验和期刊评估](RESEARCH_NOTES.md) |
+| Mathematics 投稿 | [LaTeX 写作骨架、编译和打包说明](submission/mathematics/README.md) |
 
 UAVDT 与 nuScenes 原始数据、模型权重和缓存通过复现说明中的来源获取。结果目录保存研究产生的逐候选 CSV、汇总表和 ByteTrack 预测。原始数据的使用条件见 [UAVDT](https://sites.google.com/view/grli-uavdt) 和 [nuScenes](https://www.nuscenes.org/terms-of-use)。
