@@ -1,0 +1,35 @@
+\subsection{Expected workload under alternative review outcomes}
+\label{sec:audit_sensitivity}
+
+The observed workload describes a single random sample. To assess sensitivity to the unobserved total $K$, we evaluated Equations~\eqref{eq:unsafe_release} and~\eqref{eq:manual_load} for every integer from 0 to 657. These calculations average over possible random orders for the same proposal pool. They do not estimate $K$ from the 36 inspected links.
+
+\paragraph{Frozen audit design.}
+The protocol specified $a=36$ and $b=73$ before the random sample was drawn. With $\tau=0.10$, enumeration of all 658 possible values of $K$ gives a maximum unsafe-release probability of 3.6912\% at $K=63$. Successful release at the first or second stage would save 124 or 87 manual decisions, respectively, relative to the two-frame policy. An inconclusive audit would instead add 497 decisions. Table~\ref{tab:audit_cost} includes all three outcomes.
+
+\begin{table}[htbp]
+\centering
+\caption{Conditional projections for the frozen protocol. $K$ is a hypothetical population count. Positive savings indicate fewer expected manual decisions than the fixed two-frame policy.}
+\label{tab:audit_cost}
+\begin{tabular}{rrrrr}
+\hline
+$K$ & Release (\%) & Mean audit size & Mean manual count & Savings\\
+\hline
+0  & 100.00 & 36.00 & 2735.00 & 124.00\\
+7  & 97.07 & 47.94 & 2764.22 & 94.78\\
+10 & 92.08 & 51.51 & 2797.26 & 61.74\\
+14 & 82.39 & 54.98 & 2858.17 & 0.83\\
+15 & 79.60 & 55.65 & 2875.37 & $-16.37$\\
+33 & 31.36 & 57.59 & 3167.36 & $-308.36$\\
+\hline
+\end{tabular}
+\end{table}
+
+The expected saving is positive only for $K\leq14$. Even with a release probability near 80\% at $K=15$, the cost of returning the entire remainder outweighs the savings from successful releases. A single inspection of 63 links allowing at most two unconfirmed cases saves 25.77 decisions in expectation at $K=13$, compared with 17.41 for the frozen design. The two-stage design does not uniformly minimize total workload across sampling plans.
+
+\paragraph{Prospective design comparison.}
+For future cohorts of the same size, we held $a=36$ and both stopping thresholds fixed. We minimized $b$ over $37,\ldots,73$ subject to $\max_K R_K(36,b)\leq0.05$. The smallest feasible total was 66. The maximum risk was 4.8863\% at 66 and 5.1244\% at 65. This comparison preserves the decision-level risk constraint without asserting the original stage-specific confidence limits for a shorter audit.
+
+For a fixed random order, reducing $b$ leaves the first decision unchanged. On a continuation path, the number of unconfirmed items cannot decrease as more items are examined. Any release at a larger $b$ would therefore also occur at a smaller $b$, leaving at least as many items uninspected. The smallest feasible $b$ consequently minimizes the manual count within this restricted family. The completed audit followed the original stopping rule with a maximum of 73 and stopped at 36. External replication and measured completion times remain necessary.
+
+\paragraph{Task counts and person-time.}
+If $t_h$, $t_o$ and $t_a$ denote mean durations per original query, ordinary item and independent inspection, respectively, a simplified model for the observed path gives $400t_h+2299t_o+36t_a$ person-seconds, compared with $2859t_o$ for the baseline. This model assumes a common mean duration for ordinary items. A prospective timing comparison should also record setup, waiting that occupies staff, repeat inspections and adjudication.

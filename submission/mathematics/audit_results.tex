@@ -1,34 +1,36 @@
-\subsection{Workload sensitivity in the UAVDT replay}
+\subsection{Independent review of sampled UAVDT links}
 \label{sec:audit_replay_results}
 
-The replay comprised $T=3{,}356$ candidate events in 20 UAVDT sequences. A fixed two-frame policy assigned 2,859 events to manual review. The chain workflow used 400 recorded judgments, left 2,280 ordinary events for manual handling, and proposed 676 links. An exploratory identity-score threshold of 0.95 returned 19 links to the manual queue, including dependent links farther along the same chain. This left $N=657$ proposals for the audit.
+The offline replay covered 3,356 candidate events in 20 UAVDT sequences. The first reviewer answered 400 selected queries. The workflow assigned 2,280 other events to ordinary manual handling and proposed 676 links. An exploratory identity-score threshold of 0.95 returned 19 of those links to the manual queue, including links that depended on a lower-scoring connection. This left 657 proposals eligible for independent inspection. The threshold was selected after inspecting earlier results on these videos.
 
-Under the original benchmark matching rule, 545 of these 657 links had matching reference identities, none had conflicting reference identities, and 112 remained unresolved. Counting unresolved links conservatively yields $112/657=17.05\%$, above the 10\% target. The 112 unresolved reference cases do not identify the independent reviewer's $K$. No independent audit responses were available for this analysis.
+\paragraph{Observed stopping decision.}
+Before drawing the sample, we fixed the first inspection size at 36 and the maximum cumulative size at 73. A different reviewer completed the first 36 cases without seeing the reference labels, model judgments or prior case analysis. Each submitted event matched the frozen list and candidate identities. The cases came from nine sequences. The reviewer judged all 36 pairs to show the same vehicle, with no different-vehicle or indeterminate responses. The stopping rule therefore ended the audit at the first stage. No second-stage responses were used.
 
-\paragraph{Frozen audit design.}
-The protocol specified $a=36$ and $b=73$ before the random sample was drawn. With $\tau=0.10$, enumeration of all 658 possible values of $K$ gives a maximum unsafe-release probability of 3.6912\% at $K=63$. Successful release at the first or second stage would save 124 or 87 manual decisions, respectively, relative to the two-frame policy. An inconclusive audit would instead add 497 decisions. Table~\ref{tab:audit_cost} includes all three outcomes.
+\paragraph{Upper bound for the remaining links.}
+We allocated a one-sided tail probability of 0.025 to each of the two planned inspections. For zero unconfirmed cases at the first inspection, the exact upper count is
+\begin{equation}
+ U=\max\left\{k\in\{0,\ldots,657\}:
+ \frac{\binom{657-k}{36}}{\binom{657}{36}}>0.025\right\}=62.
+\end{equation}
+The probabilities of observing zero unconfirmed cases are 0.02542 at $k=62$ and 0.02388 at $k=63$. Since the inspected set contained no unconfirmed responses, the upper bound for the remaining 621 links is $62/621=9.984\%$. The union bound gives at least 95\% simultaneous coverage over the two planned inspections under the fixed-judgment assumption. This bound concerns what the same reviewer would leave unconfirmed using the same evidence.
 
 \begin{table}[htbp]
 \centering
-\caption{Conditional projections for the frozen protocol. $K$ is a hypothetical population count. Positive savings indicate fewer expected manual decisions than the fixed two-frame policy.}
-\label{tab:audit_cost}
-\begin{tabular}{rrrrr}
+\caption{Strict UAVDT reference matching in the audit pool. Unresolved reference identities count against the conservative benchmark target.}
+\label{tab:reference_audit}
+\begin{tabular}{lrrrrr}
 \hline
-$K$ & Release (\%) & Mean audit size & Mean manual count & Savings\\
+Set & Links & Same ID & Different ID & Unresolved & Unresolved (\%)\\
 \hline
-0  & 100.00 & 36.00 & 2735.00 & 124.00\\
-7  & 97.07 & 47.94 & 2764.22 & 94.78\\
-10 & 92.08 & 51.51 & 2797.26 & 61.74\\
-14 & 82.39 & 54.98 & 2858.17 & 0.83\\
-15 & 79.60 & 55.65 & 2875.37 & $-16.37$\\
-33 & 31.36 & 57.59 & 3167.36 & $-308.36$\\
+Before inspection & 657 & 545 & 0 & 112 & 17.05\\
+Inspected & 36 & 29 & 0 & 7 & 19.44\\
+Remaining & 621 & 516 & 0 & 105 & 16.91\\
 \hline
 \end{tabular}
 \end{table}
 
-The expected saving is positive only for $K\leq14$. Even with a release probability near 80\% at $K=15$, the cost of returning the entire remainder outweighs the savings from successful releases. A single inspection of 63 links allowing at most two unconfirmed cases saves 25.77 decisions in expectation at $K=13$, compared with 17.41 for the frozen design. The two-stage design does not uniformly minimize total workload across sampling plans.
+\paragraph{Reference evidence.}
+Table~\ref{tab:reference_audit} separates human confirmation from benchmark support. Seven inspected links lacked a stable reference identity. No sampled pair had a confirmed conflicting identity, so this sample cannot establish how well the reviewer detects incorrect links. The remaining pool missed the original 10\% conservative benchmark target. Lowering the overlap threshold from 0.5 to 0.3 revealed one conflicting identity among the remaining links. We retained 0.5 for the primary comparison.
 
-\paragraph{Prospective design comparison.}
-For future cohorts of the same size, we held $a=36$ and both stopping thresholds fixed. We minimized $b$ over $37,\ldots,73$ subject to $\max_K R_K(36,b)\leq0.05$. The smallest feasible total was 66. The maximum risk was 4.8863\% at 66 and 5.1244\% at 65. This comparison preserves the decision-level risk constraint without asserting the original stage-specific confidence limits for a shorter audit.
-
-For a fixed random order, reducing $b$ leaves the first decision unchanged. On a continuation path, the number of unconfirmed items cannot decrease as more items are examined. Any release at a larger $b$ would therefore also occur at a smaller $b$, leaving at least as many items uninspected. The smallest feasible $b$ consequently minimizes the manual count within this restricted family. The current audit retains its original total of 73. External replication and measured completion times remain necessary.
+\paragraph{Workload in the observed replay.}
+The resulting workload was $400+2280+19+36=2735$ manual items. Relative to 2,859 for fixed two-frame waiting, the replay removed 376 items from manual review and added 252, a net reduction of 124 (4.34\%). Eleven videos required fewer items and nine required more. In 5,000 resamples of nine sequence-prefix groups, holding decisions fixed, the 2.5th and 97.5th percentiles of the relative reduction were $-8.37\%$ and $10.64\%$. The comparison counts assigned tasks. Full processing times and a reduction at matched benchmark risk remain unverified.

@@ -47,6 +47,6 @@ figures/        # 稿件引用的图片，按实际文件路径放置
 
 ## 两阶段盲查方法与成本分析草稿（2026-12-22）
 
-[两页独立预览](../../risk_uav/cost_v2/results/audit_draft.pdf) · [英文方法](audit_methods.tex) · [英文结果](audit_results.tex) · [研究口径](../../risk_uav/cost_v2/AUDIT_COST.md)
+[三页独立预览](../../risk_uav/cost_v2/results/audit_draft.pdf) · [英文方法](audit_methods.tex) · [英文结果](audit_results.tex) · [敏感性分析](audit_sensitivity.tex) · [首轮结果](../../risk_uav/cost_v2/AUDIT_OBSERVED.md)
 
-在本目录连续运行两次 `pdflatex audit_draft.tex` 可生成独立预览。正式合稿时，在 Materials and Methods 中使用 `\input{audit_methods}`，在 Results 中使用 `\input{audit_results}`。已用官方 ACS 类在临时工程中完成两处插入的编译检查，保留 main.tex 作为写作骨架。该草稿报告设计分析，独立复核与完整工时尚未测得，不能当作投稿终稿。
+在本目录连续运行两次 `pdflatex audit_draft.tex` 可生成独立预览。正式合稿时，在 Materials and Methods 中使用 `\input{audit_methods}`，在 Results 中依次使用 `\input{audit_results}` 和 `\input{audit_sensitivity}`。已用官方 ACS 类在临时工程中完成三处插入的编译检查，保留 main.tex 作为写作骨架。第 2 页给出实际首轮盲查结果，第 3 页给出设计推算。完整对照工时和外部验证尚未完成，本文仍是局部草稿。

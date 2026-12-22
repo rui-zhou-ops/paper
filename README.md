@@ -15,6 +15,7 @@
 | 风险感知轨迹标注 | [时间线与版本入口](MILESTONES.md) · [研究报告](risk_uav/REPORT.md) · [复现代码](risk_uav/README.md) · [复核工具](risk_uav/UAVDT_review_online.html) |
 | 人工标注成本 | [第二轮实验](risk_uav/cost_v2/README.md) · [轨迹链工作台](risk_uav/cost_v2/review_chains.html) · [成对比较](risk_uav/cost_v2/results/extended_paired.csv) |
 | 实际回答与独立盲查 | [本地回放](risk_uav/cost_v2/REPLAY.md) · [端点实验结果](risk_uav/cost_v2/ENDPOINT_RESULTS.md) · [抽样和停止规则](risk_uav/cost_v2/AUDIT_PLAN.md) |
+| 首轮盲查结果 | [停止决定、风险与任务量](risk_uav/cost_v2/AUDIT_OBSERVED.md) · [汇总数据](risk_uav/cost_v2/results/audit_observed.json) |
 | 抽查成本分析 | [研究结论](risk_uav/cost_v2/AUDIT_COST.md) · [离线计算器](risk_uav/cost_v2/audit_cost.html) · [英文小节预览](risk_uav/cost_v2/results/audit_draft.pdf) |
 | Mathematics 投稿 | [LaTeX 写作骨架、编译和打包说明](submission/mathematics/README.md) |
 

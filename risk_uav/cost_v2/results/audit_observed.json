@@ -1,0 +1,61 @@
+{
+  "decision": {
+    "n": 36,
+    "not_confirmed": 0,
+    "remaining": 621,
+    "upper_count": 62,
+    "upper_rate": 0.0998389694041868,
+    "action": "stop_pass",
+    "manual_if_pass": 2735
+  },
+  "sequences_sampled": 9,
+  "pool": {
+    "n": 657,
+    "correct": 545,
+    "wrong": 0,
+    "unknown": 112,
+    "returns": 0,
+    "strict_unconfirmed_fraction": 0.1704718417047184
+  },
+  "sample": {
+    "n": 36,
+    "correct": 29,
+    "wrong": 0,
+    "unknown": 7,
+    "returns": 0,
+    "strict_unconfirmed_fraction": 0.19444444444444445
+  },
+  "retained": {
+    "n": 621,
+    "correct": 516,
+    "wrong": 0,
+    "unknown": 105,
+    "returns": 0,
+    "strict_unconfirmed_fraction": 0.16908212560386474
+  },
+  "counts": {
+    "individual": 2280,
+    "retained": 621,
+    "queried": 400,
+    "inspected": 36,
+    "targeted": 19
+  },
+  "baseline": 2859,
+  "manual": 2735,
+  "net_saved": 124,
+  "reduction": 0.04337180832458898,
+  "sequences_reduced": 11,
+  "sequences_increased": 9,
+  "sensitivity": {
+    "clusters": 9,
+    "resamples": 5000,
+    "reduction_percentiles": [
+      -0.08365528372594512,
+      0.10640469507527431
+    ],
+    "upper_percentiles": [
+      0.11492038949090165,
+      0.2556390977443609
+    ]
+  }
+}

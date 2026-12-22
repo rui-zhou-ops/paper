@@ -6,7 +6,7 @@
 
 后续进展见 [工作日志](../../WORKLOG.md)。[本地回放实际回答](REPLAY.md) · [轨迹首尾证据实验方案](ENDPOINT_PLAN.md) · [实验结果](ENDPOINT_RESULTS.md) · [随机盲查](AUDIT_PLAN.md)
 
-[两阶段抽查成本分析](AUDIT_COST.md) · [离线计算器](audit_cost.html) · [英文论文小节](results/audit_draft.pdf)
+[第一组盲查已完成](AUDIT_OBSERVED.md) · [两阶段抽查成本分析](AUDIT_COST.md) · [离线计算器](audit_cost.html) · [英文论文小节](results/audit_draft.pdf)
 
 ## 先看能省多少
 
