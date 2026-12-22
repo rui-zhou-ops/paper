@@ -1,0 +1,11 @@
+rule,pairs,correct,wrong,unknown,returns,manual,conservative
+observed,657,545,0,112,0,2699,0.170472
+ignore_feedback,671,554,1,116,0,2685,0.174367
+score_only,657,562,1,94,0,2699,0.144597
+score_within_video,657,566,1,90,0,2699,0.138508
+observed_only_vs_ignore_feedback,2,2,0,0,0,,0.0
+ignore_feedback_only_vs_observed,16,11,1,4,0,,0.3125
+observed_only_vs_score_only,271,198,0,73,0,,0.269373
+score_only_only_vs_observed,271,215,1,55,0,,0.206642
+observed_only_vs_score_within_video,249,185,0,64,0,,0.257028
+score_within_video_only_vs_observed,249,206,1,42,0,,0.172691

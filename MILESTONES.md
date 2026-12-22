@@ -21,6 +21,7 @@
 | 2026-12-22 20:15–20:18 | [盲查方案 0536e5b](https://github.com/rui52866/paper/commit/0536e5be4ba151d59e11f7914e71a1f251e60f8c)与离线测试 | [随机抽查](risk_uav/cost_v2/blind_audit.py) · [工作日志与接续说明](WORKLOG.md) |
 | 2026-12-22 20:43–20:54 | 首批交接、盲查期望成本与英文方法稿 | [成本分析](risk_uav/cost_v2/AUDIT_COST.md) · [计算器](risk_uav/cost_v2/audit_cost.html) · [方法 PDF](risk_uav/cost_v2/results/audit_draft.pdf) · [工时表](risk_uav/cost_v2/results/timing_template.csv) |
 | 2026-12-22 21:18–21:22 | 第一组独立复核完成，按规则首轮停止 | [核验结果](risk_uav/cost_v2/AUDIT_OBSERVED.md) · [论文更新](risk_uav/cost_v2/results/audit_draft.pdf) · [计算程序](risk_uav/cost_v2/audit_outcome.py) |
+| 2026-12-22 22:03–22:10 | 创新性核查与人工答案对相邻断点的作用 | [文献与实验](risk_uav/cost_v2/FEEDBACK_CHECK.md) · [对照程序](risk_uav/cost_v2/feedback_ablation.py) · [汇总](risk_uav/cost_v2/results/feedback_ablation.csv) |
 
 ## 从仓库根目录运行
 
