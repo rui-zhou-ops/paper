@@ -2,6 +2,8 @@
 
 [中文研究报告](REPORT.md) · [对照图](results/evidence.png) · [主结果](results/SORT30_result.csv) · [固定候选敏感性](results/SORT30_fixed_pair_sensitivity.csv)
 
+[第二轮人工成本实验](cost_v2/README.md) · [轨迹链复核工作台](cost_v2/review_chains.html) · [按日期查找版本](../MILESTONES.md)
+
 本目录可独立复算模型、候选选择、延迟决策、消融及固定候选敏感性。使用 CPU，无需 PyTorch 或预训练权重。原始视频和 UAVDT 工具包未包含在压缩包中。使用原始跟踪框重建特征时，将本目录作为新子目录放在原仓库的 uavdt_pilot 旁，或者通过 --pilot 指定原仓库的 uavdt_pilot 路径。代码不修改原实验。
 
 ## 直接复跑

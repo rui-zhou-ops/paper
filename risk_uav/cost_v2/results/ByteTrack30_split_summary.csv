@@ -1,0 +1,10 @@
+case,model,method,target,events,auto,review,correct,wrong,returns,unknown,wait_sum,waited,conflicts,coverage,upper,lower,mean_wait,review100
+ByteTrack30,split,fixed2,0.1,2725,0,2725,0,0,0,0,0,0,0,0,,,0,100
+ByteTrack30,split,fixed2,0.075,2725,0,2725,0,0,0,0,0,0,0,0,,,0,100
+ByteTrack30,split,fixed2,0.05,2725,0,2725,0,0,0,0,0,0,0,0,,,0,100
+ByteTrack30,split,fixed5,0.1,2725,0,2725,0,0,0,0,0,0,0,0,,,0,100
+ByteTrack30,split,fixed5,0.075,2725,0,2725,0,0,0,0,0,0,0,0,,,0,100
+ByteTrack30,split,fixed5,0.05,2725,0,2725,0,0,0,0,0,0,0,0,,,0,100
+ByteTrack30,split,cascade,0.1,2725,0,2725,0,0,0,0,0,0,0,0,,,0,100
+ByteTrack30,split,cascade,0.075,2725,0,2725,0,0,0,0,0,0,0,0,,,0,100
+ByteTrack30,split,cascade,0.05,2725,0,2725,0,0,0,0,0,0,0,0,,,0,100

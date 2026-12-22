@@ -10,6 +10,10 @@
 | 2026-12-22 16:33–16:36 | 70 个复核事件与固定候选敏感性分析 | [复核页](risk_uav/UAVDT_review_online.html) · [标签口径对照](risk_uav/results/SORT30_fixed_pair_sensitivity.csv) |
 | 2026-12-22 16:37 | Mathematics 投稿模板 | [ea52e73](https://github.com/rui52866/paper/commit/ea52e73bd12e8f36306e58000f934f5ca1b044a2) · [使用说明](submission/mathematics/README.md) |
 | 2026-12-22 16:41 | 第一轮研究记录和复现检查 | [研究报告](risk_uav/REPORT.md) · [环境和命令](risk_uav/README.md) · [对照图](risk_uav/results/evidence.png) |
+| 2026-12-22 16:50 | 第一轮提交与联网复核工具 | [5bebf14 完整快照](https://github.com/rui52866/paper/tree/5bebf14f2dce3b37a2b2fc0f75a1a1441358ca0c/risk_uav) · [下载该版本仓库](https://github.com/rui52866/paper/archive/5bebf14f2dce3b37a2b2fc0f75a1a1441358ca0c.zip) |
+| 2026-12-22 16:51–16:52 | 两个跟踪器交叉核对，分开建模可判定性与身份 | [特征](risk_uav/cost_v2/context.py) · [对照](risk_uav/cost_v2/study.py) · [折外排序](risk_uav/cost_v2/screen.py) |
+| 2026-12-22 16:54–16:56 | 先复核最不确定处，模拟减少重复检查 | [轨迹链算法](risk_uav/cost_v2/chains.py) · [参数扫描](risk_uav/cost_v2/results/SORT30_chains.csv) |
+| 2026-12-22 16:57–16:59 | 同视频答案复用、人工分歧模拟、工作台和回放测试 | [第二轮报告](risk_uav/cost_v2/README.md) · [工作台](risk_uav/cost_v2/review_chains.html) · [成对统计](risk_uav/cost_v2/results/extended_paired.csv) · [压力测试](risk_uav/cost_v2/results/extended_stress.csv) |
 
 ## 从仓库根目录运行
 
@@ -18,6 +22,9 @@ cd risk_uav
 python -m pip install -r requirements.txt
 python -m unittest -v
 python experiment.py --cases SORT30 --out rerun
+cd cost_v2
+python -m unittest -v
+python compare.py
 ```
 
 原始素材按发布方条款从来源取得。复核页下载后可按需联网加载原图，另有生成离线版的脚本。人工复核记录留在本机。不要将答案表发给复核者。

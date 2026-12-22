@@ -1,0 +1,5 @@
+scenario,replications,approve_correct,approve_unknown,approve_error,review_mean,upper_mean,upper_p95,invalid_mean,both_rate
+miss10,500,0.9,0,0,2851.298,0.0797577051,0.0851569621,0.992,0.854
+mixed,500,0.95,0.1,0.02,2815.758,0.097831636,0.111313869,1.322,0.626
+lenient,500,0.95,0.5,0.05,2751.018,0.149663106,0.163166397,2.524,0
+all_unknown_pass,1,1,1,0,2670,0.183673469,0.183673469,4,0
