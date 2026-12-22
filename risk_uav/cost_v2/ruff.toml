@@ -1,0 +1,2 @@
+[lint.isort]
+known-first-party = ["chains", "context", "local_gate", "study", "experiment", "policy"]
