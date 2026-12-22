@@ -1,0 +1,115 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UAVDT · 轨迹身份复核</title>
+<style>
+:root{color-scheme:light;font-family:system-ui,"Microsoft YaHei",sans-serif;color:#162941;background:#f2f5f7}
+*{box-sizing:border-box}body{margin:0}main{max-width:1180px;margin:auto;padding:20px 24px}
+header,.flex,.control{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{color:#006859;font-weight:750;letter-spacing:.12em;font-size:13px}
+h1{font-size:clamp(21px,2.4vw,29px);margin:10px 0 6px}h2{font-size:16px;margin:6px 0}
+button,select{border:1px solid #c4d1da;color:#193752;border-radius:8px;background:white;padding:10px 16px;font:inherit;cursor:pointer}
+button:hover,button:focus-visible{border-color:#087a75}button:disabled{opacity:.38;cursor:default}
+#export,button.selected{background:#05665c;color:white;border-color:#05665c}
+#progress{height:5px;background:#d5e2e6;margin:15px 0 18px;border-radius:3px}
+#fill{background:#168b77;height:100%;transition:width .2s}
+#meta,.muted{color:#4d6175;font-size:14px}#status{font-weight:600;font-size:14px}
+.group{flex:1;min-width:0}#frames{display:flex;gap:16px;margin:14px 0}
+.image{background:#0d1720;position:relative;border-radius:8px;overflow:hidden}
+canvas{width:100%;display:block;cursor:zoom-in}
+.frame{position:absolute;bottom:6px;left:7px;background:#0b1624d9;color:#fff;font:13px monospace;padding:4px 6px;border-radius:5px;pointer-events:none}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.group h2{border-left:5px solid #159a86;padding-left:9px}.group+div h2{border-color:#e5962c}
+.control{background:#fff;border:1px solid #d7e0e5;border-radius:12px;padding:16px;margin-top:16px}
+.answers{display:flex;gap:10px;flex-wrap:wrap}.answers button{font-weight:650}
+kbd{font:12px monospace;border:1px solid #9aaaaf;padding:2px 5px;border-radius:4px;margin-right:6px}
+footer{margin-top:16px;line-height:1.8}
+dialog{max-width:96vw;padding:10px;border:none;border-radius:12px}dialog::backdrop{background:#102133d9}
+dialog canvas{width:min(1024px,90vw);cursor:zoom-out}#msg{min-height:24px;color:#006859;font-weight:600;margin-top:9px}
+@media(max-width:740px){#frames{display:block}main{padding:12px}button,select{padding:8px 11px}.answers{gap:4px}h2{margin-top:14px}}
+</style>
+<main>
+<header><div class="brand">UAVDT　/　车辆身份复核</div><div class="flex"><div id="status"></div><button id="export">导出复核记录 CSV</button></div></header>
+<div id="progress"><div id="fill"></div></div>
+<div class="flex"><h1>断点两侧是同一辆车吗？</h1><select id="jump" aria-label="选择事件"></select></div>
+<div id="meta"></div>
+<div id="frames"></div>
+<div class="flex"><span class="muted">按帧号从早到晚查看，点击画面可查看带框原图。框内没有可识别的车辆时选“无法判断”。</span>
+<select id="scale" aria-label="视野"><option value="3">局部放大</option><option value="6">更多上下文</option><option value="0">完整画面</option></select></div>
+<div class="control"><button id="prev">← 上一例</button>
+<div class="answers"><button data-a="same"><kbd>1</kbd>同一辆车</button><button data-a="different"><kbd>2</kbd>不同车辆</button><button data-a="uncertain"><kbd>3</kbd>无法判断</button></div>
+<button id="next">下一例 →</button></div>
+<div id="msg" role="status"></div>
+<footer class="muted">本页用于复核候选连接，不显示模型答案。选择后自动进入下一例，可返回修改。计时从图像加载完成开始，切换到其他标签页时暂停。记录只保存在本机浏览器，请在关闭前导出。<br>素材来自 UAVDT，仅限本项目研究使用。原始视频帧与复核记录均不会从此页面上传。</footer>
+</main>
+<dialog id="full"><canvas width="1024" height="540"></canvas></dialog>
+<script>
+const cases=__CASES__;
+const images=__IMAGES__;
+const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
+const store='uavdt-6030-r1-'+cases.map(c=>c.seq+'-'+c.new).join('|');
+let index=0, data={}, start=0, took=0, ready=false, serial=0;
+try{data=JSON.parse(localStorage.getItem(store)||'{}')}catch(e){}
+function pause(){if(start){took+=performance.now()-start;start=0}}
+function resume(){if(ready&&!document.hidden&&!start)start=performance.now()}
+document.addEventListener('visibilitychange',()=>document.hidden?pause():resume());
+function status(){
+ const count=Object.keys(data).length;
+ $('#status').textContent='已复核 '+count+' / '+cases.length;
+ $('#fill').style.width=(100*count/cases.length)+'%';
+ $('#jump').replaceChildren(...cases.map((c,i)=>new Option((data[c.id]?'✓  ':'')+c.id,i,false,i===index)));
+ $('#export').disabled=!count;$('#prev').disabled=!index;$('#next').disabled=index===cases.length-1;
+ all('[data-a]').forEach(b=>{b.disabled=!ready;b.classList.toggle('selected',data[cases[index].id]?.answer===b.dataset.a)});
+}
+function paint(c,img,b,color,zoom){
+ const ctx=c.getContext('2d'),[x,y,w,h]=b;
+ const width=zoom?Math.min(img.width,Math.max(100,zoom*Math.max(w,h))):img.width;
+ const height=zoom?Math.min(img.height,width):img.height;
+ const l=Math.max(0,Math.min(img.width-width,x+w/2-width/2)),t=Math.max(0,Math.min(img.height-height,y+h/2-height/2));
+ c.width=zoom?610:1024;c.height=zoom?Math.round(610*height/width):540;
+ ctx.drawImage(img,l,t,width,height,0,0,c.width,c.height);
+ const a=c.width/width,d=c.height/height;
+ ctx.strokeStyle=color;ctx.lineWidth=zoom?4:2;ctx.strokeRect((x-l)*a,(y-t)*d,w*a,h*d);
+}
+async function show(i,reset=true){
+ pause();const s=++serial;index=i;const c=cases[i];ready=false;if(reset)took=0;status();
+ $('#meta').textContent=c.id+'　·　'+c.seq+'　·　缺失 '+(c.start-c.before.at(-1).frame-1)+' 帧';
+ $('#msg').textContent='';$('#frames').replaceChildren();let jobs=[];
+ for(const [j,obs] of [c.before,c.after].entries()){
+  let group=document.createElement('div');group.className='group';
+  group.innerHTML='<h2>'+(j?'重现后':'中断前')+'</h2><div class="pair"></div>';
+  $('#frames').append(group);
+  for(const o of obs){
+   const b=document.createElement('div');b.className='image';b.innerHTML='<canvas></canvas><span class="frame">F '+o.frame+'</span>';
+   group.lastChild.append(b);const canvas=b.firstChild;const img=new Image();img.src='data:image/jpeg;base64,'+images[o.path];
+   const color=j?'#ffb440':'#3ef9c5';
+   jobs.push(img.decode().then(()=>paint(canvas,img,o.box,color,Number($('#scale').value))));
+   canvas.onclick=()=>{paint($('#full canvas'),img,o.box,color,0);$('#full').showModal()};
+  }
+ }
+ try{await Promise.all(jobs)}catch(e){$('#msg').textContent='原图读取失败，请重新打开。';return}
+ if(s!==serial)return;ready=true;status();resume();
+ if(data[c.id])$('#msg').textContent='已记录，重新选择可修改。';
+}
+function answer(a){
+ if(!ready||$('#full').open)return;
+ pause();const c=cases[index];const prev=data[c.id];
+ data[c.id]={answer:a,ms:Math.round((prev?.ms||0)+took),edits:prev?prev.edits+1:0};took=0;
+ let saved=true;try{localStorage.setItem(store,JSON.stringify(data))}catch{saved=false}
+ status();let n=cases.findIndex((c,i)=>i>index&&!data[c.id]);if(n<0)n=cases.findIndex(c=>!data[c.id]);
+ if(n>=0)show(n);else $('#msg').textContent='全部复核完成。请导出 CSV 文件。';
+ if(!saved)$('#status').textContent+=' · 临时记录，请导出';
+}
+$('#full').onclick=()=>$('#full').close();
+$('#scale').onchange=()=>show(index,false);$('#jump').onchange=e=>show(+e.target.value);
+$('#prev').onclick=()=>show(index-1);$('#next').onclick=()=>show(index+1);
+all('[data-a]').forEach(b=>b.onclick=()=>answer(b.dataset.a));
+document.onkeydown=e=>{if(e.repeat||e.target.tagName==='SELECT'||$('#full').open)return;
+ if(['1','2','3'].includes(e.key))answer(['same','different','uncertain'][+e.key-1]);
+ if(e.key==='ArrowRight')$('#next').click();if(e.key==='ArrowLeft')$('#prev').click()};
+$('#export').onclick=()=>{
+ const rows=['id,sequence,old,new,start,answer,view_ms,edits'];
+ for(const c of cases){const r=data[c.id];if(r)rows.push([c.id,c.seq,c.old,c.new,c.start,r.answer,r.ms,r.edits].join(','))}
+ const url=URL.createObjectURL(new Blob([rows.join('\n')+'\n'],{type:'text/csv'}));const link=document.createElement('a');link.href=url;link.download='uavdt-review.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
+};
+show(Math.max(0,cases.findIndex(c=>!data[c.id])));
+</script></html>
