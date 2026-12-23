@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>节点 23 · 车辆断点复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#17374a;background:#f2f5f7;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1050px;margin:auto;padding:12px 18px}header,nav,.bar,.group,.images{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,nav,.bar{justify-content:space-between}progress{width:100%;height:8px;accent-color:#07756a}h1{font-size:23px;margin:6px 0}
+button{font:inherit;cursor:pointer;border-radius:7px;border:1px solid #acbfc9;color:inherit;padding:6px 13px;background:#fff}
+button:disabled{cursor:default;opacity:.45}button:focus-visible,button:not(:disabled):hover{outline:2px solid #038a80}
+.main,button[aria-pressed=true]{background:#00675e;color:white;border-color:#00675e}
+#intro,#finish{background:white;border-radius:12px;padding:24px;margin:6vh auto;max-width:800px}
+article{background:#fff;border-radius:10px;padding:8px 13px;margin:8px 0;border-left:5px solid #068bbb}
+article:first-child{border-color:#e6ac00}.images{justify-content:center;flex-wrap:nowrap;margin-top:6px}
+.images button{padding:0 0 1px;width:24%;border-color:#c6d1d6;font-size:13px}
+.images canvas{display:block;width:100%;max-height:15vh;object-fit:contain;background:#19232c;border-radius:6px 6px 0 0}
+small{font-size:14px;color:#456273}.group button{padding:4px 10px}nav{position:sticky;bottom:0;padding:10px 4px;background:#f2f5f7}
+dialog{max-width:98vw;max-height:98vh;border:0;border-radius:10px;padding:12px}
+dialog::backdrop{background:#071827ce}#full{width:100%;max-height:78vh;object-fit:contain;display:block}
+#carry{background:#fff5c4;padding:8px 12px;border-left:4px solid #dcaa17}#notice{color:#9e3c0e}#expand{width:100%;padding:9px}#step{color:#07594f;font-weight:700}
+[hidden]{display:none!important}@media(max-width:660px){main{padding:8px}.group{gap:4px}.group button{font-size:14px;padding:4px}.images{gap:3px}}
+article{display:grid;grid-template-columns:minmax(240px,1fr) minmax(230px,36%);align-items:center;gap:10px;margin:5px 0}article .images{margin:0;gap:5px}.images button{width:33%;font-size:12px}article .group{gap:4px}.images canvas{max-height:12vh}.group button{font-size:15px}#notice{color:#96441c}#hint{min-width:140px;font-size:14px}nav{border-top:1px solid #c8d4d9}details{padding:7px 0}@media(max-width:765px){article{display:block}.group{margin-top:6px}.images canvas{max-height:14vh}}</style></head><body><main>
+<header><strong>节点 23　/　车辆断点复核</strong><span id="step"></span><button id="pause" hidden>暂停</button></header>
+<progress id="progress" value="0" max="20"></progress><div id="notice"></div>
+<section id="intro"><h1 id="title">黄框里的车，之前出现在哪里？</h1>
+<p>先判断黄框内的目标。若是车辆，再逐一判断每个蓝框与它是否同车。蓝框是更早的画面，各段可同时属于同一辆车。以每段框中跟踪的对象为准。</p>
+<p>看得出车辆但框明显偏离时，请用“框偏”选项。框中跟踪的并非车辆时选“非车辆”。看不清就选“无法判断”。点图可查看全景。</p>
+<p>先做 20 组初审，再换序验收这 20 组。结果有差异时会请你重新核对。部分初审在找到最近的同车段后可提前结束，也可手动展开。每组确认前都可以改答，提交后进入下一组。</p>
+<p><small>切换窗口自动暂停。完成后请下载答卷，并将文件保留在下载目录。</small></p>
+<button id="begin" class="main" disabled>正在准备本地图片…</button></section>
+<section id="work" hidden><div id="panels"></div>
+<nav><small id="hint"></small><button id="more" hidden>查看其余候选</button><button id="next" class="main" disabled>确认并继续</button></nav></section>
+<section id="finish" hidden><h1>复核已完成</h1><p>请下载 node23-review.json 并保留在下载目录。</p><button id="download" class="main">下载答卷</button></section>
+<dialog id="popup"><canvas id="full"></canvas><div class="bar"><b id="caption"></b><button id="close">返回本组</button></div></dialog>
+</main><script>
+"use strict";
+const data=/*PAYLOAD*/null;
+const $=id=>document.getElementById(id);
+if(!data){$("begin").textContent="空白模板，请打开生成的本地复核页"}else{
+const images=[],N=data.tasks.length,phases=["初审","换序验收","差异复核"];
+const indexes=data.tasks.map((_,k)=>k);
+const queue=indexes.concat([...indexes].sort((a,b)=>data.tasks[a].qa-data.tasks[b].qa));
+const fresh=(j,k)=>({j,k,target:null,labels:data.tasks[k].prior.map(()=>null),all:false,seen:[],active:0,detail:0,views:0,edits:0,pauses:0,done:false});
+let rows=queue.map(freshIndex),i=0,stamp=null,ready=0;
+function freshIndex(k,j){return fresh(j,k)}
+function warn(){$("notice").textContent="浏览器无法保存进度，请勿中途关页。"}
+try{
+ const saved=JSON.parse(localStorage.getItem(data.tag));
+ if(saved&&saved.i>=0&&saved.rows.length>=2*N&&saved.i<=saved.rows.length){rows=saved.rows;i=saved.i}
+}catch(e){warn()}
+function save(){try{localStorage.setItem(data.tag,JSON.stringify({rows,i}))}catch(e){warn()}}
+function vehicle(r){return ["vehicle","shift"].includes(r.target)}
+function same(y){return y==="same"||y==="same_shift"}
+function last(t,k){return t.prior[k].at(-1)[1]}
+function visible(r,t){
+ if(!vehicle(r))return [];
+ if(r.j>=N)return r.j>=2*N?[...t.order].reverse():t.order;
+ const indices=t.prior.map((_,k)=>k);
+ if(!t.selective||r.all)return indices;
+ const hits=indices.filter(k=>r.labels[k]==="same");
+ if(!hits.length||r.target!=="vehicle"||r.labels.includes("same_shift"))return indices;
+ const end=Math.max(...hits.map(k=>last(t,k)));
+ return indices.filter(k=>r.seen.includes(k)||last(t,k)>=end);
+}
+function decision(r){
+ if(!vehicle(r))return r.target;
+ const t=data.tasks[r.k],ids=t.prior.map((_,k)=>k);
+ const hits=ids.filter(k=>same(r.labels[k]));
+ const end=Math.max(...hits.map(k=>last(t,k)));
+ const best=hits.filter(k=>last(t,k)===end);
+ if(best.length>1||ids.some(k=>last(t,k)>=end&&[null,"uncertain"].includes(r.labels[k])))return "uncertain";
+ return r.target+"-"+(best.length?r.labels[best[0]]+"-"+best[0]:"none");
+}
+function turn(k){
+ for(const s of ["intro","work","finish"])$(s).hidden=s!==k;
+ $("pause").hidden=k!=="work";
+ const h=Math.min(2,Math.floor(i/N)),count=h<2?N:rows.length-2*N;
+ $("step").textContent=i===rows.length?"全部完成":phases[h]+"　"+(i-h*N+1)+" / "+count;
+ $("progress").max=Math.max(1,count);$("progress").value=i===rows.length?Math.max(1,count):i-h*N;
+}
+function tick(){
+ if(stamp===null)return;
+ const now=performance.now(),ms=Math.max(0,Math.round(now-stamp));stamp=now;
+ rows[i].active+=ms;
+ if($("popup").open)rows[i].detail+=ms;
+}
+function draw(c,pic,colour,full){
+ const [index,frame,x,y,w,h]=pic,img=images[index];
+ const scale=full?1:Math.min(8,600/Math.max(70,2.6*w,4.2*h)),pad=full?2:4;
+ const dx=full?0:300-(x+w/2)*scale,dy=full?0:160-(y+h/2)*scale;
+ c.width=full?img.naturalWidth:600;c.height=full?img.naturalHeight:320;
+ const ctx=c.getContext("2d");ctx.drawImage(img,dx,dy,img.naturalWidth*scale,img.naturalHeight*scale);
+ if(!colour)return;for(const [col,line] of [["#101922",pad+2],[colour,pad]]){
+ ctx.strokeStyle=col;ctx.lineWidth=line;ctx.strokeRect(x*scale+dx-pad,y*scale+dy-pad,w*scale+2*pad,h*scale+2*pad)}
+}
+
+function card(r,pics,k,num){
+ const yellow=k<0,title=yellow?"黄框 · 后段":"蓝框 "+num+" · 前段",colour=yellow?"#ffdf30":"#31deff";
+ const el=document.createElement("article"),strip=document.createElement("div"),right=document.createElement("div"),grp=document.createElement("div");
+ strip.className="images";grp.className="group";right.textContent=title;
+ for(const p of pics){
+   const b=document.createElement("button"),c=document.createElement("canvas");draw(c,p,colour,false);
+   b.append(c,"第 "+p[1]+" 帧");strip.append(b);
+   b.onclick=()=>{if(stamp===null)return;tick();r.views++;save();draw($("full"),p,colour,true);$("caption").textContent=title+" · 第 "+p[1]+" 帧";$("popup").showModal()};
+ }
+ const options=yellow?{vehicle:"是车辆",shift:"车辆·框偏",other:"非车辆",uncertain:"无法判断"}:{same:"同一辆车",different:"不同车辆",same_shift:"同车·框偏",different_shift:"异车·框偏",other:"非车辆",uncertain:"无法判断"};
+ const before=yellow?r.target:r.labels[k];
+ for(const [value,label] of Object.entries(options)){
+   const b=document.createElement("button");b.textContent=label;b.setAttribute("aria-pressed",String(before===value));
+   b.onclick=()=>{
+     if(stamp===null||before===value)return;
+     tick();if(before!==null)r.edits++;
+     if(yellow){r.target=value;if(!vehicle(r))r.labels.fill(null)}
+     else r.labels[k]=value;
+     paint();
+   };
+   grp.append(b);
+ }
+ right.append(grp);el.append(strip,right);$("panels").append(el);
+}
+function paint(){
+ const r=rows[i],t=data.tasks[r.k];turn("work");$("panels").replaceChildren();card(r,t.target,-1,0);
+ const ids=visible(r,t);
+ for(const [num,k] of ids.entries()){
+   if(!r.seen.includes(k))r.seen.push(k);
+   card(r,t.prior[k],k,num+1);
+   if(i<N&&!r.labels[k])break;
+ }
+ const complete=r.target&&ids.every(k=>r.labels[k]);
+ const skip=vehicle(r)&&ids.length<t.prior.length;
+ $("next").disabled=!complete;
+ $("more").hidden=!skip;
+ $("hint").textContent=skip?"较早候选可以留到验收。":complete?"请核对本组选择后提交。":"可多段同车。点击图片放大，无法判断时请勿猜测。";
+ ready=performance.now()+220;save();
+}
+function start(){
+ if(i===rows.length){turn("finish");return}
+ stamp=performance.now();paint();window.scrollTo(0,0)
+}
+function pause(){
+ if(stamp===null)return;
+ tick();stamp=null;
+ if($("popup").open)$("popup").close();
+ rows[i].pauses++;save();$("title").textContent="计时已暂停";$("begin").textContent="继续本组";turn("intro")
+}
+$("next").onclick=()=>{
+ if(stamp===null||performance.now()<ready||$("next").disabled)return;
+ tick();stamp=null;const r=rows[i];r.done=true;
+ if(i>=N&&i<2*N&&decision(r)!==decision(rows[r.k]))rows.push(fresh(rows.length,r.k));
+ i++;save();start();
+};
+$("more").onclick=()=>{if(stamp!==null){tick();rows[i].all=true;paint()}};
+$("pause").onclick=pause;$("close").onclick=()=>{tick();$("popup").close();save()};
+$("popup").oncancel=()=>{tick();save()};
+window.addEventListener("blur",pause);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});
+window.addEventListener("pagehide",pause);
+$("download").onclick=()=>{
+ if(!rows.every(r=>r.done&&r.active>0))return;
+ const url=URL.createObjectURL(new Blob([JSON.stringify({tag:data.tag,rows})],{type:"application/json"}));
+ const a=document.createElement("a");a.href=url;a.download="node23-review.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)
+};
+turn("intro");
+if(i===rows.length)turn("finish");
+else Promise.all(data.images.map(src=>{
+ const img=new Image();images.push(img);img.src="data:image/jpeg;base64,"+src;return img.decode()
+})).then(()=>{$("begin").disabled=false;$("begin").textContent=i?"继续复核":"开始复核";$("begin").onclick=start}).catch(()=>{$("title").textContent="图片加载失败，请使用完整的复核文件。"});
+}
+</script></body></html>
