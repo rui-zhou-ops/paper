@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>节点 15 · 车辆身份复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f6;color:#173343;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1170px;margin:auto;padding:12px 18px}h1,h2,p{margin:0 0 12px}h1{font-size:20px;margin:0}h2{font-size:24px}
+header,footer,.line,.group{display:flex;align-items:center;gap:10px}header,footer{justify-content:space-between}
+article{background:white;border:1px solid #d5e3e7;border-radius:16px;padding:28px;max-width:690px;margin:8vh auto}
+progress{display:block;width:100%;height:8px;accent-color:#00716a;margin:10px 0 14px}small{color:#46626d}
+button{background:white;color:#153742;border:1px solid #b1c4cc;font:inherit;font-weight:600;cursor:pointer;border-radius:8px;padding:7px 15px}
+button:hover{border-color:#006b61}button[aria-pressed=true],.primary{background:#006b61;color:white;border-color:#006b61}
+button:disabled{opacity:.48;cursor:default}button:focus-visible{outline:3px solid #e78716}
+.line{padding:6px 9px;margin:5px 0;justify-content:center;background:#0f2836;color:#fff;border-radius:10px}
+.line b{min-width:62px;text-align:center}.line canvas{width:28%;aspect-ratio:2;max-width:31vh;border-radius:4px;min-width:0;cursor:zoom-in}
+.group{margin:6px 0;flex-wrap:wrap}.group strong{min-width:95px}
+footer{position:sticky;bottom:0;padding:5px 0;background:#f1f5f6}
+dialog{padding:10px;background:#0f2836;border:0;border-radius:9px;text-align:center}dialog::backdrop{background:#061422dc}
+dialog canvas{display:block;width:min(90vw,143vh);margin:0 auto 8px;cursor:zoom-out}
+[hidden]{display:none!important}#notice{color:#a13e10}
+@media(max-width:750px){main{padding:8px}h1{font-size:16px}button{font-size:14px;padding:7px}.line{gap:3px}.line b{min-width:36px;font-size:12px}.group{gap:4px}.group strong{min-width:42px;font-size:13px}footer{display:block}article{margin:3vh auto}}
+</style>
+<main>
+<header><h1>车辆身份复核 · 15</h1><span id="count"></span><button id="pause" hidden>暂停</button></header>
+<progress id="meter"></progress><div id="notice" role="alert"></div>
+<article id="start">
+<h2 id="intro">与黄框原车逐个比较</h2>
+<p>每页有一个或两个蓝框候选。请分别判断每个候选与黄框原车是否为同一辆车。<b>A 和 B 都属于原车时，两行都选“同车”。</b>只判断车辆身份，不用决定先接哪段。</p>
+<p>每行按帧号从左到右排列。点图可看完整画面。该候选或原框明显没有车辆时，选“非车辆”。看不清就选“无法判断”，无需猜测。</p>
+<p>逐行选择后点击确认。页面会保存进度，切换窗口自动暂停。请使用同一台电脑和浏览器，完成后下载记录。</p>
+<p><small>本页离线运行，记录选择、首次作答时间、页内用时、暂停和修改次数。数据保存在本机，不会自动上传。</small></p>
+<button id="begin" class="primary">开始复核</button></article>
+<section id="work" hidden>
+<div>蓝框和黄框是同一辆车吗？ <small>点图放大 · 每行独立作答 · 可以都选同车</small></div>
+<div id="frames"></div><footer><div id="choices"></div><button id="next" class="primary" disabled>确认并继续</button></footer>
+</section>
+<article id="done" hidden><h2>复核已完成</h2><p>请下载记录到下载目录，之后在对话中告知已完成。</p><button id="export" class="primary">下载 node15-time.json</button></article>
+<dialog id="zoom"><canvas id="full"></canvas><button id="close">返回复核</button></dialog></main>
+<script>
+"use strict";
+const data=/*PAYLOAD*/null;
+const el=id=>document.getElementById(id);
+if(!data){el("begin").disabled=true;el("notice").textContent="这是空白模板，请打开本机生成的复核页。"}
+else{
+let state={rows:[],current:null},running=false,stamp=0,ticket=0,loading=false;
+try{const cached=localStorage.getItem(data.tag);if(cached)state=JSON.parse(cached)}catch{}
+const save=()=>{try{localStorage.setItem(data.tag,JSON.stringify(state))}catch{el("notice").textContent="浏览器无法保存进度，请勿关闭页面。"}};
+function update(){
+ const n=state.rows.length,total=data.items.length;el("meter").max=total;el("meter").value=n;
+ el("count").textContent="已完成 "+n+" / "+total;
+ el("begin").disabled=loading;
+ if(n===total){el("done").hidden=false;el("start").hidden=true}
+ else if(state.current||n){el("intro").textContent="进度已保存";el("begin").textContent="继续复核"}
+}
+function tick(){if(running){const now=performance.now();state.current.active+=now-stamp;stamp=now}}
+function pause(){
+ if(!running&&!loading)return;
+ ++ticket;loading=false;
+ if(running){tick();state.current.pauses++;running=false}
+ if(el("zoom").open)el("zoom").close();
+ el("work").hidden=el("pause").hidden=true;el("start").hidden=false;save();update()
+}
+function draw(c,img,rec,original,full=false){
+ const [,f,x,y,w,h]=rec,W=img.naturalWidth,H=img.naturalHeight;
+ const sw=full?W:Math.min(W,Math.max(210,3*w,4.3*h)),sh=full?H:sw/2;
+ const left=Math.max(0,Math.min(W-sw,x+w/2-sw/2)),top=Math.max(0,Math.min(H-sh,y+h/2-sh/2));
+ c.width=full?W:660;c.height=full?H:330;
+ const g=c.getContext("2d"),k=c.width/sw;g.drawImage(img,left,top,sw,sh,0,0,c.width,c.height);
+ const box=[(x-left)*k-2,(y-top)*k-2,w*k+4,h*k+4];
+ g.lineWidth=full?4:7;g.strokeStyle="#0009";g.strokeRect(...box);
+ g.lineWidth=full?2:4;g.strokeStyle=original?"#ffde44":"#43dcff";g.strokeRect(...box);
+ const tx=box[0]<153&&box[1]<48?c.width-150:0;
+ g.fillStyle="#102733dc";g.fillRect(tx,0,150,43);g.font=full?"18px sans-serif":"bold 27px sans-serif";g.fillStyle="white";g.fillText("帧 "+f,tx+10,30);
+ if(!full)c.onclick=()=>{draw(el("full"),img,rec,original,true);el("zoom").showModal()}
+}
+function controls(){
+ const r=state.current;el("choices").replaceChildren();
+ r.answers.forEach((value,i)=>{
+  const group=document.createElement("div");group.className="group";
+  const title=document.createElement("strong");title.textContent=["A 与原车","B 与原车"][i];group.append(title);
+  for(const [key,text] of [["same","同车"],["different","不同车"],["unknown","无法判断"],["invalid","非车辆"]]){
+   const b=document.createElement("button");b.textContent=text;b.setAttribute("aria-pressed",String(value===key));
+   b.onclick=()=>{if(!running||value===key)return;tick();if(!r.first)r.first=Math.max(1,Math.round(r.active));
+    if(value)r.edits++;r.answers[i]=key;controls();save()};
+   group.append(b)
+  }
+  el("choices").append(group)
+ });
+ el("next").disabled=!r.answers.every(Boolean);el("next").textContent=r.item===data.items.length?"确认并完成":"确认并继续"
+}
+async function start(){
+ if(loading||running||state.rows.length>=data.items.length)return;
+ const token=++ticket;loading=true;update();const t=data.items[state.rows.length],images={};
+ try{await Promise.all(t.pictures.flat().map(async ([id])=>{const img=new Image();img.src="data:image/jpeg;base64,"+data.images[id];images[id]=img;await img.decode()}))}
+ catch{if(token===ticket){loading=false;el("start").hidden=false;el("notice").textContent="图片加载失败，请重新打开离线页。";update()}return}
+ if(token!==ticket)return;
+ loading=false;if(document.hidden||!document.hasFocus()){el("start").hidden=false;update();return}
+ el("frames").replaceChildren();
+ for(const [i,row] of t.pictures.entries()){
+  const line=document.createElement("div");line.className="line";const name=document.createElement("b");name.textContent=["原轨迹","候选 A","候选 B"][i];line.append(name);
+  for(const rec of row.slice().sort((a,b)=>a[1]-b[1])){const c=document.createElement("canvas");draw(c,images[rec[0]],rec,i===0);line.append(c)}
+  el("frames").append(line)
+ }
+ if(!state.current)state.current={item:t.item,answers:Array(t.pictures.length-1).fill(""),active:0,first:0,pauses:0,edits:0,started:Date.now()};
+ controls();el("start").hidden=true;el("pause").hidden=el("work").hidden=false;window.scrollTo(0,0);running=true;stamp=performance.now();save()
+}
+el("next").onclick=()=>{
+ const r=state.current;if(!running||!r.answers.every(Boolean))return;
+ tick();running=false;r.active=Math.max(r.first,Math.round(r.active));r.wall=Math.max(r.active,Date.now()-r.started);delete r.started;
+ state.rows.push(r);state.current=null;el("work").hidden=el("pause").hidden=true;save();update();start()
+};
+el("export").onclick=()=>{
+ if(state.rows.length!==data.items.length)return;
+ const a=document.createElement("a"),file=new Blob([JSON.stringify({tag:data.tag,rows:state.rows})],{type:"application/json"});
+ a.download="node15-time.json";a.href=URL.createObjectURL(file);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+};
+el("begin").onclick=start;el("pause").onclick=pause;el("full").onclick=el("close").onclick=()=>el("zoom").close();
+window.addEventListener("blur",pause);window.addEventListener("pagehide",pause);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});
+setInterval(()=>{if(running){tick();save()}},1000);update()
+}
+</script></html>

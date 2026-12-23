@@ -29,6 +29,7 @@
 | 2026-12-23 12:49–13:00 | 节点 14 续 · 36 题真实计时与优先队列成本外推 | [补充方案 13c6b78](https://github.com/rui52866/paper/commit/13c6b7828d686e9cf9241b26bf4395105c480478) · [报告与复算](risk_uav/cost_v2/STRATA_TIME.md) · [实测与外推汇总](risk_uav/cost_v2/results/strata/timing/) · [程序](risk_uav/cost_v2/strata_time_analysis.py) |
 | 2026-12-23 13:02–13:07 | 节点 14 勘误 · 两个候选均属原车的选项和独立补录 | [勘误与复算](risk_uav/cost_v2/STRATA_TIME.md#choice-fix) · [参考统计](risk_uav/cost_v2/results/strata/timing/posthoc_conflict_choices.csv) · [校验程序](risk_uav/cost_v2/strata_timing.py) |
 | 2026-12-23 13:10–13:15 | 节点 14 补录 · 核对双匹配与旧版计时敏感性 | [研究报告与复算](risk_uav/cost_v2/STRATA_CORRECTIONS.md) · [程序](risk_uav/cost_v2/strata_corrections.py) · [汇总](risk_uav/cost_v2/results/strata/corrections/) · [测试](risk_uav/cost_v2/test_strata_corrections.py) |
+| 2026-12-23 13:19–13:36 | 节点 15 · 身份与直接接续分离、六段验证与真实单价下的任务分配 | [预设方案 6e94921](https://github.com/rui52866/paper/commit/6e9492106279c9ba56b67d4828ee16366ec5e9ef) · [评分前锁定 4bb1414](https://github.com/rui52866/paper/commit/4bb14147afd33eedf6e4e6e10c70c88f54063792) · [报告与复算](risk_uav/cost_v2/PATHS.md) · [汇总](risk_uav/cost_v2/results/paths/) · [补充计时](risk_uav/cost_v2/PATHS_TRIAL.md) |
 
 ## 从仓库根目录运行
 

@@ -17,7 +17,7 @@ def version_tag(corrections=False):
     return tag() + ("-conflicts-v2" if corrections else "-time-v2")
 
 
-def build(tables, frames, tracks, out, corrections=False):
+def panels(tables, frames, tracks, corrections=False):
     images = {}
     tasks = []
     data = {}
@@ -67,11 +67,16 @@ def build(tables, frames, tracks, out, corrections=False):
                 width=int(tables["roster"].set_index("seq").loc[s, "width"]),
             )
         )
+    return tasks, [s for _, s in images.values()]
+
+
+def build(tables, frames, tracks, out, corrections=False):
+    tasks, images = panels(tables, frames, tracks, corrections)
     payload = dict(
         tag=version_tag(corrections),
         corrections=corrections,
         items=tasks,
-        images=[s for _, s in images.values()],
+        images=images,
     )
     page = (HERE / "strata_review.html").read_text(encoding="utf8")
     with out.open("x", encoding="utf8", newline="\n") as f:

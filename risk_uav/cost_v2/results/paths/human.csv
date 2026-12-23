@@ -1,0 +1,5 @@
+scope,version,n,positive,negative,unresolved,components,closure,multi,complete,overlap,missing,contradiction,planned,direct,removed_shortcut,inferred_bridge,correct,wrong,returns,unknown,skip,all_edges_supported,multi_supported
+C,v1,12,10,2,1,10,10,0,10,0,0,0,10,10,0,0,2,0,0,8,0,2,0
+C,v2,12,13,9,1,10,16,3,7,0,3,0,13,10,3,0,2,0,0,8,0,2,0
+all,v1,36,33,2,2,33,33,0,33,0,0,0,33,33,0,0,12,0,0,21,1,11,0
+all,v2,36,36,9,2,33,39,3,30,0,3,0,36,33,3,0,12,0,0,21,1,11,0
