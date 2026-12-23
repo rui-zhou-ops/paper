@@ -1,0 +1,3 @@
+seq,frames,gt_frames,gt_boxes,gt_ids,tracked_frames,track_boxes,matched_boxes,fragments,at_least_five,possible_before_gate,possible_after_gate,possible_after_wait,events
+M0210,583,583,6521,33,130,233,165,65,16,2,2,2,34
+M1008,569,569,3982,11,567,2427,2074,97,51,27,27,27,70

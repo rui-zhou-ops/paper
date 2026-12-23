@@ -1,0 +1,16 @@
+seq,method,joint,other,common,changed_first
+total,no_road,2,2,2,0
+total,fusion,2,2,2,3
+total,no_aux,2,2,2,3
+total,path,2,2,2,
+total,score,2,6,1,24
+M0210,no_road,0,0,0,0
+M0210,fusion,0,0,0,0
+M0210,no_aux,0,0,0,0
+M0210,path,0,0,0,
+M0210,score,0,0,0,7
+M1008,no_road,2,2,2,0
+M1008,fusion,2,2,2,3
+M1008,no_aux,2,2,2,3
+M1008,path,2,2,2,
+M1008,score,2,6,1,17

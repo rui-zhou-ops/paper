@@ -1,0 +1,13 @@
+seq,mode,hidden,common,same,different,unresolved,joint_only,joint_only_same,joint_only_different,joint_only_unresolved
+total,joint,6,6,0,4,2,0,0,0,0
+M0210,joint,0,0,0,0,0,0,0,0,0
+M1008,joint,6,6,0,4,2,0,0,0,0
+total,no_road,6,6,0,4,2,0,0,0,0
+M0210,no_road,0,0,0,0,0,0,0,0,0
+M1008,no_road,6,6,0,4,2,0,0,0,0
+total,no_aux,1,1,0,1,0,5,0,3,2
+M0210,no_aux,0,0,0,0,0,0,0,0,0
+M1008,no_aux,1,1,0,1,0,5,0,3,2
+total,low,6,6,0,4,2,0,0,0,0
+M0210,low,0,0,0,0,0,0,0,0,0
+M1008,low,6,6,0,4,2,0,0,0,0

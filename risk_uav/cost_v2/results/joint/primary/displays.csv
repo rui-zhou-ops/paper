@@ -1,0 +1,10 @@
+seq,ui,manual,with_candidates,no_proposal,shown,extra,affected,hidden,correct,wrong,returns,unknown,all_same_hidden,equivalent_s
+total,full,54,53,1,74,21,0,0,0,0,0,0,0,304.9875
+total,foldable,54,53,1,68,15,5,6,0,4,0,2,0,304.9875
+total,low,54,53,1,68,15,5,6,0,4,0,2,0,304.9875
+M0210,full,6,6,0,6,0,0,0,0,0,0,0,0,33.8875
+M0210,foldable,6,6,0,6,0,0,0,0,0,0,0,0,33.8875
+M0210,low,6,6,0,6,0,0,0,0,0,0,0,0,33.8875
+M1008,full,48,47,1,68,21,0,0,0,0,0,0,0,271.1
+M1008,foldable,48,47,1,62,15,5,6,0,4,0,2,0,271.1
+M1008,low,48,47,1,62,15,5,6,0,4,0,2,0,271.1
