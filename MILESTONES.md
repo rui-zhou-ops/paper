@@ -23,6 +23,7 @@
 | 2026-12-22 21:18–21:22 | 第一组独立复核完成，按规则首轮停止 | [核验结果](risk_uav/cost_v2/AUDIT_OBSERVED.md) · [论文更新](risk_uav/cost_v2/results/audit_draft.pdf) · [计算程序](risk_uav/cost_v2/audit_outcome.py) |
 | 2026-12-22 22:03–22:10 | 创新性核查与人工答案对相邻断点的作用 | [文献与实验](risk_uav/cost_v2/FEEDBACK_CHECK.md) · [对照程序](risk_uav/cost_v2/feedback_ablation.py) · [汇总](risk_uav/cost_v2/results/feedback_ablation.csv) |
 | 2026-12-23 11:18–11:27 | 节点 11 · 真实回答没有稳定改善直接邻边预测 | [拟合前方案 33a7bff](https://github.com/rui52866/paper/commit/33a7bff5e39c1824e9f2f0efd1a0aed500e35e50) · [研究结论与复算](risk_uav/cost_v2/NEIGHBOR_VALUE.md) · [程序](risk_uav/cost_v2/neighbor_value.py) · [汇总](risk_uav/cost_v2/results/neighbor_value.csv) · [测试](risk_uav/cost_v2/test_neighbor_value.py) |
+| 2026-12-23 11:30–11:41 | 节点 12 · 直接核验的优先顺序与逐视频分配上限 | [拟合前方案 988d244](https://github.com/rui52866/paper/commit/988d244d3dc1158ede6b513f01a0b085a60af4d8) · [研究结论与复算](risk_uav/cost_v2/ALLOCATION.md) · [整数规划](risk_uav/cost_v2/allocation.py) · [抽查计算](risk_uav/cost_v2/allocation_audit.py) · [主表](risk_uav/cost_v2/results/allocation_summary.csv) |
 
 ## 从仓库根目录运行
 

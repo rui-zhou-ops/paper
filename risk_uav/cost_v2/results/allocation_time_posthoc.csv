@@ -1,0 +1,16 @@
+priority,budget,n,issues,flagged_issues,extra_flags
+issue_first,0.1,20,2,2,3
+issue_first,0.25,64,6,6,5
+issue_first,0.3333333333,104,6,6,7
+issue_first,0.5,193,6,6,9
+issue_first,1,400,6,6,11
+low_score,0.1,38,0,0,2
+low_score,0.25,105,1,1,5
+low_score,0.3333333333,123,2,2,5
+low_score,0.5,189,4,4,8
+low_score,1,400,6,6,11
+issue_early,0.1,21,2,2,3
+issue_early,0.25,72,5,5,4
+issue_early,0.3333333333,108,6,6,6
+issue_early,0.5,196,6,6,7
+issue_early,1,400,6,6,11

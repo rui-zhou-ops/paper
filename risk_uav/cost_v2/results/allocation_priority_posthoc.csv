@@ -1,0 +1,10 @@
+priority,n,issues,unresolved,strict_fails
+issue_first,100,3,33,36
+issue_first,200,4,62,66
+issue_first,1362,6,305,311
+low_score,100,0,53,53
+low_score,200,1,84,85
+low_score,1362,6,305,311
+issue_early,100,3,29,32
+issue_early,200,4,52,56
+issue_early,1362,6,305,311
