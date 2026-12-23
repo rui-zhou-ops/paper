@@ -1,0 +1,10 @@
+{
+  "source": "held",
+  "fixed_cut": 1.01,
+  "files": {
+    "roster": "0482dfd436a314ec3db04e2a24148f7326e92661cb28a569440eaab703c2bb3e",
+    "pool": "fbe098abb06a72f00a3c319b1669fd22b89267d2167e2d86f08170350b922eb0",
+    "queues": "dc47a5920c23ad3e168a450eb4a665796515d950db8cef0d006e70f11ac91d12",
+    "automatic": "758788b1a41b014d3e0bd14d4cd716b382269d5238981d3d4d3f68902317b1ee"
+  }
+}

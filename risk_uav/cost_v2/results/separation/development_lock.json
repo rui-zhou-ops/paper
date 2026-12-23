@@ -1,0 +1,10 @@
+{
+  "source": "development",
+  "fixed_cut": null,
+  "files": {
+    "roster": "9afd4617dcdb27120656d3d25b115f57f791fbddd9bfe4562c90c0ac08ee048d",
+    "pool": "2474cf10d7611870db29e6b57e39d336357c2ec29592e4e680b35d2addafc910",
+    "queues": "1be30efcd7fdbb1d4f4ff95e4341416623e1be6d033266a86b915b814df843cf",
+    "automatic": "96fb22d893921cb8b729ded131e8c427690c5c6793bc97b69244bb16f450f475"
+  }
+}
