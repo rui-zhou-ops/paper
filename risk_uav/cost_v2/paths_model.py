@@ -90,12 +90,12 @@ def development(folder13, folder14, archive, out):
         )
 
 
-def estimate(cache, folder):
+def estimate(cache, folder, videos=VIDEOS):
     with np.load(cache, allow_pickle=False) as d:
         seq = pd.Series(d["seq"])
         require(set(seq) == set(OLD13) | set(OLD14), "Not old development data")
         x, y = d["x"], d["y"]
-    k, q, spans = evidence(folder, VIDEOS)
+    k, q, spans = evidence(folder, videos)
     fused = np.vstack([x, q])
     known = np.isin(y, ["correct", "wrong"])
     targets = k.seq.str[:3].map(FOLD)

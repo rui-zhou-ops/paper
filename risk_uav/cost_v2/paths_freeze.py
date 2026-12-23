@@ -37,13 +37,13 @@ def volume(graph, base):
     return pd.concat(out, ignore_index=True)
 
 
-def freeze(folder, cache, out):
-    raw, roster = predict(folder, VIDEOS)
+def legacy_tables(folder, cache, videos=VIDEOS):
+    raw, roster = predict(folder, videos)
     pool = structure(raw)
     base = decide(raw, pool, int(roster.events.sum()))
     old_queues = queues(manual(pool, base))
     print(roster[["seq", "events", "frames", "width"]], flush=True)
-    pred, spans = estimate(cache, folder)
+    pred, spans = estimate(cache, folder, videos)
     require(
         len(pred) == len(raw) and len(pred.merge(raw, on=PAIR)) == len(raw),
         "Candidate mismatch",
@@ -53,7 +53,7 @@ def freeze(folder, cache, out):
     jobs = options(pool, graph, spans, auto)
     print(auto.groupby(["method", "seq"]).size(), jobs.role.value_counts(), flush=True)
     plan = schedules(jobs)
-    tables = dict(
+    return dict(
         roster=roster,
         pool=pool,
         automatic=pd.concat([base, auto, volume(graph, base)], ignore_index=True),
@@ -63,6 +63,9 @@ def freeze(folder, cache, out):
         jobs=jobs,
         plan=plan,
     )
+
+
+def seal(tables, out):
     out.mkdir(parents=True, exist_ok=False)
     receipt = {}
     for name, d in tables.items():
@@ -75,8 +78,12 @@ def freeze(folder, cache, out):
     )
 
 
-def locked(folder):
-    receipt = json.loads((PUBLIC / "lock.json").read_text())
+def freeze(folder, cache, out):
+    seal(legacy_tables(folder, cache), out)
+
+
+def locked(folder, public=PUBLIC):
+    receipt = json.loads((public / "lock.json").read_text())
     require(receipt == json.loads((folder / "lock.json").read_text()), "Wrong lock")
     tables = {}
     for key, sha in receipt.items():

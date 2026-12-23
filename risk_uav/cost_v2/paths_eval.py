@@ -13,7 +13,7 @@ from strata_eval import evaluate
 from separation_eval import held_reference
 
 
-def automatic(t, labels, ends):
+def automatic(t, labels, ends, extra=()):
     idx = supported(ends)
     graph = t["graph"].merge(labels, on=PAIR, validate="one_to_one")
     d = t["automatic"].merge(graph, on=PAIR, validate="many_to_one", how="left")
@@ -23,7 +23,7 @@ def automatic(t, labels, ends):
     )
     rows = []
     for m, r in product(
-        (*AUTO14, *PATHS, "vol_id", "vol_path"), t["roster"].itertuples()
+        (*AUTO14, *PATHS, "vol_id", "vol_path", *extra), t["roster"].itertuples()
     ):
         v = d[(d.method == m) & (d.seq == r.seq)]
         loss = (1 - v.p) if m in ("identity_only", "vol_id") else v.g
