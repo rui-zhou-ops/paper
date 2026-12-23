@@ -58,14 +58,14 @@ def risk(t):
     return pd.DataFrame(rows)
 
 
-def evaluate(base):
-    t = frozen(base)
+def evaluate(base, *, snapshots=frozen, open_checked=Checked):
+    t = snapshots(base)
     local = []
     scenes = []
     identity = []
     keys = ["seq", "a", "b"]
     actions = t["actions"].groupby(keys)
-    with Checked(base) as z:
+    with open_checked(base) as z:
         for r in t["roster"].itertuples():
             s = r.seq
             root = base / "front" / s

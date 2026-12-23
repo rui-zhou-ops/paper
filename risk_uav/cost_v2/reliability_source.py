@@ -11,21 +11,21 @@ PIN = "566d08fb53fff4e539f386f5a408ccf17854fd53814dc756bdede2de1dbb4014"
 MANIFEST = Path(__file__).parent / "results/reliability/members.csv"
 
 
-def manifest(z, path):
+def manifest(z, path, videos=VIDEOS):
     with path.open("x", encoding="ascii", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["seq", "frames", "label_size", "label_crc"])
-        for s, n in VIDEOS.items():
+        for s, n in videos.items():
             x = z.getinfo(f"{TRAIN}/annotations/{s}.txt")
             w.writerow([s, n, x.file_size, x.CRC])
 
 
 class Checked:
-    def __init__(self, base):
+    def __init__(self, base, *, manifest_path=MANIFEST, videos=VIDEOS):
         self.base = base
-        with MANIFEST.open(encoding="ascii") as f:
+        with manifest_path.open(encoding="ascii") as f:
             self.info = {r["seq"]: r for r in csv.DictReader(f)}
-        if set(self.info) != set(VIDEOS):
+        if {s: int(v["frames"]) for s, v in self.info.items()} != videos:
             raise ValueError("Wrong sequences")
 
     def __enter__(self):
@@ -47,7 +47,7 @@ class Checked:
         return data
 
 
-if __name__ == "__main__":
+def extract(videos=VIDEOS):
     p = ArgumentParser(description=__doc__)
     p.add_argument("--zip", type=Path, required=True)
     p.add_argument("--base", type=Path, required=True)
@@ -57,7 +57,7 @@ if __name__ == "__main__":
         if file_digest(f, "sha256").hexdigest() != PIN:
             raise ValueError("Wrong file")
     with ZipFile(a.zip) as z:
-        for s, n in VIDEOS.items():
+        for s, n in videos.items():
             names = (
                 [f"{TRAIN}/annotations/{s}.txt"]
                 if a.references
@@ -68,3 +68,7 @@ if __name__ == "__main__":
                 dest.parent.mkdir(exist_ok=True, parents=True)
                 with dest.open("xb") as f:
                     f.write(z.read(name))
+
+
+if __name__ == "__main__":
+    extract()

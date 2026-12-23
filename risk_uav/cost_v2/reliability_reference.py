@@ -57,9 +57,9 @@ def contemporaneous(by, gt, i, j, a, b):
     return "unknown", "unknown", False
 
 
-def supplemental(base, t, ref, dup):
+def supplemental(base, t, ref, dup, *, open_checked=Checked):
     pairs = []
-    with Checked(base) as z:
+    with open_checked(base) as z:
         for r in t["roster"].itertuples():
             s = r.seq
             folder = base / "front" / s

@@ -78,9 +78,9 @@ def calibration(t, ref):
     return pd.DataFrame(rows), tab
 
 
-def localization(base, t):
+def localization(base, t, *, open_checked=Checked):
     out = []
-    with Checked(base) as z:
+    with open_checked(base) as z:
         for r in t["roster"].itertuples():
             gt = reference(z, r)
             by, _ = tracks(base / "front" / r.seq)
@@ -142,9 +142,9 @@ def policy(trial, ref, dup):
     return pd.DataFrame(totals)
 
 
-def evaluate(base):
-    t = frozen(base)
-    ref, ends, sources, duplicates, frames = assess(base, t, base, open_checked=Checked)
+def evaluate(base, *, snapshots=frozen, queues=read_trial, open_checked=Checked):
+    t = snapshots(base)
+    ref, ends, sources, duplicates, frames = assess(base, t, base, open_checked=open_checked)
     custom = ("no_road", "unify", *MODES)
     a, b, prev = check_automatic(t, ref, ends, extra=(*EXTRA, *custom), custom=custom)
     p, _ = priorities(t, ref, ends)
@@ -174,8 +174,8 @@ def evaluate(base):
         )
     pairs, geometry = summarize_overlap(t, duplicates, frames)
     scores, bins = calibration(t, ref)
-    trial = read_trial(base)
-    extra = supplemental(base, t, ref, duplicates)
+    trial = queues(base)
+    extra = supplemental(base, t, ref, duplicates, open_checked=open_checked)
     return dict(
         automatic=a,
         by_video=b,
@@ -191,7 +191,7 @@ def evaluate(base):
         bins=bins,
         allocation=policy(trial, ref, duplicates),
         workload=trial["counts"],
-        localization=localization(base, t),
+        localization=localization(base, t, open_checked=open_checked),
     )
 
 
