@@ -39,6 +39,7 @@
 | 2026-12-23 16:19–16:24 | 节点 18 续 · 共享端点实测多用 37.190 秒，11 对人工认可的重叠关系回放 | [人工实测](risk_uav/cost_v2/UNIFY_OBSERVED.md) · [质量与时间](risk_uav/cost_v2/results/unify/observed/) · [实际答卷回放](risk_uav/cost_v2/unify_observed.py) · [整帧复算](risk_uav/cost_v2/unify_feedback.py) |
 | 2026-12-23 16:29–16:46 | 节点 19 · 新拍摄编号 8 段，身份和定位分离、风险校准与自适应融合 | [预设 6f70d82](https://github.com/rui52866/paper/commit/6f70d828b36d5fc0f38a1e573b2233b676aa7ad3) · [锁定 36eb3c6](https://github.com/rui52866/paper/commit/36eb3c6e3b3411d9a8b0844c47976fe8505cf2c4) · [报告与复算](risk_uav/cost_v2/RELIABILITY.md) · [汇总](risk_uav/cost_v2/results/reliability/) |
 | 2026-12-23 16:46–16:53 | 节点 19 续 · 黄框有效性复用实测少用 17.891 秒，异车证据不足，按真实耗时重估分配 | [计时与质量](risk_uav/cost_v2/RELIABILITY_OBSERVED.md) · [分组结果](risk_uav/cost_v2/results/reliability/observed/) · [答卷回放](risk_uav/cost_v2/reliability_observed.py) · [事后检查](risk_uav/cost_v2/reliability_feedback.py) |
+| 2026-12-23 16:55–17:11 | 节点 20 · 多帧身份补证、分层复核及 8 段留出验证，锁定 12 对配平试验 | [预设 0694784](https://github.com/rui52866/paper/commit/06947845fda8edf787c7881eaa6ba3716cbf1c18) · [预测 4c1cf9e](https://github.com/rui52866/paper/commit/4c1cf9e7249be7695fcbf2c96db01d245bbeaecf) · [题单 79349c6](https://github.com/rui52866/paper/commit/79349c6865a6271344af01869161d4cf6d7035bd) · [报告与复算](risk_uav/cost_v2/MULTIFRAME.md) · [汇总](risk_uav/cost_v2/results/multiframe/) |
 
 ## 从仓库根目录运行
 

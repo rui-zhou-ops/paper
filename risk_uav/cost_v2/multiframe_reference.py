@@ -140,12 +140,12 @@ class Evidence:
         )
 
 
-def enhance(base, t, ref, dup):
-    orig = supplemental(base, t, ref, dup, open_checked=Checked)
+def enhance(base, t, ref, dup, *, open_checked=Checked):
+    orig = supplemental(base, t, ref, dup, open_checked=open_checked)
     old = orig.set_index(["role", "seq", "i", "j"])
     out = []
     checks = []
-    with Checked(base) as z:
+    with open_checked(base) as z:
         for r in t["roster"].itertuples():
             s = r.seq
             scene = Evidence(base, z, r)

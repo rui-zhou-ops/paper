@@ -1,0 +1,9 @@
+node,side,n,endpoints,relations,any_match,all_match,standalone,contributed,strict_supported
+19,head,1,125,304,67,67,0,0,0
+19,head,2,86,206,48,46,32,29,0
+19,head,3,75,197,47,43,30,0,40
+19,head,4,48,106,29,27,18,0,29
+20,head,1,80,262,41,41,0,0,0
+20,head,2,49,135,28,27,16,15,0
+20,head,3,36,112,21,20,14,0,20
+20,head,4,29,90,19,14,6,0,15

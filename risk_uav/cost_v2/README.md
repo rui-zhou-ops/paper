@@ -26,6 +26,8 @@
 
 [节点 19 续 · 黄框有效性复用的真实计时与分配](RELIABILITY_OBSERVED.md) · [分组汇总](results/reliability/observed/) · [答卷回放](reliability_observed.py) · [事后复算](reliability_feedback.py)
 
+[节点 20 · 短轨迹多帧补证与分层复核](MULTIFRAME.md) · [预设](MULTIFRAME_PLAN.md) · [锁定](MULTIFRAME_LOCK.md) · [计时设计](MULTIFRAME_TRIAL.md) · [八段汇总](results/multiframe/)
+
 ## 先看能省多少
 
 在 3,356 个 SORT 候选事件上，复用人工审核的扩展方案模拟需要 **2,692 次复核**，比旧版自适应等待少 313 次，比固定两帧少 167 次。这里用官方标注模拟人工回答。每检查一个断点都计费，包括决定一条链能否继续的首个断点，未找到可用候选同样计入人工。数据来自之前多次查看的 UAVDT 20 段视频，时间窗口和规则在探索后选取。尚无新视频、独立人工复核或真实计时的验证。

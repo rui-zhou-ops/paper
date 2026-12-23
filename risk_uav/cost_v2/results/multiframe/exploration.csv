@@ -1,0 +1,7 @@
+pct,method,checks,estimated_s,pool_aux,flagged,two,strict_same,strict_different,window,new_same,new_different,remaining
+10,extra_quota,57,273.5558571,32,4,4,28,7,37,0,1,19
+10,stratified,57,273.5558571,32,0,0,31,7,40,0,0,17
+20,extra_quota,117,562.164,32,14,14,55,10,71,1,4,41
+20,stratified,117,562.164,32,0,0,63,12,81,0,0,36
+30,extra_quota,175,853.1748571,32,21,21,65,22,98,2,7,68
+30,stratified,175,853.1748571,32,1,1,75,24,111,0,0,64
