@@ -1,0 +1,3 @@
+arm,events,redo,initial_qa_choice_change,initial_final_choice_change,target_disagreement,selected_disagreement,redo_agrees_initial,redo_agrees_qa,multiple_same,all_references_known,early,omitted,redo_labels,provisional_labels,qa_labels,all_labels,score_deferrable,joint_deferrable
+joint,10,1,0,0,0,1,0,1,2,4,6,12,3,19,31,53,14,17
+score,10,2,0,0,1,1,1,1,1,6,0,0,6,31,31,68,16,17

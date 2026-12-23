@@ -195,5 +195,85 @@ class TestNetCost(unittest.TestCase):
         )
         self.assertTrue((q.available == q.supported + q.missed).all())
         self.assertTrue(q[q.stage != "initial"].omitted.eq(0).all())
-        if (PUBLIC / "observed").exists():
-            self.check("observed", result)
+        self.check("observed", result)
+
+    def test_actual_seconds(self):
+        x = read("observed/timing").query("layer=='all'")
+        t = x.query("stage=='total'").set_index("arm")
+        for col in ["active_s", "evidence_s", "other_s", "views", "edits", "pauses"]:
+            np.testing.assert_allclose(
+                t[col], x.query("stage!='total'").groupby("arm")[col].sum()
+            )
+        np.testing.assert_allclose(x.evidence_s + x.other_s, x.active_s)
+        self.assertAlmostEqual(t.active_s.sum(), 525.810)
+        self.assertAlmostEqual(
+            t.loc["score", "active_s"] - t.loc["joint", "active_s"], 108.194
+        )
+        events = read("observed/events")
+        self.assertTrue(
+            (
+                events.provisional_labels + events.qa_labels + events.redo_labels
+                == events.all_labels
+            ).all()
+        )
+        self.assertEqual(events.omitted.sum(), 12)
+        self.assertEqual(events.redo.sum(), 3)
+        self.assertEqual(events.initial_final_choice_change.sum(), 0)
+
+    def test_event_vs_relation(self):
+        e = read("observed/events").set_index("arm")
+        t = read("observed/identity")
+        self.assertTrue((t.ref_same + t.ref_different + t.ref_unknown == t.edges).all())
+        self.assertTrue((t.same + t.different + t.human_uncertain == t.answered).all())
+        self.assertTrue(
+            (t.same_supported + t.same_unknown + t.false_same == t.same).all()
+        )
+        q = (
+            read("observed/quality")
+            .query("layer=='all' and stage=='final'")
+            .set_index("arm")
+        )
+        f = t.query("stage=='final'").set_index("arm")
+        self.assertEqual(q.supported.sum(), 10)
+        self.assertEqual(q.unknown_link.sum(), 5)
+        self.assertEqual((f.same_supported + f.different_supported).sum(), 40)
+        self.assertEqual(t.query("stage=='qa'").false_same.sum(), 1)
+        self.assertEqual(f.false_same.sum(), 0)
+        d = read("observed/deferred").iloc[0]
+        self.assertEqual(d.same_older, 1)
+        self.assertEqual(d.edges, e.omitted.sum())
+        r = read("observed/followup")
+        self.assertTrue((r.agree + r.disagree == r.known).all())
+        self.assertTrue((r.unknown + r.known == r.relations).all())
+        self.assertEqual(r.query("subset=='all' and rule=='enhanced'").known.sum(), 43)
+
+    def test_two_enumerations(self):
+        ref = read("observed/paired").query("endpoint=='total'").iloc[0]
+        c = read("observed/compatibility").iloc[0]
+        self.assertEqual((ref["tail"], ref.paths), (c["tail"], c.paths))
+        self.assertEqual(c.paths, 120)
+        self.assertAlmostEqual(c.p, 48 / 120)
+        self.assertLess(c.lower95, c.ratio)
+        self.assertGreater(c.upper95, 1)
+        t = read("observed/subsets").set_index("subset")
+        self.assertAlmostEqual(t.loc["all", "mean_s"], ref.mean_delta_s)
+        self.assertAlmostEqual(
+            t.loc["all", "joint_s"] / t.loc["all", "score_s"], c.ratio
+        )
+        for a, b in [
+            ("stopped", "no_stop"),
+            ("same_video", "across_video"),
+            ("joint_first", "joint_last"),
+            ("changed", "unchanged"),
+        ]:
+            for k in ["pairs", "joint_s", "score_s", "faster", "delta_s"]:
+                self.assertAlmostEqual(t.loc[a, k] + t.loc[b, k], t.loc["all", k])
+
+    @unittest.skipUnless(
+        ROOT and ANSWERS and Path(ANSWERS).is_file(), "private pilot export"
+    )
+    def test_followup(self):
+        from netcost_audit import audit
+
+        base = Path(ROOT)
+        self.check("observed", audit(base, base / "node23-review.html", Path(ANSWERS)))

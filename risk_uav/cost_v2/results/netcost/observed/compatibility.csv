@@ -1,0 +1,2 @@
+paths,tail,p,ratio,lower95,upper95,trim_one_s,trim_two_s,drop_two_largest_abs_s
+120,48,0.4,0.6586961596,0.2624707736,1.593825318,-9.198875,-4.373833333,1.985

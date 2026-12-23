@@ -1,0 +1,16 @@
+arm,subset,rule,relations,known,unknown,agree,disagree,same_unconfirmed
+joint,all,original,31,19,12,19,0,3
+joint,all,window,31,21,10,21,0,2
+joint,all,enhanced,31,21,10,21,0,2
+joint,selected,original,8,5,3,5,0,3
+joint,selected,window,8,6,2,6,0,2
+joint,selected,enhanced,8,6,2,6,0,2
+joint,deferred,original,12,5,7,5,0,0
+joint,deferred,window,12,6,6,6,0,0
+joint,deferred,enhanced,12,6,6,6,0,0
+score,all,original,31,21,10,21,0,3
+score,all,window,31,22,9,22,0,3
+score,all,enhanced,31,22,9,22,0,3
+score,selected,original,7,5,2,5,0,2
+score,selected,window,7,5,2,5,0,2
+score,selected,enhanced,7,5,2,5,0,2

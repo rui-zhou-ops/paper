@@ -1,0 +1,2 @@
+arm,stage,edges,answered,ref_same,ref_different,ref_unknown,same,different,human_uncertain,same_supported,different_supported,false_same,false_different,same_unknown,same_older,offset
+joint,final,12,12,1,4,7,1,11,0,1,4,0,0,0,1,0

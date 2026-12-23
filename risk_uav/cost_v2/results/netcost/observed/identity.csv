@@ -1,0 +1,7 @@
+arm,stage,edges,answered,ref_same,ref_different,ref_unknown,same,different,human_uncertain,same_supported,different_supported,false_same,false_different,same_unknown,same_older,offset
+joint,final,31,31,7,12,12,10,21,0,7,12,0,0,3,2,1
+joint,initial,31,19,7,12,12,10,9,0,6,7,1,0,3,1,1
+joint,qa,31,31,7,12,12,11,20,0,7,11,1,0,3,2,1
+score,final,31,31,5,16,10,8,23,0,5,16,0,0,3,0,0
+score,initial,31,31,5,16,10,8,23,0,5,16,0,0,3,0,0
+score,qa,31,31,5,16,10,8,23,0,5,16,0,0,3,0,1
