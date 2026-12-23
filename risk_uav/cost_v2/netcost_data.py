@@ -56,7 +56,7 @@ def features(x):
         colour=v.colour_lab.clip(upper=100),
         crowded=np.maximum(v.old_crowd, v.new_crowd),
         log_n=np.log1p(v.groupby(EVENT).old.transform("size")),
-        strict_ok=v.audit.eq("correct"),
+        **({"strict_ok": v.audit.eq("correct")} if "audit" in v else {}),
     )
 
 

@@ -1,0 +1,33 @@
+{
+  "batches": [
+    19,
+    20,
+    21,
+    22
+  ],
+  "cameras": [
+    126,
+    307,
+    289,
+    239,
+    352
+  ],
+  "estimators": {
+    "gamma": "fe39ff68396e041ae88be91a119739388b1ee4f22003231309fe5ee57b5a82f9",
+    "joint": "226c5a67d9a4176f1efd89488190c5aba8456b643b223921575eb0d774b14673",
+    "local": "586583d3569cf46e630ca85c54770027e68c281a509bdea6e0415d2d51b7312b",
+    "mean": "c67093872f01f4f72ab6921794efe82b719a7ec6210ea4e79108ba31df54a9b7",
+    "platt_direct": "caa064ab9bd47c6cb8f8a980b5c9c89a9a313177500ccad0f887119d842bd2d1",
+    "platt_strict_ok": "57fe43d6bd3bedbdba8d2794f8a91f5261a42966a21dbcc09971a679ae1c1bdd",
+    "points": "f0e1fdc8f7fcdaf710f4701e0434a4974ae1805b2ade4945df55f605d5c4f577",
+    "scene_direct": "0567e949693107bb2c7b8ff99eed3648129dee440d743f59b43d4283998b25bc",
+    "scene_strict_ok": "6133352b5818d7e8468d30017114fe0df1c2df77a2a0e8bef8dce42e271b8a6a",
+    "static": "881831853c5ae76d1398a3372642ff31eb67e78e867ffabb574d04e8e3def804",
+    "training": "4d80816dcc80c2d0732b63bfc509e49ba6a3fc3356c2a638600ae0c52d44765c"
+  },
+  "numpy": "2.1.3",
+  "pandas": "2.2.3",
+  "python": "3.13.5",
+  "sklearn": "1.6.1",
+  "weights": "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5"
+}

@@ -50,6 +50,7 @@
 | 2026-12-23 18:48–18:52 | 节点 23 · 校准、选择性初审、换序验收及返工预设 | [研究设计](risk_uav/cost_v2/NETCOST_PLAN.md) · [抽样程序](risk_uav/cost_v2/netcost_trial.py) |
 | 2026-12-23 18:52–19:05 | 节点 23 续 · 四批校准与分配，合并严格风险 7/86，人工多 178 项，当前试点待回收 | [结果与复算](risk_uav/cost_v2/NETCOST.md) · [净收益及对照](risk_uav/cost_v2/results/netcost/analysis/summary.csv) |
 | 2026-12-23 19:32–19:40 | 节点 23 收尾 · 真实配对试点累计少用 34.13%，4/10 对更快，5 条拟复接缺少严格确认 | [人工报告与复算](risk_uav/cost_v2/NETCOST_OBSERVED.md) · [计时与质量](risk_uav/cost_v2/results/netcost/observed/) |
+| 2026-12-23 19:47–19:52 | 节点 24 · 开封前锁定最终模型、风险判据与四臂人工试验 | [协议](risk_uav/cost_v2/HOLDOUT_PLAN.md) · [拟合摘要](risk_uav/cost_v2/results/holdout/model.json) |
 
 ## 从仓库根目录运行
 
