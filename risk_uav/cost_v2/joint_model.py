@@ -19,9 +19,9 @@ MODES = (
 VOLUMES = ("vol_joint", "vol_no_road", "vol_no_aux")
 
 
-def continuity(folder, attr):
+def continuity(folder, attr, videos=VIDEOS):
     out = pd.Series(0, index=attr.index, dtype=int)
-    for s in VIDEOS:
+    for s in videos:
         path = folder / "front" / s
         byte = load(path / "byte.txt")
         data = signals(frames(load(path / "sort.txt")), frames(byte), {})
