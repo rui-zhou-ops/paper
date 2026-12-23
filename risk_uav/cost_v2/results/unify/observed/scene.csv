@@ -1,0 +1,13 @@
+method,threshold,partial_pairs,frames,removed,original,after,lost_ids,gained_ids,lost_matches,added_matches
+average,0,0,52,62,454,450,4,0,4,0
+average,0.3,1,52,61,454,450,4,0,4,0
+average,0.5,1,52,58,454,450,4,0,4,0
+average,0.65,11,52,3,454,454,0,0,0,0
+continuous,0,0,52,62,454,432,22,0,22,0
+continuous,0.3,1,52,61,454,432,22,0,22,0
+continuous,0.5,1,52,58,454,432,22,0,22,0
+continuous,0.65,11,52,3,454,454,0,0,0,0
+longer,0,0,52,62,454,436,18,0,18,0
+longer,0.3,1,52,61,454,436,18,0,18,0
+longer,0.5,1,52,58,454,436,18,0,18,0
+longer,0.65,11,52,3,454,454,0,0,0,0

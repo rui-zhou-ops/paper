@@ -1,0 +1,5 @@
+method,observations,boxes,matched,excess,iou_sum,competition,shared_ref,no_match,loss,gain,matched_iou
+separate,62,124,62,62,44.8119828,0,28,0,0,0,0.7227739162
+longer,62,62,44,18,27.24726777,0,28,0,18,0,0.6192560857
+average,62,62,58,4,38.50167619,0,28,0,4,0,0.6638220033
+continuous,62,62,40,22,25.84074159,0,28,0,22,0,0.6460185398

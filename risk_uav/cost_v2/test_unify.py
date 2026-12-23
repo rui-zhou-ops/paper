@@ -14,9 +14,50 @@ from unify_review import payload
 from unify_eval import evaluate
 from unify_identity import replay17
 import unify_diagnosis
+import unify_feedback
+import unify_observed
 
 
 class Unify(TestCase):
+    def test_observed(self):
+        def read(name):
+            return pd.read_csv(PUBLIC / "observed" / (name + ".csv"))
+
+        t = read("timing").set_index("ui")
+        d = read("paired").iloc[0]
+        self.assertEqual(t.loc["single", "pages"], 2 * d.pairs)
+        self.assertEqual(t.loc["shared", "pages"], d.pairs)
+        self.assertAlmostEqual(
+            t.loc["shared", "active_s"] - t.loc["single", "active_s"], d.delta_s
+        )
+        self.assertEqual(t.relations.sum(), 32)
+        g = read("quality")
+        self.assertTrue((g.same + g.different + g.unknown + g.returns == g.n).all())
+        self.assertTrue((g.agree <= g.same + g.different).all())
+        self.assertEqual(g[g.role == "all"].n.sum(), 32)
+        self.assertEqual(
+            g[g.role == "overlap"].accepted.sum(), read("identity").approved.sum()
+        )
+        f = read("scene")
+        self.assertTrue((f.original - f.after == f.lost_ids - f.gained_ids).all())
+        self.assertTrue((f.groupby("method").removed.diff().dropna() <= 0).all())
+        self.assertEqual(f.original.nunique(), 1)
+
+    @skipUnless(
+        os.getenv("VISDRONE_NODE18_ROOT") and os.getenv("VISDRONE_NODE18_ANSWERS"),
+        "Private export",
+    )
+    def test_answers(self):
+        base = Path(os.environ["VISDRONE_NODE18_ROOT"])
+        for m in (unify_observed, unify_feedback):
+            result = m.summarize(
+                base,
+                base / "node18-review.html",
+                Path(os.environ["VISDRONE_NODE18_ANSWERS"]),
+                base / "val.zip",
+            )
+            self.check_tables({"observed/" + k: v for k, v in result.items()})
+
     def test_coverage(self):
         self.assertEqual(
             json.loads((PUBLIC / "lock.json").read_text())["roster"],

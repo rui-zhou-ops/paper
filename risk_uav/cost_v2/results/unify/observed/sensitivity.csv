@@ -1,0 +1,4 @@
+group,pairs,videos,shared_s,single_s,extra_percent,faster,slower,leave_one_out_slower,videos_slower,shared_position,single_position
+all,8,4,143.869,106.679,34.86159413,2,6,8,4,12.5,12.5
+link,2,2,50.68,28.513,77.74348543,0,2,2,2,10,11.25
+mixed,6,3,93.189,78.166,19.21935368,2,4,6,2,13.33333333,12.91666667

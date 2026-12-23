@@ -66,7 +66,10 @@ def summarize(base, page, answers, archive):
     pages = v.drop_duplicates("item")
     by = pages.groupby(["pair", "ui"]).active.sum().unstack()
     require(
-        by.notna().all() and v.groupby(["pair", "ui"]).size().eq(2).all(), "Missing arm"
+        set(by.columns) == {"shared", "single"}
+        and by.notna().all(axis=None)
+        and v.groupby(["pair", "ui"]).size().eq(2).all(),
+        "Missing arm",
     )
     delta = (by.shared - by.single).to_numpy()
     swaps = np.array(list(product([-1, 1], repeat=len(delta)))) @ delta
