@@ -1,0 +1,4 @@
+subset,pairs,mean_delta_s,median_delta_s,staged_faster,exact_two_sided
+no_pause_pair,17,-3.24,-1.47,11,0.06169128418
+staged_first,9,-1.33,0.04,4,
+staged_second,9,-7,-1.9,8,

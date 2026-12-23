@@ -1,0 +1,5 @@
+role,n,unique_reference_link,reference_no_link,reference_unclear,link_chosen,link_no_clear_reference,no_link,unresolved
+C,12,1,0,11,10,9,1,1
+L,12,0,0,12,11,11,0,1
+H,12,10,0,2,12,2,0,0
+all,36,11,0,25,33,22,1,2

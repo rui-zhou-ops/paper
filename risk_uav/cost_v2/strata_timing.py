@@ -117,7 +117,7 @@ def validate(obj, trial):
     return z
 
 
-def summarize(z, labels):
+def classify(z, labels):
     # Identity quality is scored only when the whole comparison has clear labels.
     z = z.merge(labels[PAIR + ["audit"]], on=PAIR, validate="one_to_one", how="left")
     rivals = labels[["seq", "old", "new", "audit"]].rename(
@@ -142,6 +142,11 @@ def summarize(z, labels):
     z["clear"] = known & ~z.unresolved
     z["wrong"] = z.clear & (z.answer != truth)
     z["post"] = z.active - z["first"]
+    return z
+
+
+def summarize(z, labels):
+    z = classify(z, labels)
     out = []
     for role in ("C", "L", "H", "all"):
         sub = z if role == "all" else z[z.role == role]
@@ -167,7 +172,7 @@ def summarize(z, labels):
                     expanded=v.reveal.sum(),
                     edits=v.edits.sum(),
                     unresolved=v.unresolved.sum(),
-                nonvehicle=v.answer.eq("invalid").sum(),
+                    nonvehicle=v.answer.eq("invalid").sum(),
                     no_clear_reference=v.unknown.sum(),
                     clear_decisions=v.clear.sum(),
                     errors=v.wrong.sum(),

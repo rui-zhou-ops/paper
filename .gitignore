@@ -31,4 +31,7 @@ blind-*.csv
 UAVDT-review-*.zip
 endpoint_replay_*.csv
 time-study*.csv
+node14-time*.json
+node14-trial*.html
+node14-review*.html
 UAVDT-blind-*.zip
