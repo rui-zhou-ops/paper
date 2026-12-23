@@ -1,0 +1,7 @@
+cohort,ui,pages_with_same,pages_recovered,pages_without_match,pages_accepting_wrong,pages_accepting_unconfirmed,relations,same,different,unknown,returns,explicit_right,explicit_wrong,known_no_binary,missed_same,accepted,confirmed_accept,wrong_accept,unconfirmed_accept,invalid_old,uncertain,hidden,hidden_same,target_unavailable
+primary,fold,2,2,0,0,0,5,3,2,0,0,5,0,0,0,3,3,0,0,0,0,0,0,0
+primary,full,1,1,0,0,1,5,1,1,3,0,2,0,0,0,4,1,0,3,0,0,0,0,0
+dense,fold,1,1,0,0,2,8,2,2,4,0,4,0,0,0,6,2,0,4,0,0,0,0,0
+dense,full,1,1,0,0,2,8,1,2,5,0,3,0,0,0,4,1,0,3,0,0,0,0,0
+pooled,fold,3,3,0,0,2,13,5,4,4,0,9,0,0,0,9,5,0,4,0,0,0,0,0
+pooled,full,2,2,0,0,3,13,2,3,8,0,5,0,0,0,8,2,0,6,0,0,0,0,0

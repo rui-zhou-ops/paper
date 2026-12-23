@@ -1,0 +1,4 @@
+cohort,pairs,same_size,extra_percent,leave_one_out_slower
+primary,2,2,106.1297258,2
+dense,3,3,6.336629479,2
+pooled,5,5,34.99902107,5

@@ -8,7 +8,7 @@ from joint_review import build, validate, read_trial, inputs
 from joint_eval import held_reference, PAIR, VIDEOS, require, np, pd, write
 
 
-def summarize(base, page, answers, archive):
+def load_study(base, page, answers, archive):
     with TemporaryDirectory() as tmp:
         replay = Path(tmp) / "review.html"
         build(base, replay)
@@ -32,6 +32,16 @@ def summarize(base, page, answers, archive):
         pd.concat(refs, ignore_index=True), on=["arm", *PAIR], validate="one_to_one"
     )
     require(len(v) == len(opts), "Missing assessment")
+    require(v.groupby("item").size().eq(items.set_index("item").n).all(), "Wrong size")
+    require(
+        v.groupby("item").optional.sum().eq(items.set_index("item").folded).all(),
+        "Wrong optional group",
+    )
+    return items, v
+
+
+def summarize(base, page, answers, archive):
+    items, v = load_study(base, page, answers, archive)
     timing = []
     accuracy = []
     paired = []

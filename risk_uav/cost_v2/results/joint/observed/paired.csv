@@ -1,0 +1,4 @@
+cohort,pairs,faster,delta_s,mean_delta_s,median_delta_s,swap_p
+primary,2,0,20.24,10.12,10.12,0.5
+dense,3,1,2.999,0.9996666667,2.036,0.75
+pooled,5,1,23.239,4.6478,4.429,0.3125

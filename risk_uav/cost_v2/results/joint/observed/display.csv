@@ -1,0 +1,7 @@
+cohort,ui,pages,mean_position,mean_active_s,relations,eligible,initially_folded,explicitly_reviewed,reviewed_same,reviewed_different,eligible_ref_same,eligible_ref_different,eligible_ref_unknown,eligible_unconfirmed_same,pages_positive_only_optional
+primary,fold,2,5.5,19.6555,5,2,2,2,0,2,0,2,0,0,0
+primary,full,2,7.5,9.5355,5,3,0,3,2,1,0,1,2,2,0
+dense,fold,3,4,16.77566667,8,3,3,3,1,2,0,2,1,1,0
+dense,full,3,5.666666667,15.776,8,3,0,3,0,3,0,2,1,0,0
+pooled,fold,5,4.6,17.9276,13,5,5,5,1,4,0,4,1,1,0
+pooled,full,5,6.4,13.2798,13,6,0,6,2,4,0,3,3,2,0

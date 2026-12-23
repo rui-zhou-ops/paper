@@ -5,6 +5,8 @@ from pathlib import Path
 from unittest import TestCase, skipUnless
 from joint_eval import run, MODES
 import joint_diagnosis
+import joint_observed
+import joint_postreview
 from joint_freeze import PUBLIC, ARMS, PAIR, EVENT, require, np, pd
 from joint_trial import read_trial, inputs, design
 from joint_model import posterior
@@ -15,6 +17,59 @@ import json
 
 
 class JointTests(TestCase):
+    def test_review_balance_and_accounting(self):
+        def read(name):
+            return pd.read_csv(PUBLIC / "observed" / (name + ".csv"))
+
+        idx = ["cohort", "ui"]
+        d = read("timing").merge(read("quality"), on=idx, validate="one_to_one")
+        d = d.merge(
+            read("display"), on=idx + ["pages", "relations"], validate="one_to_one"
+        )
+        self.assertEqual(len(d), 6)
+        self.assertTrue((d.candidates == d.relations).all())
+        self.assertTrue(
+            (d.same + d.different + d.unknown + d.returns == d.relations).all()
+        )
+        self.assertTrue(
+            (
+                d.explicit_right + d.explicit_wrong + d.known_no_binary
+                == d.same + d.different
+            ).all()
+        )
+        self.assertTrue(
+            (
+                d.confirmed_accept + d.wrong_accept + d.unconfirmed_accept == d.accepted
+            ).all()
+        )
+        self.assertTrue((d.missed_same + d.confirmed_accept == d.same).all())
+        self.assertTrue((d.wall_s >= d.active_s).all())
+        self.assertTrue((d.eligible == d.explicitly_reviewed).all())
+        self.assertTrue((d.reviewed_same + d.reviewed_different == d.eligible).all())
+        self.assertEqual(d.hidden.sum(), 0)
+        for row in read("paired").itertuples():
+            g = d[d.cohort.eq(row.cohort)].set_index("ui")
+            self.assertTrue(g.pages.eq(row.pairs).all())
+            self.assertEqual(g.relations.nunique(), 1)
+            self.assertAlmostEqual(
+                g.loc["fold", "active_s"] - g.loc["full", "active_s"], row.delta_s
+            )
+            self.assertAlmostEqual(row.mean_delta_s * row.pairs, row.delta_s)
+        z = d[d.cohort.eq("pooled")]
+        self.assertEqual(z.pages.sum(), 10)
+        self.assertEqual(z.relations.sum(), 26)
+        self.assertEqual(z.explicit_right.sum(), 14)
+        self.assertEqual(z.unknown.sum(), 12)
+        self.assertEqual(z.unknown.sum(), read("support").under_three.sum())
+        w = read("windows")
+        self.assertTrue((w.frames == w.matched + w.competition + w.no_eligible).all())
+        s = read("structure").iloc[0]
+        self.assertEqual(
+            s.pages_positive, s.complete + s.overlap + s.missing + s.contradiction
+        )
+        self.assertEqual(s.confirmed_same, z.confirmed_accept.sum())
+        self.assertLessEqual(s.iou_ge_half, s.pair_frames)
+
     def test_cues(self):
         self.assertFalse(any(cues(None, None)))
         p = np.array([173.0, 254.0])
@@ -70,6 +125,25 @@ class JointTests(TestCase):
 class LocalJointTests(TestCase):
     def setUp(self):
         self.base = Path(os.environ["UAVDT_NODE17_ROOT"])
+
+    @skipUnless(os.getenv("UAVDT_NODE17_ANSWERS"), "Original response required")
+    def test_real_export(self):
+        for analysis in (joint_observed, joint_postreview):
+            tables = analysis.summarize(
+                self.base,
+                self.base / "node17-review.html",
+                Path(os.environ["UAVDT_NODE17_ANSWERS"]),
+                Path(os.environ["UAVDT_NODE14_ZIP"]),
+            )
+            for k, d in tables.items():
+                with self.subTest(table=k):
+                    pd.testing.assert_frame_equal(
+                        d.reset_index(drop=True),
+                        pd.read_csv(PUBLIC / "observed" / (k + ".csv")),
+                        check_dtype=False,
+                        rtol=1e-8,
+                        atol=1e-8,
+                    )
 
     def test_score(self):
         for arm in ARMS:

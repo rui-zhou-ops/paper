@@ -1,0 +1,7 @@
+cohort,ui,pages,candidates,opened,active_s,wall_s,median_s,pauses,edits,invalid_targets,uncertain_targets
+primary,fold,2,5,2,39.311,39.311,19.6555,0,0,0,0
+primary,full,2,5,0,19.071,19.071,9.5355,0,0,0,0
+dense,fold,3,8,3,50.327,50.327,16.158,0,0,0,0
+dense,full,3,8,0,47.328,47.328,14.122,0,0,0,0
+pooled,fold,5,13,5,89.638,89.638,16.158,0,0,0,0
+pooled,full,5,13,0,66.399,66.399,11.107,0,0,0,0
