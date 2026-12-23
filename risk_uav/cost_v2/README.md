@@ -34,6 +34,8 @@
 
 [节点 21 续 · 真实逐题耗时、复用效应与质量](EFFORT_OBSERVED.md) · [相同训练样本消融](effort_ablation.py) · [随机化区间](effort_interval.py) · [观察汇总](results/effort/observed/)
 
+[节点 21 专题调研 · 人工任务降幅上界与全流程工时验证](EFFORT_FEASIBILITY.md) · [四批汇总](results/effort/feasibility.csv) · [复算程序](effort_feasibility.py) · [测试](test_effort_feasibility.py)
+
 ## 先看能省多少
 
 在 3,356 个 SORT 候选事件上，复用人工审核的扩展方案模拟需要 **2,692 次复核**，比旧版自适应等待少 313 次，比固定两帧少 167 次。这里用官方标注模拟人工回答。每检查一个断点都计费，包括决定一条链能否继续的首个断点，未找到可用候选同样计入人工。数据来自之前多次查看的 UAVDT 20 段视频，时间窗口和规则在探索后选取。尚无新视频、独立人工复核或真实计时的验证。
