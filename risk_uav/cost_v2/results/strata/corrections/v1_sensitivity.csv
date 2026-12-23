@@ -1,0 +1,5 @@
+scenario,pairs,staged_faster,mean_delta_s,saved_fraction,low_projected_min,strata_projected_min,projected_reduction
+all_v1,18,12,-4.167,0.45744992,69.46,49.04,0.293928
+omit_changed_pairs,16,10,-2.541,0.33774735,68.6,48.19,0.297471
+omit_changed_and_pause_pairs,15,9,-1.385,0.2141517,67.63,47.23,0.301586
+omit_all_conflict_pairs,12,8,-1.354,0.26110638,,,

@@ -28,6 +28,7 @@
 | 2026-12-23 12:27–12:45 | 节点 14 · 十二段新视频的分层复核分配与工时试验设计 | [预设方案 19a8808](https://github.com/rui52866/paper/commit/19a8808ec28a11bdbd98e0814c00d62c54a2f190) · [评分前锁定 50ab88a](https://github.com/rui52866/paper/commit/50ab88a80764d65ae53a1945793afd84e71b93a1) · [研究报告](risk_uav/cost_v2/STRATA.md) · [分配汇总](risk_uav/cost_v2/results/strata/priority.csv) · [计时工具](risk_uav/cost_v2/strata_timing.py) |
 | 2026-12-23 12:49–13:00 | 节点 14 续 · 36 题真实计时与优先队列成本外推 | [补充方案 13c6b78](https://github.com/rui52866/paper/commit/13c6b7828d686e9cf9241b26bf4395105c480478) · [报告与复算](risk_uav/cost_v2/STRATA_TIME.md) · [实测与外推汇总](risk_uav/cost_v2/results/strata/timing/) · [程序](risk_uav/cost_v2/strata_time_analysis.py) |
 | 2026-12-23 13:02–13:07 | 节点 14 勘误 · 两个候选均属原车的选项和独立补录 | [勘误与复算](risk_uav/cost_v2/STRATA_TIME.md#choice-fix) · [参考统计](risk_uav/cost_v2/results/strata/timing/posthoc_conflict_choices.csv) · [校验程序](risk_uav/cost_v2/strata_timing.py) |
+| 2026-12-23 13:10–13:15 | 节点 14 补录 · 核对双匹配与旧版计时敏感性 | [研究报告与复算](risk_uav/cost_v2/STRATA_CORRECTIONS.md) · [程序](risk_uav/cost_v2/strata_corrections.py) · [汇总](risk_uav/cost_v2/results/strata/corrections/) · [测试](risk_uav/cost_v2/test_strata_corrections.py) |
 
 ## 从仓库根目录运行
 
