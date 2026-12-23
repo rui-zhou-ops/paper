@@ -1,5 +1,7 @@
 # 节点 21　逐题主动时间预测与首题后随机复用
 
+[本轮真实复核结果与复算](EFFORT_OBSERVED.md) · [同训练样本消融](results/effort/observed/ablation.csv) · [随机化检验](results/effort/observed/efficacy.csv)。更新预测在新视频上降低第二题平均绝对误差，黄框预填的平均耗时差为 −0.050 秒，未证实稳定降本。
+
 2026-12-23 北京时间 · [节点 21–27 计划与预设](EFFORT_PLAN.md) · [预测锁定](EFFORT_LOCK.md) · [人工设计](EFFORT_TRIAL.md) · [公开汇总](results/effort/)
 
 ## 研究问题与顺序

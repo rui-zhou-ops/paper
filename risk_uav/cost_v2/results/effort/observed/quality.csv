@@ -1,0 +1,5 @@
+ui,cohort,n,same,different,unknown,accept,reject,skip,uncertain,blue_other,blue_shift,agree,false_accept,missed,pending_accept,added_same,added_different,extra_agree,extra_false_accept,extra_missed,scope
+repeat,all,18,10,5,3,13,5,0,0,0,3,14,1,0,2,0,1,1,0,0,both
+reuse,all,30,18,10,2,18,11,1,0,0,2,28,0,0,0,0,0,0,0,0,both
+repeat,all,9,3,5,1,5,4,0,0,0,1,7,1,0,1,0,0,0,0,0,second
+reuse,all,15,9,5,1,9,6,0,0,0,1,14,0,0,0,0,0,0,0,0,second

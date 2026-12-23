@@ -19,6 +19,92 @@ def read(name):
 
 
 class Effort(TestCase):
+    def test_real_aggregates(self):
+        p = read("observed/efficacy").set_index("scope")
+        t = read("observed/timing").set_index("ui")
+        q = read("observed/quality")
+        v = read("observed/validation")
+        self.assertEqual(t.pages.sum(), 48)
+        self.assertEqual(t.groups.sum(), 24)
+        self.assertEqual(read("observed/strata").groups.sum(), 24)
+        np.testing.assert_allclose(p.exact_p, p.numerator / p.denominator)
+        np.testing.assert_allclose(p.delta_s, p.reuse_mean - p.repeat_mean)
+        np.testing.assert_allclose(t.active_s, t.commit_s + t.revisit_s + t.second_s)
+        self.assertAlmostEqual(
+            p.at["second", "delta_s"],
+            t.at["reuse", "second_mean_s"] - t.at["repeat", "second_mean_s"],
+        )
+        self.assertTrue((t.corrected <= t.prefilled).all())
+        self.assertEqual(q[q.scope == "second"].n.sum(), 24)
+        self.assertTrue((q.n == q.same + q.different + q.unknown).all())
+        self.assertTrue(
+            (q.n == q.accept + q.reject + q.skip + q.uncertain + q.blue_other).all()
+        )
+        self.assertTrue((q.false_accept <= q.different).all())
+        self.assertTrue((q.missed <= q.same).all())
+        np.testing.assert_allclose(v[v.scope == "all"].actual_s, t.active_s.sum())
+        np.testing.assert_allclose(v[v.scope == "second"].actual_s, t.second_s.sum())
+        a = read("observed/adjustment")
+        np.testing.assert_allclose(
+            a.predicted_gap + a.residual_gap,
+            p.at["second", "delta_s"],
+            rtol=1e-7,
+            atol=1e-8,
+        )
+
+        ci = read("observed/interval").iloc[0]
+        self.assertAlmostEqual(ci.p_zero, p.at["second", "exact_p"])
+        self.assertTrue(
+            ci.p_below < 0.05 <= ci.p_lower and ci.p_above < 0.05 <= ci.p_upper
+        )
+        for prefix, key in [("", "development"), ("observed/", "validation")]:
+            x = (
+                read(prefix + key)
+                .query("scope=='second' and model=='updated'")
+                .set_index("split")
+            )
+            y = read(prefix + "ablation").query("model=='both'").set_index("split")
+            np.testing.assert_allclose(
+                x[["mae", "rho", "brier"]], y.loc[x.index, ["mae", "rho", "brier"]]
+            )
+
+    @skipUnless(
+        os.getenv("VISDRONE_NODE21_ROOT") and os.getenv("VISDRONE_NODE21_ANSWERS"),
+        "Real trial",
+    )
+    def test_real_replay(self):
+        import effort_observed, effort_feedback, effort_ablation, effort_interval
+        from effort_exact import exact
+
+        root = Path(os.environ["VISDRONE_NODE21_ROOT"])
+        answers = Path(os.environ["VISDRONE_NODE21_ANSWERS"])
+        self.check(effort_ablation.summarize(root))
+        self.check(
+            {
+                "observed/" + k: v
+                for k, v in effort_ablation.summarize(root, answers).items()
+            }
+        )
+        for mod in (effort_observed, effort_feedback, effort_interval):
+            tables = mod.summarize(
+                root,
+                root / "node21-review.html",
+                Path(os.environ["VISDRONE_NODE21_ANSWERS"]),
+            )
+            self.check({"observed/" + k: v for k, v in tables.items()})
+
+        # Independently verify the interval edges by direct shifts of the real times.
+        _, g = effort_observed.verify(root, root / "node21-review.html", answers)
+        ci = read("observed/interval").iloc[0]
+        lo, hi = round(ci.lower_s * 1000), round(ci.upper_s * 1000)
+        shifts = np.array([lo - ci.step_ms, lo, 0, hi, hi + ci.step_ms], dtype=np.int64)
+        z = g.reuse.to_numpy(dtype=np.int64)
+        y = g.second_ms.to_numpy()[:, None] - z[:, None] * shifts
+        num, mass = exact(g.stratum.tolist(), z, y)
+        np.testing.assert_allclose(
+            num / mass, [ci.p_below, ci.p_lower, ci.p_zero, ci.p_upper, ci.p_above]
+        )
+
     def test_cohort(self):
         self.assertTrue(
             set(STATIC + AFTER).isdisjoint(

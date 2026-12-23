@@ -1,0 +1,2 @@
+scope,step_ms,lower_s,upper_s,p_below,p_lower,p_zero,p_upper,p_above
+second,10,-2.45,2.24,0.0498270093,0.05090108995,0.9698025587,0.05044750126,0.04954867447
