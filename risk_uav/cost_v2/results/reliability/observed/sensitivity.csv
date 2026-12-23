@@ -1,0 +1,5 @@
+cohort,pairs,videos,faster_videos,repeat_position,reuse_position,both_s,first_s,second_s,interaction_s,interaction_mean_s,interaction_faster,interaction_swap_p
+all,8,6,5,9.75,23.25,-17.891,-6.509,-11.382,-4.873,-0.609125,4,0.6484375
+valid_only,7,5,4,9.214285714,23.21428571,-10.963,-1.272,-9.691,-8.419,-1.202714286,4,0.421875
+link,6,6,5,10.83333333,24.5,-17.738,-4.524,-13.214,-8.69,-1.448333333,4,0.40625
+mixed,2,2,1,6.5,19.5,-0.153,-1.985,1.832,3.817,1.9085,0,0.5

@@ -2,7 +2,6 @@
 
 from argparse import ArgumentParser
 from pathlib import Path
-from itertools import combinations
 from reliability_freeze import (
     PUBLIC,
     BEFORE,
@@ -19,22 +18,34 @@ from unify_observed import verify
 from unify_trial import assign, packing
 
 
-def prices(base):
-    b = base.parent / "node18"
-    old = verify(b, b / "node18-review.html", b / "node18-review.json")
-    old = old[old.ui == "single"].copy()
-    require(len(old) == 16 and old.active.sum() == 106679, "Wrong timing cohort")
-    rate = old.groupby(old.focus.gt(0)).active.mean() / 1000
+def prices(base, *, aggregate=False):
+    # Group totals (ms) from the 16 single decisions, never per-page times.
+    rate = (67090 / 10 / 1000, 39589 / 6 / 1000)
+    if not aggregate:
+        b = base.parent / "node18"
+        old = verify(b, b / "node18-review.html", b / "node18-review.json")
+        old = old[old.ui == "single"].copy()
+        by = old.groupby(old.focus.gt(0)).active
+        require(
+            by.size().tolist() == [10, 6] and by.sum().tolist() == [67090, 39589],
+            "Wrong timing cohort",
+        )
+        rate = tuple(by.mean() / 1000)
     ref = (
         pd.read_csv(BEFORE / "overlap.csv")
         .query("group=='suspect' and seq=='total'")
         .iloc[0]
     )
-    return float(rate[False]), float(rate[True]), (ref.same + ref.different) / ref.pairs
+    return *rate, (ref.same + ref.different) / ref.pairs
 
 
-def budget(t, price):
+def budget(t, price, *, ticks_per_ms=30):
     link, dup, observability = price
+    scale = ticks_per_ms * 1000
+    require(
+        all(abs(rate * scale - round(rate * scale)) < 1e-7 for rate in (link, dup)),
+        "Inexact timer scale",
+    )
     x = t["review"].merge(t["scores"], on=PAIR, validate="one_to_one")
     a = x.sort_values(
         [*EVENT, "calibrated_p", "old"], ascending=[True, True, True, False, True]
@@ -85,16 +96,19 @@ def budget(t, price):
                     used = set()
                     spent = 0
                     for i in np.argsort(-(d.value / d.price).to_numpy(), kind="stable"):
-                        cost = int(round(d.iloc[i].price * 30000))
-                        if not set(slots[i]) & used and spent + cost <= 30 * cap:
+                        cost = int(round(d.iloc[i].price * scale))
+                        if (
+                            not set(slots[i]) & used
+                            and spent + cost <= ticks_per_ms * cap
+                        ):
                             ids.append(i)
                             used.update(slots[i])
                             spent += cost
                 else:
                     ids = packing(
                         slots,
-                        np.rint(d.price.to_numpy() * 30000),
-                        30 * cap,
+                        np.rint(d.price.to_numpy() * scale),
+                        ticks_per_ms * cap,
                         d[name].to_numpy(),
                     )
                 result.append(d.iloc[ids].assign(pct=pct, method=name, cap_ms=cap))
@@ -156,12 +170,12 @@ def read_trial(base):
     return read_locked(base / "trial", PUBLIC / "trial")
 
 
-def freeze(base, t):
+def freeze(base, t, *, aggregate=False):
     jobs, counts = assign(
         base, {**t, "review": t["review"].rename(columns={"calibrated_p": "unify_p"})}
     )
     trial = design(jobs)
-    price = prices(base)
+    price = prices(base, aggregate=aggregate)
     print("active single prices", price)
     pool, allocation = budget(t, price)
     print(trial.groupby(["kind", "ui"]).size(), len(trial))
@@ -171,5 +185,10 @@ def freeze(base, t):
 if __name__ == "__main__":
     p = ArgumentParser(description=__doc__)
     p.add_argument("--base", type=Path, required=True)
+    p.add_argument(
+        "--aggregate",
+        action="store_true",
+        help="Use the published node 18 group totals to replay the allocation",
+    )
     a = p.parse_args()
-    seal(freeze(a.base, frozen(a.base)), a.base / "trial")
+    seal(freeze(a.base, frozen(a.base), aggregate=a.aggregate), a.base / "trial")

@@ -22,6 +22,10 @@
 
 [节点 18 续 · 真实共享核验耗时与人工认可的重叠融合](UNIFY_OBSERVED.md) · [计时与质量汇总](results/unify/observed/) · [回放程序](unify_observed.py)
 
+[节点 19 · 身份与定位分离、跨域校准和重叠融合](RELIABILITY.md) · [预设](RELIABILITY_PLAN.md) · [评分前锁定](RELIABILITY_LOCK.md) · [八段汇总](results/reliability/) · [测试](test_reliability.py)
+
+[节点 19 续 · 黄框有效性复用的真实计时与分配](RELIABILITY_OBSERVED.md) · [分组汇总](results/reliability/observed/) · [答卷回放](reliability_observed.py) · [事后复算](reliability_feedback.py)
+
 ## 先看能省多少
 
 在 3,356 个 SORT 候选事件上，复用人工审核的扩展方案模拟需要 **2,692 次复核**，比旧版自适应等待少 313 次，比固定两帧少 167 次。这里用官方标注模拟人工回答。每检查一个断点都计费，包括决定一条链能否继续的首个断点，未找到可用候选同样计入人工。数据来自之前多次查看的 UAVDT 20 段视频，时间窗口和规则在探索后选取。尚无新视频、独立人工复核或真实计时的验证。

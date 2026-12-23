@@ -37,6 +37,8 @@
 | 2026-12-23 15:27–15:34 | 节点 17 续 · 10 题真实复核，折叠组全部展开，多用 23.239 秒，14 条可判定关系均一致 | [结果与复算](risk_uav/cost_v2/JOINT_OBSERVED.md) · [计时与质量](risk_uav/cost_v2/results/joint/observed/) · [真实回答回放](risk_uav/cost_v2/joint_observed.py) · [轨迹结构与参考覆盖](risk_uav/cost_v2/joint_postreview.py) |
 | 2026-12-23 15:58–16:19 | 节点 18 · VisDrone 七段外部验证、重复轨迹融合与身份统一，锁定八对共享端点核验 | [预设 90f7443](https://github.com/rui52866/paper/commit/90f74436414b9199638c522fdc4b870771943e1c) · [锁定 ae993fa](https://github.com/rui52866/paper/commit/ae993fa2eb9f783a04cb3a0cf8d64aa01c7b9245) · [报告与复算](risk_uav/cost_v2/UNIFY.md) · [汇总](risk_uav/cost_v2/results/unify/) · [计时设计](risk_uav/cost_v2/unify_trial.py) |
 | 2026-12-23 16:19–16:24 | 节点 18 续 · 共享端点实测多用 37.190 秒，11 对人工认可的重叠关系回放 | [人工实测](risk_uav/cost_v2/UNIFY_OBSERVED.md) · [质量与时间](risk_uav/cost_v2/results/unify/observed/) · [实际答卷回放](risk_uav/cost_v2/unify_observed.py) · [整帧复算](risk_uav/cost_v2/unify_feedback.py) |
+| 2026-12-23 16:29–16:46 | 节点 19 · 新拍摄编号 8 段，身份和定位分离、风险校准与自适应融合 | [预设 6f70d82](https://github.com/rui52866/paper/commit/6f70d828b36d5fc0f38a1e573b2233b676aa7ad3) · [锁定 36eb3c6](https://github.com/rui52866/paper/commit/36eb3c6e3b3411d9a8b0844c47976fe8505cf2c4) · [报告与复算](risk_uav/cost_v2/RELIABILITY.md) · [汇总](risk_uav/cost_v2/results/reliability/) |
+| 2026-12-23 16:46–16:53 | 节点 19 续 · 黄框有效性复用实测少用 17.891 秒，异车证据不足，按真实耗时重估分配 | [计时与质量](risk_uav/cost_v2/RELIABILITY_OBSERVED.md) · [分组结果](risk_uav/cost_v2/results/reliability/observed/) · [答卷回放](risk_uav/cost_v2/reliability_observed.py) · [事后检查](risk_uav/cost_v2/reliability_feedback.py) |
 
 ## 从仓库根目录运行
 

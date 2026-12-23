@@ -1,0 +1,7 @@
+ui,role,n,same,different,unknown,returns,agree,wrong_accept,missed,accepted,rejected,unknown_accept,unavailable,invalid,uncertain,added_same,added_different,extra_agree,extra_wrong_accept,extra_missed
+repeat,all,16,9,0,7,0,9,0,0,13,0,4,2,0,1,0,0,0,0,0
+repeat,link,14,7,0,7,0,7,0,0,11,0,4,2,0,1,0,0,0,0,0
+repeat,overlap,2,2,0,0,0,2,0,0,2,0,0,0,0,0,0,0,0,0,0
+reuse,all,16,8,0,8,0,8,0,0,16,0,8,0,0,0,1,0,1,0,0
+reuse,link,14,8,0,6,0,8,0,0,14,0,6,0,0,0,0,0,0,0,0
+reuse,overlap,2,0,0,2,0,0,0,0,2,0,2,0,0,0,1,0,1,0,0

@@ -51,9 +51,12 @@ def exclusive(by, i, j, owners):
     return known[0] if len(known) >= 3 and len(set(known)) == 1 else None
 
 
-def coeval(by, ids, gt):
+def coeval(by, ids, gt, *, alternatives=None):
     """Audit a local hypothetical merge on co-observations, never change the graph."""
     merged = fuse(by, ids)
+    if alternatives:
+        require(not set(merged).intersection(alternatives), "Overwritten baseline")
+        merged.update(alternatives)
     raw = defaultdict(list)
     for k in ids:
         for t, b in by[k].items():
@@ -80,7 +83,7 @@ def coeval(by, ids, gt):
         xy[:, 2:] += xy[:, :2]
         matches = match_boxes(list(gt.get(t, {}).values()), xy, iou_threshold=0.50)
         for name in ("separate", *merged):
-            if name == "separate":
+            if name == "separate" or merged[name][t] is None:
                 cnt = len(pred)
                 hits = len(matches)
                 quality = sum(scores[j, i] for i, j in matches)
