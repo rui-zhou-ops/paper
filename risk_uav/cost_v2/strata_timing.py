@@ -13,11 +13,17 @@ def tag():
     return json.loads((PUBLIC / "lock.json").read_text())["pilot"]
 
 
-def build(tables, frames, tracks, out):
+def version_tag(corrections=False):
+    return tag() + ("-conflicts-v2" if corrections else "-time-v2")
+
+
+def build(tables, frames, tracks, out, corrections=False):
     images = {}
     tasks = []
     data = {}
     for r in tables["pilot"].itertuples():
+        if corrections and r.role != "C":
+            continue
         s = r.seq
         if s not in data:
             f = tracks / s / "sort.txt"
@@ -55,12 +61,18 @@ def build(tables, frames, tracks, out):
 
         tasks.append(
             dict(
-                staged=r.arm == "staged",
+                item=r.item,
+                staged=not corrections and r.arm == "staged",
                 pictures=[panel(old, True)] + [panel(x, False) for x in targets],
                 width=int(tables["roster"].set_index("seq").loc[s, "width"]),
             )
         )
-    payload = dict(tag=tag(), items=tasks, images=[s for _, s in images.values()])
+    payload = dict(
+        tag=version_tag(corrections),
+        corrections=corrections,
+        items=tasks,
+        images=[s for _, s in images.values()],
+    )
     page = (HERE / "strata_review.html").read_text(encoding="utf8")
     with out.open("x", encoding="utf8", newline="\n") as f:
         f.write(
@@ -68,9 +80,10 @@ def build(tables, frames, tracks, out):
         )
 
 
-def validate(obj, trial):
+def validate(obj, trial, *, v2=False):
     require(
-        obj.get("tag") == tag() and len(obj["rows"]) == len(trial),
+        obj.get("tag") == (version_tag() if v2 else tag())
+        and len(obj["rows"]) == len(trial),
         "Missing or mismatched pilot",
     )
     times = pd.DataFrame(obj["rows"])
@@ -110,14 +123,44 @@ def validate(obj, trial):
         require(
             (
                 z[c].isin(["A", "none", "uncertain", "invalid"])
-                | ((z.role == "C") & (z[c] == "B"))
+                | ((z.role == "C") & z[c].isin(["B", "both"] if v2 else ["B"]))
             ).all(),
             "Invalid answer",
         )
     return z
 
 
-def classify(z, labels):
+def validate_corrections(obj, trial):
+    """Only explicit new decisions. A skipped item has no new interpretation."""
+    require(obj.get("tag") == version_tag(True), "Wrong correction form")
+    records = obj.get("rows")
+    require(isinstance(records, list) and len(records) > 0, "Empty corrections")
+    require(
+        all(
+            isinstance(r, dict)
+            and set(r) == {"item", "answer"}
+            and type(r["item"]) is int
+            and isinstance(r["answer"], str)
+            for r in records
+        ),
+        "Bad correction fields",
+    )
+    edits = pd.DataFrame(records)
+    require(
+        edits.item.is_unique
+        and edits.answer.isin(["A", "B", "both", "none", "invalid", "uncertain"]).all(),
+        "Invalid or repeated correction",
+    )
+    subset = trial[trial.role.eq("C")].merge(edits, on="item", validate="one_to_one")
+    require(len(subset) == len(edits), "Correction outside conflict trial")
+    return subset
+
+
+def classify(z, labels, *, v2=False):
+    require(
+        not (z.answer.eq("both") & (~z.role.eq("C") | (not v2))).any(),
+        "Invalid dual response",
+    )
     # Identity quality is scored only when the whole comparison has clear labels.
     z = z.merge(labels[PAIR + ["audit"]], on=PAIR, validate="one_to_one", how="left")
     rivals = labels[["seq", "old", "new", "audit"]].rename(
@@ -132,21 +175,41 @@ def classify(z, labels):
     known = (
         z.audit.isin(["correct", "wrong"])
         & (~conflict | z.rival.isin(["correct", "wrong"]))
-        & ~(same & other)
+        & (~(same & other) | v2)
     )
     a = np.where(z.swap == 1, other, same)
     b = np.where(z.swap == 1, same, other)
-    truth = np.where(a, "A", np.where(b, "B", "none"))
+    truth = np.where(a & b, "both", np.where(a, "A", np.where(b, "B", "none")))
     z["unknown"] = ~known
     z["unresolved"] = z.answer.isin(["uncertain", "invalid"])
     z["clear"] = known & ~z.unresolved
     z["wrong"] = z.clear & (z.answer != truth)
-    z["post"] = z.active - z["first"]
+    if "active" in z:
+        z["post"] = z.active - z["first"]
     return z
 
 
-def summarize(z, labels):
-    z = classify(z, labels)
+def correction_summary(z, labels):
+    """Score the selected subset only. This is neither a merge instruction nor a timed arm."""
+    d = classify(z, labels, v2=True)
+    return pd.DataFrame(
+        [
+            dict(
+                supplemented=len(d),
+                both=d.answer.eq("both").sum(),
+                only_one=d.answer.isin(["A", "B"]).sum(),
+                neither=d.answer.eq("none").sum(),
+                unresolved=d.unresolved.sum(),
+                reference_unclear=d.unknown.sum(),
+                clear_decisions=d.clear.sum(),
+                errors=d.wrong.sum(),
+            )
+        ]
+    )
+
+
+def summarize(z, labels, *, v2=False):
+    z = classify(z, labels, v2=v2)
     out = []
     for role in ("C", "L", "H", "all"):
         sub = z if role == "all" else z[z.role == role]
@@ -185,6 +248,11 @@ def summarize(z, labels):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument(
+        "--conflicts-only",
+        action="store_true",
+        help="Build or score the separate, untimed correction form",
+    )
     for name in ("tracks", "locked", "out", "frames", "answers", "toolkit-zip"):
         p.add_argument(
             "--" + name, type=Path, required=name in ("locked", "out", "tracks")
@@ -194,14 +262,21 @@ if __name__ == "__main__":
     if a.answers:
         if not a.toolkit_zip:
             p.error("--answers needs --toolkit-zip")
-        actual = validate(
-            json.loads(a.answers.read_text(encoding="utf-8-sig")), tables["pilot"]
+        obj = json.loads(a.answers.read_text(encoding="utf-8-sig"))
+        v2 = obj.get("tag") == version_tag()
+        actual = (
+            validate_corrections(obj, tables["pilot"])
+            if a.conflicts_only
+            else validate(obj, tables["pilot"], v2=v2)
         )
         labels = held_reference(tables["roster"], a.tracks, a.toolkit_zip, VIDEOS)
-        summarize(actual, labels).to_csv(
-            a.out, index=False, mode="x", lineterminator="\n"
+        result = (
+            correction_summary(actual, labels)
+            if a.conflicts_only
+            else summarize(actual, labels, v2=v2)
         )
+        result.to_csv(a.out, index=False, mode="x", lineterminator="\n")
     else:
         if not a.frames:
             p.error("Supply --frames for the private page")
-        build(tables, a.frames, a.tracks, a.out)
+        build(tables, a.frames, a.tracks, a.out, a.conflicts_only)

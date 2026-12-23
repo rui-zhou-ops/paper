@@ -17,14 +17,22 @@ footer{position:sticky;bottom:0;background:#f3f6f7;padding:10px 0;justify-conten
 small{color:#426572}dialog{padding:10px;border:0;border-radius:10px;background:#102c38;text-align:center;color:white}dialog::backdrop{background:#0b1b24cf}
 dialog canvas{width:min(92vw,145vh);max-width:none;aspect-ratio:auto;cursor:zoom-out}dialog button{margin-top:10px}
 #notice{color:#9a3f14} [hidden]{display:none!important}
+#patch{margin-bottom:12px}#patch p{margin:6px 0}#jump{gap:5px}#jump button{padding:5px 11px}
+#jump button[aria-current=true]{box-shadow:0 0 0 2px #c96327}#jump button.marked{background:#c9efe4}
+body.fix header{position:sticky;top:0;background:#f3f6f7;padding:7px 0;z-index:3}
+body.fix canvas:not(#large){max-width:31vh}body.fix button{padding:8px 12px}
 @media(max-width:720px){main{padding:8px}button{padding:8px 10px}article{margin:2vh auto}.line strong{min-width:38px;font-size:12px}.line{gap:3px;padding:6px}canvas{width:28%}.choices{gap:6px}}
 </style>
 <main>
-<header><h1>车辆轨迹复核</h1><span id="counter"></span><button id="pause" hidden>暂停</button></header>
+<header><h1>车辆轨迹复核</h1><span id="counter"></span><button id="pause" hidden>暂停</button><button id="exportFix" class="primary" hidden disabled>下载补录</button></header>
 <progress id="meter"></progress><p id="notice" role="alert"></p>
+<section id="patch" hidden>
+<p>只补录需要更正的题。下方是原题号，点击切换。选项会自动保存，未选的题不会导出。原答卷和计时保持不变。</p>
+<div id="jump" class="choices"></div>
+</section>
 <article id="start">
 <h2 id="intro">请判断框内是否为同一辆车</h2>
-<p>每题先看黄色框的原轨迹，再判断下方蓝色框的车辆是否与它相同。若有两个候选，请选择能确认的一个。确认都不同才选“均不同”。</p>
+<p>先看黄框原轨迹，分别判断蓝框 A 和 B 是否与它属于同一辆车。如果两段都是这辆车，选“A、B 都是”。即使两段时间重叠，也只按车辆身份作答。</p>
 <p>每行按帧号从左到右排列。点图可看完整画面。部分题可展开更多帧，按需要使用。若原轨迹或全部候选明显没有框住车辆，选“非车辆”。其他证据不足时选“无法判断”，无需猜测。</p>
 <p>请选择后再点“确认并继续”。提交前可以修改。中途可暂停，切换窗口会暂停。建议用电脑在同一浏览器完成，最后下载一份计时记录。</p>
 <p><small>本页离线运行，记录选择、查看时长、展开、暂停及修改次数。数据保存在本机，页面不会上传。请勿移动或重命名正在使用的文件。</small></p>
@@ -33,7 +41,7 @@ dialog canvas{width:min(92vw,145vh);max-width:none;aspect-ratio:auto;cursor:zoom
 <section id="work" hidden>
 <div class="bar"><p id="question"></p><button id="more">展开更多帧</button></div>
 <div id="pictures"></div>
-<small>点图看全景 · 帧号表示拍摄先后 · 不确定可选“无法判断”</small>
+<small id="tip">点图看全景 · 帧号表示拍摄先后 · 不确定可选“无法判断”</small>
 <footer><div class="choices" id="choices"></div><button id="next" class="primary" disabled>确认并继续</button></footer>
 </section>
 <article id="done" hidden><h2>复核已完成</h2><p>请点击下方按钮，将计时记录保存在下载目录。然后回到对话告诉我已完成即可。</p><button id="save" class="primary">下载 node14-time.json</button></article>
@@ -49,7 +57,27 @@ const key="uav14_"+data.tag;
 let state={rows:[],current:null},running=false,loading=false,last=0,cache={},serial=0;
 try{let raw=localStorage.getItem(key);if(raw)state=JSON.parse(raw)}catch{}
 const save=()=>{try{localStorage.setItem(key,JSON.stringify(state))}catch{$("notice").textContent="浏览器无法保存进度，请勿关闭页面。"}};
-const current=()=>data.items[state.rows.length];
+let index=0;
+const current=()=>data.items[data.corrections?index:state.rows.length];
+const refreshFix=()=>{
+ $("counter").textContent="已补录 "+state.rows.length+" 题";
+ $("exportFix").disabled=!state.rows.length;
+ for(const [i,b] of [...$("jump").children].entries()){
+   const answered=state.rows.some(r=>r.item===data.items[i].item);
+   b.classList.toggle("marked",answered);
+   b.textContent=(answered?"✓ ":"")+data.items[i].item;
+   b.setAttribute("aria-current",String(i===index))
+ }
+};
+function editFix(answer){
+ const item=current().item;
+ state.rows=state.rows.filter(r=>r.item!==item);
+ if(answer)state.rows.push({item,answer});
+ save();refreshFix();show()
+}
+function gotoFix(i){
+ index=i;running=false;loading=false;++serial;$("work").hidden=true;refreshFix();start()
+}
 function count(){
  $("meter").max=data.items.length;$("meter").value=state.rows.length;
  $("counter").textContent="已完成 "+state.rows.length+" / "+data.items.length;
@@ -61,6 +89,7 @@ function tick(){
  const now=performance.now();state.current.active+=now-last;last=now
 }
 function pause(){
+ if(data.corrections)return;
  if(!running&&!loading)return;
  serial++;loading=false;$("begin").disabled=false;
  if(running){tick();state.current.pauses++}
@@ -85,7 +114,8 @@ function draw(canvas,record,color,large){
 function show(){
  const t=current(),r=state.current,conf=t.pictures.length===3,extra=t.staged&&!r.reveal;
  $("pictures").replaceChildren();
- $("question").textContent=conf?"哪个候选与原轨迹是同一辆车？":"候选 A 与原轨迹是同一辆车吗？";
+ $("question").textContent=(data.corrections?"原第 "+t.item+" 题 · ":"")+(conf?"哪些候选与黄框原轨迹属于同一辆车？":"候选 A 与原轨迹是同一辆车吗？");
+ $("tip").textContent=conf?"分别与原车比较。若两段都是原车，选“A、B 都是”。若 A、B 彼此同车但都不是原车，选“均不同”。点图看全景。":"点图看全景 · 帧号表示拍摄先后 · 不确定可选“无法判断”";
  $("more").hidden=!extra;
  for(const [i,row] of t.pictures.entries()){
   const line=document.createElement("div");line.className="line";
@@ -95,16 +125,24 @@ function show(){
   $("pictures").append(line)
  }
  $("choices").replaceChildren();
- const opts=conf?[["A","候选 A"],["B","候选 B"],["none","均不同"]]:[["A","同一辆车"],["none","不同车辆"]];
+ const opts=conf?[["A","仅 A"],["B","仅 B"],["both","A、B 都是"],["none","均不同"]]:[["A","同一辆车"],["none","不同车辆"]];
  opts.push(["invalid","非车辆"],["uncertain","无法判断"]);
+ if(data.corrections)opts.push(["","撤销本题补录"]);
  for(const [k,label] of opts){
-   const b=document.createElement("button");b.textContent=label;b.className=r.answer===k?"on":"";
+   const b=document.createElement("button");b.textContent=label;
+   if(data.corrections){
+      const chosen=state.rows.find(v=>v.item===t.item)?.answer;
+      b.className=chosen===k?"on":"";b.disabled=!k&&!chosen;
+      b.onclick=()=>editFix(k);$("choices").append(b);continue
+   }
+   b.className=r.answer===k?"on":"";
    b.onclick=()=>{if(!running)return;tick();if(!r.answer){r.first=Math.max(1,Math.round(r.active));r.firstAnswer=k}
    else if(r.answer!==k)r.edits++;r.answer=k;save();
    for(const btn of $("choices").children)btn.className=btn===b?"on":"";
    $("next").disabled=false};
    $("choices").append(b)
  }
+ if(data.corrections){$("next").disabled=false;$("next").textContent=index+1===data.items.length?"回到首题":"下一题";return}
  $("next").disabled=!r.answer;$("next").textContent=r.item===data.items.length?"确认并完成":"确认并继续"
 }
 async function start(){
@@ -116,6 +154,7 @@ async function start(){
  }))}catch{loading=false;$("begin").disabled=false;$("notice").textContent="图像加载失败，请重新打开离线页。";return}
  if(num!==serial)return;
  loading=false;$("begin").disabled=false;
+ if(data.corrections){$("work").hidden=false;show();return}
  if(document.hidden||!document.hasFocus()){$("start").hidden=false;return}
  if(!state.current)state.current={item:state.rows.length+1,active:0,edits:0,pauses:0,reveal:false,revealedAt:0,answer:"",started:Date.now()};
  $("start").hidden=true;$("work").hidden=$("pause").hidden=false;
@@ -124,20 +163,27 @@ async function start(){
 $("begin").onclick=start;$("pause").onclick=pause;
 $("more").onclick=()=>{if(!running)return;tick();state.current.reveal=true;state.current.revealedAt=Math.max(1,Math.round(state.current.active));show();save()};
 $("next").onclick=()=>{
+ if(data.corrections){gotoFix((index+1)%data.items.length);return}
  const r=state.current;if(!running||!r.answer)return;
  tick();running=false;r.active=Math.round(r.active);r.wall=Math.max(r.active,Date.now()-r.started);delete r.started;
  state.rows.push(r);state.current=null;save();$("work").hidden=$("pause").hidden=true;
  count();if(current())start()
 };
-$("save").onclick=()=>{
- if(current())return;
+$("save").onclick=$("exportFix").onclick=()=>{
+ if(data.corrections?!state.rows.length:current())return;
  const file=new Blob([JSON.stringify({tag:data.tag,rows:state.rows})],{type:"application/json"});
- const a=document.createElement("a");a.download="node14-time.json";a.href=URL.createObjectURL(file);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+ const a=document.createElement("a");a.download=data.corrections?"node14-conflicts-v2.json":"node14-time-v2.json";a.href=URL.createObjectURL(file);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 };
 $("close").onclick=$("large").onclick=()=>$("zoom").close();
 window.addEventListener("blur",pause);window.addEventListener("pagehide",pause);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});
 setInterval(()=>{if(running){tick();save()}},1000);
-count()
+if(data.corrections){
+ document.body.classList.add("fix");document.title="节点 14 · 冲突题补录";
+ document.querySelector("h1").textContent="冲突题补录 · 不计时";
+ $("meter").hidden=$("start").hidden=true;$("patch").hidden=$("exportFix").hidden=false;
+ for(const i of data.items.keys()){const b=document.createElement("button");b.onclick=()=>gotoFix(i);$("jump").append(b)}
+ gotoFix(0)
+}else{$("save").textContent="下载 node14-time-v2.json";count()}
 }
 </script></html>

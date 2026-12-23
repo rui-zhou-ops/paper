@@ -58,7 +58,9 @@ def exact_p(delta):
 
 def groups(d):
     for role in (*ROLES, "all"):
-        yield role, d if role == "all" else d[d.role == role]
+        subset = d if role == "all" else d[d.role == role]
+        if not subset.empty:
+            yield role, subset
 
 
 def paired_effects(d):

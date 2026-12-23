@@ -34,4 +34,6 @@ time-study*.csv
 node14-time*.json
 node14-trial*.html
 node14-review*.html
+node14-conflicts*.json
+node14-conflicts*.html
 UAVDT-blind-*.zip
