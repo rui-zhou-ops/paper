@@ -92,7 +92,7 @@ def write_rows(path, rows):
             f.write(f"{t},{int(k)},{x:.6f},{y:.6f},{w:.6f},{h:.6f},{score:.6f}\n")
 
 
-def run(root, weights, out, sequences):
+def run(root, weights, out, sequences, videos=VIDEOS, widths=None):
     if hashlib.sha256(weights.read_bytes()).hexdigest() != WEIGHT:
         raise ValueError("Expected pinned YOLO11s checkpoint")
     (out / "config").mkdir(parents=True, exist_ok=True)
@@ -118,7 +118,8 @@ def run(root, weights, out, sequences):
     cv2.setNumThreads(1)
     model = ultralytics.YOLO(str(weights))
     for seq in sequences:
-        files = [root / seq / f"img{i:06d}.jpg" for i in range(1, VIDEOS[seq] + 1)]
+        files = [root / seq / f"img{i:06d}.jpg" for i in range(1, videos[seq] + 1)]
+        width = widths[seq] if widths is not None else (960 if seq == "M0901" else 1024)
         if not all(f.is_file() for f in files):
             raise FileNotFoundError(f"Missing frames for {seq}")
         folder = out / seq
@@ -135,7 +136,7 @@ def run(root, weights, out, sequences):
                 buf = f.read_bytes()
                 digest.update(buf)
                 im = cv2.imdecode(np.frombuffer(buf, np.uint8), cv2.IMREAD_COLOR)
-                if im is None or im.shape != (540, 960 if seq == "M0901" else 1024, 3):
+                if im is None or im.shape != (540, width, 3):
                     raise ValueError(f"Invalid frame {f.name} in {seq}")
                 images.append(im)
             outputs = model.predict(

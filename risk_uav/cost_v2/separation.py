@@ -45,7 +45,7 @@ def digest(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
-def unlabeled(folder):
+def unlabeled(folder, videos=VIDEOS, widths=None):
     """No GT files or annotation-derived frame limits."""
     chunks = []
     contexts = []
@@ -54,7 +54,7 @@ def unlabeled(folder):
         .drop(columns=KEYS)
         .columns
     )
-    for seq, n in VIDEOS.items():
+    for seq, n in videos.items():
         s = folder / seq
         tracks = group_tracks(rows(s / "sort.txt"))
         d, _ = replay(tracks, {}, n, 30)
@@ -63,12 +63,13 @@ def unlabeled(folder):
         d = d.drop(columns="audit")
         d.insert(0, "seq", seq)
         # The old feature extractor assumes width 1024. M0901 is 960x540.
-        if seq == "M0901":
+        width = widths[seq] if widths is not None else (960 if seq == "M0901" else 1024)
+        if width != 1024:
             border = []
             for r in d.itertuples():
                 tr = tracks[r.old]
                 _, x, y, *_ = tr[np.searchsorted(tr[:, 0], r.start) - 1]
-                border.append(min(x, y, 960 - x, 540 - y) / r.scale)
+                border.append(min(x, y, width - x, 540 - y) / r.scale)
             d["border"] = border
         sig = signals(
             *[frames(load(s / f"{v}.txt")) for v in ("sort", "byte", "detections")]
@@ -104,7 +105,7 @@ def estimates(source, src_x, target, tgt_x, external):
     truth = source.loc[source.delay.eq(2), "audit"].to_numpy()
     ids = dev.seq.str[:3].map(FOLD).to_numpy(int)
     if external:
-        require(not set(z.seq.str[:3]) & set(FOLD), "Leaking video prefix")
+        require(not set(z.seq.str[:3]) & set(dev.seq.str[:3]), "Leaking video prefix")
     else:
         require(dev.equals(z), "Unexpected development set")
     joined = np.vstack([x, v])

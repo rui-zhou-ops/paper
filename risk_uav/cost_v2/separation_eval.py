@@ -38,8 +38,8 @@ def locked(path):
     return receipt["source"], tables
 
 
-def held_reference(roster, folder, archive):
-    require(dict(zip(roster.seq, roster.frames)) == VIDEOS, "Incomplete video roster")
+def held_reference(roster, folder, archive, videos=VIDEOS):
+    require(dict(zip(roster.seq, roster.frames)) == videos, "Incomplete video roster")
     for r in roster.itertuples():
         for name in ("sort", "detections", "byte"):
             require(
