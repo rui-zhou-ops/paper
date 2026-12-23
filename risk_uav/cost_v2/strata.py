@@ -50,9 +50,9 @@ AUTO14 = (
 PUBLIC = RES / "strata"
 
 
-def predict(folder):
-    widths = {s: int((folder / s / "width.txt").read_text()) for s in VIDEOS}
-    keys, geo, x = unlabeled(folder, VIDEOS, widths)
+def predict(folder, videos=VIDEOS):
+    widths = {s: int((folder / s / "width.txt").read_text()) for s in videos}
+    keys, geo, x = unlabeled(folder, videos, widths)
     raw, base, full = datasets("SORT30")
     folds = raw.seq.str[:3].map(FOLD).to_numpy(int)
     targets = keys.seq.str[:3].map(FOLD).to_numpy(int)
@@ -102,7 +102,7 @@ def predict(folder):
                     for f in ("sort", "detections", "byte")
                 }
             )
-            for s, n in VIDEOS.items()
+            for s, n in videos.items()
         ]
     )
     return table, roster

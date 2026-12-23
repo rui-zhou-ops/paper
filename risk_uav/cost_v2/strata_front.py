@@ -25,20 +25,24 @@ VIDEOS = {
     "M1305": 600,
 }
 
-if __name__ == "__main__":
+def generate(videos, description):
     from PIL import Image
     from new_tracks import run
 
-    p = argparse.ArgumentParser(description=__doc__)
+    p = argparse.ArgumentParser(description=description)
     p.add_argument("--frames", type=Path, required=True)
     p.add_argument("--weights", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
-    p.add_argument("--sequence", nargs="+", choices=list(VIDEOS), default=list(VIDEOS))
+    p.add_argument("--sequence", nargs="+", choices=list(videos), default=list(videos))
     a = p.parse_args()
     widths = {}
     for s in a.sequence:
         with Image.open(a.frames / s / "img000001.jpg") as im:
             widths[s] = im.width
-    run(a.frames, a.weights, a.out, a.sequence, VIDEOS, widths)
+    run(a.frames, a.weights, a.out, a.sequence, videos, widths)
     for s in a.sequence:
         (a.out / s / "width.txt").write_text(str(widths[s]), encoding="ascii")
+
+
+if __name__ == "__main__":
+    generate(VIDEOS, __doc__)

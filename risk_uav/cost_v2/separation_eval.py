@@ -22,6 +22,7 @@ from separation import (
     replay,
 )
 from analyze import load_tracks
+from prepare import stable_id
 from association import match_frame
 
 GT_HASH = "1e565da8c2a035bf1e56b1322de76c74b73702ea3b0f918f45debf69c2b26799"
@@ -38,7 +39,7 @@ def locked(path):
     return receipt["source"], tables
 
 
-def held_reference(roster, folder, archive, videos=VIDEOS):
+def held_reference(roster, folder, archive, videos=VIDEOS, *, endpoints=None):
     require(dict(zip(roster.seq, roster.frames)) == videos, "Incomplete video roster")
     for r in roster.itertuples():
         for name in ("sort", "detections", "byte"):
@@ -61,7 +62,14 @@ def held_reference(roster, folder, archive, videos=VIDEOS):
             for t in gt.keys() & tracks.keys():
                 for g, p in match_frame(gt[t], tracks[t], iou_threshold=0.5).items():
                     owners[t, p] = g
-            d, totals = replay(group_tracks(rows(path)), owners, r.frames, 30)
+            fragments = group_tracks(rows(path))
+            if endpoints is not None:
+                for k, f in fragments.items():
+                    endpoints[r.seq, k] = (
+                        int(f[0, 0]), int(f[-1, 0]),
+                        stable_id(owners, f[:5], k), stable_id(owners, f[-5:], k)
+                    )
+            d, totals = replay(fragments, owners, r.frames, 30)
             require(totals["events"] == r.events, "Event set changed during scoring")
             if len(d):
                 labels.append(d.loc[d.delay == 2].assign(seq=r.seq))
