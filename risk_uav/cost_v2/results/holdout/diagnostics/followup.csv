@@ -1,0 +1,13 @@
+method,rule,auto,strict_unknown,same,different,unresolved
+count,window,14,2,1,0,1
+count,enhanced,14,2,1,0,1
+fixed2,window,72,5,1,0,4
+fixed2,enhanced,72,5,1,0,4
+fixed_volume,window,96,10,2,0,8
+fixed_volume,enhanced,96,10,2,0,8
+net,window,14,3,1,0,2
+net,enhanced,14,3,1,0,2
+raw,window,11,1,0,0,1
+raw,enhanced,11,1,0,0,1
+score,window,127,16,4,0,12
+score,enhanced,127,16,4,0,12

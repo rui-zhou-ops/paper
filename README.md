@@ -26,6 +26,7 @@
 | 复核降本专题调研 | [节点 21 风险约束与全流程工时验证](risk_uav/cost_v2/EFFORT_FEASIBILITY.md) · [四批汇总](risk_uav/cost_v2/results/effort/feasibility.csv) · [复算程序](risk_uav/cost_v2/effort_feasibility.py) |
 | 节点 22 | [近端验证与多车竞争](risk_uav/cost_v2/PROXIMAL.md) · [实际人工成本](risk_uav/cost_v2/PROXIMAL_OBSERVED.md) · [图表](risk_uav/cost_v2/results/proximal/summary.png) |
 | 节点 23 | [跨场景校准与净工时](risk_uav/cost_v2/NETCOST.md) · [初审、验收和差异返工预设](risk_uav/cost_v2/NETCOST_PLAN.md) · [真实工时与最终质量](risk_uav/cost_v2/NETCOST_OBSERVED.md) · [试点图](risk_uav/cost_v2/results/netcost/observed/pilot.png) |
+| 节点 24 | [最终模型与四臂协议](risk_uav/cost_v2/HOLDOUT_PLAN.md) · [预测与分配封存](risk_uav/cost_v2/HOLDOUT_LOCK.md) · [五段新视频独立验证](risk_uav/cost_v2/HOLDOUT.md) · [验证图](risk_uav/cost_v2/results/holdout/summary.png) |
 | Mathematics 投稿 | [LaTeX 写作骨架、编译和打包说明](submission/mathematics/README.md) |
 
 UAVDT 与 nuScenes 原始数据、模型权重和缓存通过复现说明中的来源获取。结果目录保存研究产生的逐候选 CSV、汇总表和 ByteTrack 预测。原始数据的使用条件见 [UAVDT](https://sites.google.com/view/grli-uavdt) 和 [nuScenes](https://www.nuscenes.org/terms-of-use)。

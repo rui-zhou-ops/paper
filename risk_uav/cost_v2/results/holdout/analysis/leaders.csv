@@ -1,0 +1,4 @@
+node,model,ranked,direct,correct,changed,wrong,unknown
+24,raw,498,178,190,0,127,181
+24,platt,498,178,190,0,127,181
+24,scene,498,178,190,3,128,180
