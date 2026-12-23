@@ -1,0 +1,9 @@
+arm,reference,n,same,different,unknown,invalid,clear,resolved,correct,errors
+joint,all,24,13,11,0,0,14,14,14,0
+joint,same,6,6,0,0,0,6,6,6,0
+joint,different,8,0,8,0,0,8,8,8,0
+joint,unclear,10,7,3,0,0,0,0,0,0
+split,all,24,11,11,2,0,14,13,13,0
+split,same,6,6,0,0,0,6,6,6,0
+split,different,8,0,7,1,0,8,7,7,0
+split,unclear,10,5,4,1,0,0,0,0,0

@@ -1,0 +1,4 @@
+scope,n,has_confirmed,changed,base_same,base_different,base_unclear,colour_same,colour_different,colour_unclear,same_gained,same_lost
+all,2007,298,521,288,124,1595,268,118,1621,8,28
+multiple,1454,243,521,233,79,1142,213,73,1168,8,28
+with_both_labels,179,179,38,170,4,5,157,18,4,7,20

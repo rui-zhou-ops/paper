@@ -8,7 +8,7 @@
 
 [第一组盲查已完成](AUDIT_OBSERVED.md) · [两阶段抽查成本分析](AUDIT_COST.md) · [离线计算器](audit_cost.html) · [英文论文小节](results/audit_draft.pdf)
 
-[节点 15 · 同车关系、直接接续与按秒分配](PATHS.md) · [六段验证汇总](results/paths/) · [合题与单查的配对计时](PATHS_TRIAL.md)
+[节点 15 · 同车关系、直接接续与按秒分配](PATHS.md) · [六段验证汇总](results/paths/) · [合题与单查的配对计时](PATHS_TRIAL.md) · [真实计时、误检与颜色分析](PATHS_OBSERVED.md)
 
 ## 先看能省多少
 

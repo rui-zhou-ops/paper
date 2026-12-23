@@ -1,0 +1,3 @@
+arm,groups,clear_groups,both_decisions_correct,dual_reference,dual_answers,dual_recovered,bridge,bridge_same,bridge_wrong,bridge_unclear,missing,overlap
+joint,12,7,7,3,6,3,2,0,0,2,4,0
+split,12,7,6,3,5,3,1,0,0,1,4,0
