@@ -51,6 +51,7 @@
 | 2026-12-23 18:52–19:05 | 节点 23 续 · 四批校准与分配，合并严格风险 7/86，人工多 178 项，当前试点待回收 | [结果与复算](risk_uav/cost_v2/NETCOST.md) · [净收益及对照](risk_uav/cost_v2/results/netcost/analysis/summary.csv) |
 | 2026-12-23 19:32–19:40 | 节点 23 收尾 · 真实配对试点累计少用 34.13%，4/10 对更快，5 条拟复接缺少严格确认 | [人工报告与复算](risk_uav/cost_v2/NETCOST_OBSERVED.md) · [计时与质量](risk_uav/cost_v2/results/netcost/observed/) |
 | 2026-12-23 19:47–19:52 | 节点 24 · 开封前锁定最终模型、风险判据与四臂人工试验 | [协议](risk_uav/cost_v2/HOLDOUT_PLAN.md) · [拟合摘要](risk_uav/cost_v2/results/holdout/model.json) |
+| 2026-12-23 19:52–20:00 | 节点 24 续 · [五段预测与四臂分配封存](risk_uav/cost_v2/HOLDOUT_LOCK.md) | 649 个断点，8 个区组共 32 组、92 条。提取参考前重算预测和分配一致。 |
 
 ## 从仓库根目录运行
 
