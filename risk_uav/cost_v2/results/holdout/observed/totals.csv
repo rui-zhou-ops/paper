@@ -1,0 +1,5 @@
+arm,events,early,deferred,later_same,revised,override,total_s,per_event_s,median_s,delta_vs_full_s
+joint_full,8,0,0,0,0,0,162.158,20.26975,19.6755,2.18725
+joint_stop,8,3,6,1,0,0,114.349,14.293625,12.8985,-3.788875
+score_full,8,0,0,0,0,0,144.66,18.0825,16.9735,0
+score_stop,8,4,6,0,0,0,121.327,15.165875,13.9065,-2.916625

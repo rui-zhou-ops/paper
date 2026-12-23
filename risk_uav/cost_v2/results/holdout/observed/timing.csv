@@ -1,0 +1,17 @@
+arm,stage,handled,labels,views,edits,pauses,active_s,detail_s,other_s
+joint_full,initial,8,23,10,0,0,104.838,20.412,84.426
+joint_full,pending,0,0,0,0,0,0,0,0
+joint_full,qa,8,23,5,1,0,57.32,6.582,50.738
+joint_full,redo,0,0,0,0,0,0,0,0
+joint_stop,initial,8,14,1,1,0,54.35,3.616,50.734
+joint_stop,pending,0,0,0,0,0,0,0,0
+joint_stop,qa,8,20,2,0,0,55.992,2.319,53.673
+joint_stop,redo,1,2,0,0,0,4.007,0,4.007
+score_full,initial,8,23,11,0,0,77.441,17.282,60.159
+score_full,pending,0,0,0,0,0,0,0,0
+score_full,qa,8,23,9,0,0,67.219,12.743,54.476
+score_full,redo,0,0,0,0,0,0,0,0
+score_stop,initial,8,17,2,0,0,56.173,2.789,53.384
+score_stop,pending,0,0,0,0,0,0,0,0
+score_stop,qa,8,21,2,0,0,52.922,1.858,51.064
+score_stop,redo,2,4,0,0,0,12.232,0,12.232

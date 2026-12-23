@@ -177,3 +177,87 @@ class TestHoldout(unittest.TestCase):
         for k in ["ranking", "stopping", "combined"]:
             self.assertAlmostEqual(e.at[k, "delta_s"], c.at["total", k])
             self.assertAlmostEqual(c.at["total", k], c.drop("total")[k].sum())
+
+    @unittest.skipUnless(
+        ROOT and ANSWERS and Path(ANSWERS).is_file(), "private real export"
+    )
+    def test_secondary_replay(self):
+        from holdout_audit import audit
+
+        root = Path(ROOT)
+        self.check("observed", audit(root, root / "node24-review.html", Path(ANSWERS)))
+
+    def test_real_cost(self):
+        t = read("observed/timing")
+        a = read("observed/totals").set_index("arm")
+        self.assertTrue(a.events.eq(8).all())
+        self.assertAlmostEqual(t.active_s.sum(), 542.494)
+        np.testing.assert_allclose(t.detail_s + t.other_s, t.active_s)
+        np.testing.assert_allclose(t.groupby("arm").active_s.sum(), a.total_s)
+        np.testing.assert_allclose(a.per_event_s * a.events, a.total_s)
+        z = t.groupby("stage").sum(numeric_only=True)
+        self.assertEqual(
+            z.handled.to_dict(), dict(initial=32, qa=32, redo=3, pending=0)
+        )
+        self.assertAlmostEqual(z.at["redo", "active_s"], 16.239)
+        self.assertEqual(z.labels.sum(), 170)
+        self.assertEqual(z.views.sum(), 42)
+        strata = read("observed/strata").groupby("arm")
+        np.testing.assert_allclose(strata.active_s.sum(), a.total_s)
+        v = read("observed/verification").set_index("arm")
+        self.assertEqual(v.early.sum(), 7)
+        self.assertEqual(v.early_redo.sum(), 0)
+        self.assertTrue((v.deferred == v.qa_filled).all())
+        self.assertTrue((v.deferred == v.final_filled).all())
+        self.assertEqual(v.deferred.sum(), 12)
+        self.assertEqual(v.older_same.sum(), 1)
+        self.assertEqual(v.final_choice_change.sum(), 0)
+        self.assertEqual(v.redo.sum(), z.at["redo", "handled"])
+
+    def test_real_quality(self):
+        q = read("observed/quality")
+        self.assertTrue((q.available == q.direct + q.missed).all())
+        self.assertTrue((q.accepted == q.direct + q.skip + q.unknown + q.wrong).all())
+        self.assertTrue(
+            (q.identity_known == q.identity_agree + q.identity_disagree).all()
+        )
+        z = q.query("stage=='final'").sum(numeric_only=True)
+        self.assertEqual(z.identity_known, 69)
+        self.assertEqual(z.accepted, 15)
+        self.assertEqual(z.unknown, 1)
+        self.assertEqual(z.still_open, 0)
+        f = read("observed/support")
+        self.assertTrue((f.binary + f.no_label == f.candidates).all())
+        self.assertTrue(
+            (
+                f.compared
+                == f.same_agree + f.different_agree + f.false_same + f.false_different
+            ).all()
+        )
+        self.assertTrue(
+            (f.binary == f.compared + f.same_unknown + f.different_unknown).all()
+        )
+        s = f.query("rule=='original'").set_index("subset")
+        self.assertEqual(s.at["all", "compared"], z.identity_known)
+        self.assertEqual(s.at["all", "binary"], z.labels)
+        self.assertEqual(s.at["accepted", "same_unknown"], z.unknown)
+        self.assertEqual(s.at["deferred", "same_agree"], 1)
+
+    def test_conditional_tests(self):
+        e = read("observed/effects").set_index("factor")
+        t = read("observed/contrasts").set_index("factor")
+        c = read("observed/components").set_index("stage")
+        for k in t.index:
+            r = t.loc[k]
+            self.assertEqual(r.paths, 65536)
+            self.assertEqual(r["tail"], e.at[k, "tail"])
+            self.assertAlmostEqual(r["tail"] / r.paths, e.at[k, "p"])
+            self.assertAlmostEqual((r.active_s - r.base_s) / 16, e.at[k, "delta_s"])
+            self.assertAlmostEqual(
+                r.active_s - r.base_s, r.detail_delta_s + r.remainder_delta_s
+            )
+            self.assertAlmostEqual(r.delta_s, c.drop("total")[k].sum())
+            self.assertLess(r.lower95_s, 0)
+            self.assertGreater(r.upper95_s, 0)
+        self.assertAlmostEqual(e.at["stopping", "holm"], 2 * 4170 / 65536)
+        self.assertAlmostEqual(e.at["ranking", "holm"], 46688 / 65536)

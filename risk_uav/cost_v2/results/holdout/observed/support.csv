@@ -1,0 +1,10 @@
+subset,rule,candidates,binary,same,known,compared,same_agree,different_agree,false_same,false_different,same_unknown,different_unknown,no_label
+all,original,92,89,17,69,69,15,54,0,0,2,18,3
+all,window,92,89,17,75,75,15,60,0,0,2,12,3
+all,enhanced,92,89,17,75,75,15,60,0,0,2,12,3
+accepted,original,15,15,15,14,14,14,0,0,0,1,0,0
+accepted,window,15,15,15,14,14,14,0,0,0,1,0,0
+accepted,enhanced,15,15,15,14,14,14,0,0,0,1,0,0
+deferred,original,12,12,1,11,11,1,10,0,0,0,1,0
+deferred,window,12,12,1,11,11,1,10,0,0,0,1,0
+deferred,enhanced,12,12,1,11,11,1,10,0,0,0,1,0

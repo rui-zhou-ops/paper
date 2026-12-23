@@ -1,0 +1,13 @@
+arm,stage,events,candidates,labels,strict_reference,identity_known,identity_agree,identity_disagree,answered_unknown,multiple,accepted,direct,unknown,wrong,skip,available,missed,nonvehicle,blocked,offset,uncertain,still_open
+joint_full,final,8,23,23,19,19,19,0,4,0,4,4,0,0,0,4,0,0,0,0,0,0
+joint_full,initial,8,23,23,19,19,19,0,4,0,4,4,0,0,0,4,0,0,0,0,0,
+joint_full,qa,8,23,23,19,19,19,0,4,0,4,4,0,0,0,4,0,0,0,0,0,0
+joint_stop,final,8,23,20,13,13,13,0,7,1,3,2,1,0,0,2,0,1,0,0,0,0
+joint_stop,initial,8,23,14,13,8,8,0,6,0,3,2,1,0,0,2,0,1,1,0,1,
+joint_stop,qa,8,23,20,13,13,13,0,7,1,3,2,1,0,0,2,0,1,0,0,0,0
+score_full,final,8,23,23,17,17,17,0,6,1,4,4,0,0,0,4,0,0,0,0,0,0
+score_full,initial,8,23,23,17,17,17,0,6,1,4,4,0,0,0,4,0,0,0,0,0,
+score_full,qa,8,23,23,17,17,17,0,6,1,4,4,0,0,0,4,0,0,0,0,0,0
+score_stop,final,8,23,23,20,20,20,0,3,0,4,4,0,0,0,4,0,0,0,0,0,0
+score_stop,initial,8,23,17,20,14,14,0,3,0,4,4,0,0,0,4,0,0,0,1,0,
+score_stop,qa,8,23,21,20,18,18,0,3,0,4,4,0,0,0,4,0,1,0,0,0,0

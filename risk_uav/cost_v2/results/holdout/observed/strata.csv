@@ -1,0 +1,9 @@
+changed,arm,events,active_s,detail_s,views,early,redo
+0,joint_full,5,117.464,20.809,10,0,0
+0,joint_stop,5,71.558,5.935,3,3,1
+0,score_full,5,107.306,25.345,17,0,0
+0,score_stop,5,85.112,2.789,2,4,1
+1,joint_full,3,44.694,6.185,5,0,0
+1,joint_stop,3,42.791,0,0,0,0
+1,score_full,3,37.354,4.68,3,0,0
+1,score_stop,3,36.215,1.858,2,0,1

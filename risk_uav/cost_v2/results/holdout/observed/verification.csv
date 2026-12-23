@@ -1,0 +1,5 @@
+arm,events,initial_order,qa_order,changed,early,deferred,qa_filled,final_filled,older_same,early_redo,redo,target_disagreement,label_disagreement,initial_uncertain,initial_offset,redo_agree_initial,redo_agree_qa,qa_choice_change,final_choice_change,target_excluded,complete_reference,incomplete_no_link
+joint_full,8,16.125,13.375,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,2
+joint_stop,8,16.5,17.125,3,3,6,6,6,1,0,1,0,1,1,0,0,1,0,0,3,3,4
+score_full,8,16.5,14.5,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,3
+score_stop,8,16.875,21,3,4,6,6,6,0,0,2,1,1,0,1,1,1,0,0,0,6,1
