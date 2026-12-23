@@ -1,0 +1,7 @@
+node,queue,width,events,edges,supported,score_hit,score_defer,raw_hit,raw_defer,scene_hit,scene_defer,more,fewer
+25,all_eligible_multi,all,771,4053,338,249,1118,316,1260,316,1261,62,4
+25,all_eligible_multi,2to4,509,1333,180,165,188,175,195,175,195,8,1
+25,net_manual,all,752,3884,322,236,1016,300,1156,300,1157,61,4
+25,net_manual,2to4,503,1319,177,162,184,172,191,172,191,8,1
+25,both_manual,all,693,3686,279,194,934,257,1073,257,1074,60,4
+25,both_manual,2to4,455,1195,141,127,134,136,140,136,140,7,1

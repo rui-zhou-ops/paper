@@ -1,0 +1,7 @@
+subset,layer,events,edges,available,changed,score,joint,gained,lost,score_defer,joint_defer
+pool,all,547,1539,196,124,177,191,16,2,233,243
+pool,priority,182,540,114,6,109,111,3,1,192,194
+pool,other,365,999,82,118,68,80,13,1,41,49
+trial,all,96,248,30,18,28,28,1,1,40,41
+trial,priority,48,136,23,1,22,21,0,1,37,37
+trial,other,48,112,7,17,6,7,1,0,3,4
