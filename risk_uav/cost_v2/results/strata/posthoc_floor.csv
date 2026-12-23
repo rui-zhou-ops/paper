@@ -1,0 +1,14 @@
+method,auto,manual,correct,min_return,remaining_auto,min_manual,nonempty
+fixed2,192,3314,129,49,143,3363,True
+fixed_volume,519,2987,333,149,370,3136,True
+score,686,2820,419,221,465,3041,True
+node12,49,3457,16,32,17,3489,True
+split,46,3460,16,29,17,3489,True
+unit,46,3460,17,28,18,3488,True
+split_error,46,3460,15,30,16,3490,True
+score_matched,46,3460,12,33,13,3493,True
+score_global,46,3460,20,24,22,3484,True
+risk_global,46,3460,22,22,24,3482,True
+protected,30,3476,11,18,12,3494,True
+matched14,30,3476,7,23,7,3499,True
+global14,30,3476,13,16,14,3492,True

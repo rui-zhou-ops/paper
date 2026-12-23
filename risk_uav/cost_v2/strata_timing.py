@@ -109,7 +109,7 @@ def validate(obj, trial):
     for c in ("answer", "firstAnswer"):
         require(
             (
-                z[c].isin(["A", "none", "uncertain"])
+                z[c].isin(["A", "none", "uncertain", "invalid"])
                 | ((z.role == "C") & (z[c] == "B"))
             ).all(),
             "Invalid answer",
@@ -138,7 +138,7 @@ def summarize(z, labels):
     b = np.where(z.swap == 1, same, other)
     truth = np.where(a, "A", np.where(b, "B", "none"))
     z["unknown"] = ~known
-    z["unresolved"] = z.answer == "uncertain"
+    z["unresolved"] = z.answer.isin(["uncertain", "invalid"])
     z["clear"] = known & ~z.unresolved
     z["wrong"] = z.clear & (z.answer != truth)
     z["post"] = z.active - z["first"]
@@ -167,6 +167,7 @@ def summarize(z, labels):
                     expanded=v.reveal.sum(),
                     edits=v.edits.sum(),
                     unresolved=v.unresolved.sum(),
+                nonvehicle=v.answer.eq("invalid").sum(),
                     no_clear_reference=v.unknown.sum(),
                     clear_decisions=v.clear.sum(),
                     errors=v.wrong.sum(),

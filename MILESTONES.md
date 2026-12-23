@@ -25,6 +25,7 @@
 | 2026-12-23 11:18–11:27 | 节点 11 · 真实回答没有稳定改善直接邻边预测 | [拟合前方案 33a7bff](https://github.com/rui52866/paper/commit/33a7bff5e39c1824e9f2f0efd1a0aed500e35e50) · [研究结论与复算](risk_uav/cost_v2/NEIGHBOR_VALUE.md) · [程序](risk_uav/cost_v2/neighbor_value.py) · [汇总](risk_uav/cost_v2/results/neighbor_value.csv) · [测试](risk_uav/cost_v2/test_neighbor_value.py) |
 | 2026-12-23 11:30–11:41 | 节点 12 · 直接核验的优先顺序与逐视频分配上限 | [拟合前方案 988d244](https://github.com/rui52866/paper/commit/988d244d3dc1158ede6b513f01a0b085a60af4d8) · [研究结论与复算](risk_uav/cost_v2/ALLOCATION.md) · [整数规划](risk_uav/cost_v2/allocation.py) · [抽查计算](risk_uav/cost_v2/allocation_audit.py) · [主表](risk_uav/cost_v2/results/allocation_summary.csv) |
 | 2026-12-23 11:52–12:13 | 节点 13 · 身份风险与证据不足分离，七段新场景留出验证 | [预设方案 6e402b9](https://github.com/rui52866/paper/commit/6e402b970a5c2ca7e698a453f17a50376e3b1651) · [评分前锁定 fbf4ee7](https://github.com/rui52866/paper/commit/fbf4ee7176b5306b90d2628fabf207aef39a4958) · [报告与复算](risk_uav/cost_v2/SEPARATION.md) · [新场景主表](risk_uav/cost_v2/results/separation/held_automatic.csv) · [分配结果](risk_uav/cost_v2/results/separation/held_priority.csv) |
+| 2026-12-23 12:27–12:45 | 节点 14 · 十二段新视频的分层复核分配与工时试验设计 | [预设方案 19a8808](https://github.com/rui52866/paper/commit/19a8808ec28a11bdbd98e0814c00d62c54a2f190) · [评分前锁定 50ab88a](https://github.com/rui52866/paper/commit/50ab88a80764d65ae53a1945793afd84e71b93a1) · [研究报告](risk_uav/cost_v2/STRATA.md) · [分配汇总](risk_uav/cost_v2/results/strata/priority.csv) · [计时工具](risk_uav/cost_v2/strata_timing.py) |
 
 ## 从仓库根目录运行
 

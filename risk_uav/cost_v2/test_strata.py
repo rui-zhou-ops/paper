@@ -24,6 +24,7 @@ from strata import (
 )
 from strata_eval import evaluate, held_reference
 from strata_timing import validate
+from strata_evidence import diagnose, audit_floor
 
 
 class TestStrata(unittest.TestCase):
@@ -121,6 +122,33 @@ class TestStrata(unittest.TestCase):
             (x.strata + 1e-7 >= x.drop(columns=["free", "strata"]).max(axis=1)).all()
         )
 
+    def test_posthoc_bounds_and_quota(self):
+        a = pd.read_csv(PUBLIC / "automatic.csv")
+        floor = audit_floor(a)
+        for r in floor.itertuples():
+            n = r.remaining_auto
+            self.assertLessEqual(10 * (n - r.correct), n)
+            if r.min_return:
+                self.assertGreater(10 * (n + 1 - r.correct), n + 1)
+        detail = pd.read_csv(PUBLIC / "posthoc_matched.csv")
+        pri = (
+            pd.read_csv(PUBLIC / "priority.csv")
+            .query("scenario=='primary'")
+            .set_index("method")
+        )
+        self.assertTrue((detail.groupby(["quota", "role"]).n.nunique() == 1).all())
+        for key in ("strata", "low_score"):
+            d = detail[(detail.quota == key) & (detail.order == key)]
+            self.assertEqual(d.hits.sum(), pri.loc[key, "hits"])
+            self.assertEqual(d.n.sum(), pri.loc[key, "n"])
+        reasons = pd.read_csv(PUBLIC / "posthoc_evidence.csv")
+        self.assertTrue(
+            (
+                reasons[["short", "zero", "mixed", "few"]].sum(axis=1)
+                == reasons.unknown
+            ).all()
+        )
+
     def test_incomplete_answers_rejected(self):
         with self.assertRaises(ValueError):
             validate({"tag": "", "rows": []}, pd.DataFrame())
@@ -161,6 +189,9 @@ class TestStrata(unittest.TestCase):
             labels = held_reference(tables["roster"], tracks, archive, VIDEOS)
             for key, t in evaluate(tables, labels).items():
                 csv = t.to_csv(index=False, lineterminator="\n", float_format="%.10g")
+                self.assertEqual(csv.encode(), (PUBLIC / (key + ".csv")).read_bytes())
+            for key, t in diagnose(tables, tracks, archive).items():
+                csv = t.to_csv(index=False, lineterminator="\n")
                 self.assertEqual(csv.encode(), (PUBLIC / (key + ".csv")).read_bytes())
             with (path / "pilot.csv").open("a") as f:
                 f.write("change")

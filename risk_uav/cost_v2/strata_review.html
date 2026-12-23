@@ -25,7 +25,7 @@ dialog canvas{width:min(92vw,145vh);max-width:none;aspect-ratio:auto;cursor:zoom
 <article id="start">
 <h2 id="intro">请判断框内是否为同一辆车</h2>
 <p>每题先看黄色框的原轨迹，再判断下方蓝色框的车辆是否与它相同。若有两个候选，请选择能确认的一个。确认都不同才选“均不同”。</p>
-<p>每行按帧号从左到右排列。点图可看完整画面。部分题可展开更多帧，按需要使用。证据不足时请选择“无法判断”，无需猜测。</p>
+<p>每行按帧号从左到右排列。点图可看完整画面。部分题可展开更多帧，按需要使用。若原轨迹或全部候选明显没有框住车辆，选“非车辆”。其他证据不足时选“无法判断”，无需猜测。</p>
 <p>请选择后再点“确认并继续”。提交前可以修改。中途可暂停，切换窗口会暂停。建议用电脑在同一浏览器完成，最后下载一份计时记录。</p>
 <p><small>本页离线运行，记录选择、查看时长、展开、暂停及修改次数。数据保存在本机，页面不会上传。请勿移动或重命名正在使用的文件。</small></p>
 <button class="primary" id="begin">开始复核</button>
@@ -96,7 +96,7 @@ function show(){
  }
  $("choices").replaceChildren();
  const opts=conf?[["A","候选 A"],["B","候选 B"],["none","均不同"]]:[["A","同一辆车"],["none","不同车辆"]];
- opts.push(["uncertain","无法判断"]);
+ opts.push(["invalid","非车辆"],["uncertain","无法判断"]);
  for(const [k,label] of opts){
    const b=document.createElement("button");b.textContent=label;b.className=r.answer===k?"on":"";
    b.onclick=()=>{if(!running)return;tick();if(!r.answer){r.first=Math.max(1,Math.round(r.active));r.firstAnswer=k}
