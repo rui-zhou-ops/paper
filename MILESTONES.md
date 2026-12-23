@@ -41,6 +41,7 @@
 | 2026-12-23 16:46–16:53 | 节点 19 续 · 黄框有效性复用实测少用 17.891 秒，异车证据不足，按真实耗时重估分配 | [计时与质量](risk_uav/cost_v2/RELIABILITY_OBSERVED.md) · [分组结果](risk_uav/cost_v2/results/reliability/observed/) · [答卷回放](risk_uav/cost_v2/reliability_observed.py) · [事后检查](risk_uav/cost_v2/reliability_feedback.py) |
 | 2026-12-23 16:55–17:11 | 节点 20 · 多帧身份补证、分层复核及 8 段留出验证，锁定 12 对配平试验 | [预设 0694784](https://github.com/rui52866/paper/commit/06947845fda8edf787c7881eaa6ba3716cbf1c18) · [预测 4c1cf9e](https://github.com/rui52866/paper/commit/4c1cf9e7249be7695fcbf2c96db01d245bbeaecf) · [题单 79349c6](https://github.com/rui52866/paper/commit/79349c6865a6271344af01869161d4cf6d7035bd) · [报告与复算](risk_uav/cost_v2/MULTIFRAME.md) · [汇总](risk_uav/cost_v2/results/multiframe/) |
 | 2026-12-23 17:13–17:16 | 节点 20 续 · 黄框复用组实测少 61.069 秒，首题差异与实际成本重估 | [主评测 3c5e0e7](https://github.com/rui52866/paper/commit/3c5e0e798af626fd8ada831ff9638792b09a416b) · [人工报告](risk_uav/cost_v2/MULTIFRAME_OBSERVED.md) · [质量和成本](risk_uav/cost_v2/results/multiframe/observed/) · [答卷回放](risk_uav/cost_v2/multiframe_observed.py) |
+| 2026-12-23 17:23–17:36 | 节点 21 · 七节点规划、逐题真实时间预测及首题后随机复核 | [规划 0e8d751](https://github.com/rui52866/paper/commit/0e8d7514fe1a5d039b3f406a6dc3eba6b32092f6) · [预测 53cfa7b](https://github.com/rui52866/paper/commit/53cfa7bcd7dc572c4bc8f6eeea321ac9a880a2a7) · [试验 e700025](https://github.com/rui52866/paper/commit/e7000254b510864a51d5d9909b3caa1dccd8394f) · [报告与复算](risk_uav/cost_v2/EFFORT.md) |
 
 ## 从仓库根目录运行
 

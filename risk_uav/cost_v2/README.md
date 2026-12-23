@@ -30,6 +30,8 @@
 
 [节点 20 续 · 配平试验真实耗时与补证核对](MULTIFRAME_OBSERVED.md) · [分组汇总](results/multiframe/observed/) · [答卷回放](multiframe_observed.py) · [成本再计价](multiframe_feedback.py)
 
+[节点 21 · 首题后随机分配与任务耗时预测](EFFORT.md) · [七节点计划与预设](EFFORT_PLAN.md) · [自动评分前锁定](EFFORT_LOCK.md) · [题单](EFFORT_TRIAL.md) · [汇总](results/effort/)
+
 ## 先看能省多少
 
 在 3,356 个 SORT 候选事件上，复用人工审核的扩展方案模拟需要 **2,692 次复核**，比旧版自适应等待少 313 次，比固定两帧少 167 次。这里用官方标注模拟人工回答。每检查一个断点都计费，包括决定一条链能否继续的首个断点，未找到可用候选同样计入人工。数据来自之前多次查看的 UAVDT 20 段视频，时间窗口和规则在探索后选取。尚无新视频、独立人工复核或真实计时的验证。

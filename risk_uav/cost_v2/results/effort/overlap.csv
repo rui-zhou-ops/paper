@@ -1,0 +1,14 @@
+group,seq,pairs,same,different,unknown,two_refs,shared_ref,shared_only
+all,total,21,2,0,19,7,4,4
+all,uav0000071_03240_v,5,0,0,5,0,1,1
+all,uav0000138_00000_v,14,1,0,13,7,3,3
+all,uav0000360_00001_v,2,1,0,1,0,0,0
+suspect,total,13,2,0,11,2,4,4
+suspect,uav0000071_03240_v,3,0,0,3,0,1,1
+suspect,uav0000138_00000_v,8,1,0,7,2,3,3
+suspect,uav0000360_00001_v,2,1,0,1,0,0,0
+strong,total,0,0,0,0,0,0,0
+batch,total,13,2,0,11,2,4,4
+batch,uav0000071_03240_v,3,0,0,3,0,1,1
+batch,uav0000138_00000_v,8,1,0,7,2,3,3
+batch,uav0000360_00001_v,2,1,0,1,0,0,0
