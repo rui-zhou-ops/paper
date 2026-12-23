@@ -45,6 +45,7 @@
 | 2026-12-23 17:39–17:43 | 节点 21 续 · 真实逐题计时、首题信息消融与黄框复用随机验证 | [分析基线 6ad0744](https://github.com/rui-zhou-ops/paper/commit/6ad0744bb7dc4667bdf5a0b14e4d17eca2c99015) · [报告与复算](risk_uav/cost_v2/EFFORT_OBSERVED.md) · [汇总](risk_uav/cost_v2/results/effort/observed/) |
 | 2026-12-23 17:57–18:08 | 仓库迁移 · 节点 21 及以前的公开资料和提交历史核验完成 | [新仓库](https://github.com/rui-zhou-ops/paper) · [迁移基线 0f1f020](https://github.com/rui-zhou-ops/paper/commit/0f1f020dccd56b07317b9fab7ad0791bb1dc7e47) · [工作日志](WORKLOG.md) |
 | 2026-12-23 18:09–18:11 | 节点 21 专题调研 · 归档人工任务降幅上界与全流程工时验证设计 | [调研报告](risk_uav/cost_v2/EFFORT_FEASIBILITY.md) · [复算程序](risk_uav/cost_v2/effort_feasibility.py) · [四批汇总](risk_uav/cost_v2/results/effort/feasibility.csv) · [测试](risk_uav/cost_v2/test_effort_feasibility.py) |
+| 2026-12-23 18:20–18:32 | 节点 22 · 近端目标、单帧和多车竞争的预设及决策锁定 | [设计](risk_uav/cost_v2/PROXIMAL_PLAN.md) · [锁定](risk_uav/cost_v2/PROXIMAL_LOCK.md) · [历史计时题单](risk_uav/cost_v2/PROXIMAL_TRIAL.md) |
 
 ## 从仓库根目录运行
 
