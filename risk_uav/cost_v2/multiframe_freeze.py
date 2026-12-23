@@ -58,14 +58,14 @@ def strata(t, pool):
     return pool.assign(layer=layers)
 
 
-def balanced(d, cap):
+def balanced(d, cap, *, ticks_per_ms=14):
     # Integer slack for attained quotas; gain below one full quota credit in total.
     n = len(d)
     layers = sorted(set(d.layer) - {"ordinary"})
     keys = sorted(set(d.i) | set(d.j))
     k = len(layers)
-    cost = np.rint(d.price.to_numpy() * 14000)
-    quota = int(0.15 * cap * 14 / max(cost))
+    cost = np.rint(d.price.to_numpy() * (1000 * ticks_per_ms))
+    quota = int(0.15 * cap * ticks_per_ms / max(cost))
     mat = np.zeros((len(keys) + 1 + k, n + k))
     indices = {v: j for j, v in enumerate(keys)}
     for j, r in enumerate(d.itertuples()):
@@ -74,7 +74,7 @@ def balanced(d, cap):
     for j, name in enumerate(layers):
         mat[len(keys) + 1 + j, :n] = -d.layer.eq(name).to_numpy(float)
         mat[len(keys) + 1 + j, n + j] = 1
-    upper = np.r_[np.ones(len(keys)), cap * 14, np.zeros(k)]
+    upper = np.r_[np.ones(len(keys)), cap * ticks_per_ms, np.zeros(k)]
     value = (d.uncertainty + 0.25 * d.value + 0.001).to_numpy()
     obj = np.r_[value, np.full(k, value.sum() + 1)]
     sol = milp(

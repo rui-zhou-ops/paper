@@ -1,5 +1,7 @@
 # 节点 20　短轨迹的多帧身份补证与分层复核
 
+[配平复核的真实计时、质量与成本重估](MULTIFRAME_OBSERVED.md) · [七张分组汇总](results/multiframe/observed/)
+
 2026-12-23 北京时间 · [预设 0694784](https://github.com/rui52866/paper/commit/06947845fda8edf787c7881eaa6ba3716cbf1c18) · [自动评测锁定 4c1cf9e](https://github.com/rui52866/paper/commit/4c1cf9e7249be7695fcbf2c96db01d245bbeaecf) · [定向复核锁定 79349c6](https://github.com/rui52866/paper/commit/79349c6865a6271344af01869161d4cf6d7035bd) · [汇总](results/multiframe/)
 
 **主要发现**　原两次观测的 135 条候选关系，额外获得 42 条身份支持，涉及 15 个短轨迹起点。原证据不足的单次观测仍然全部未决。分层预算有助于覆盖异质任务，但原目标函数忽略了两次观测可以从辅助轨迹获益的机会。没有一种主方法同时满足原 10% 风险目标并减少人工事件。

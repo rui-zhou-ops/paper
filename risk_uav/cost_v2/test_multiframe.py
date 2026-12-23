@@ -19,6 +19,70 @@ def read(k):
 
 
 class Multiframe(TestCase):
+    def test_observed(self):
+        s = read("observed/sensitivity").set_index("cohort")
+        t = read("observed/timing")
+        q = read("observed/quality")
+        p = read("observed/paired").set_index("scope")
+        self.assertTrue((q.n == q.same + q.different + q.unknown).all())
+        self.assertTrue(
+            (q.n == q.accept + q.reject + q.skip + q.uncertain + q.blue_other).all()
+        )
+        self.assertTrue((q.added_same + q.added_different <= q.unknown).all())
+        self.assertTrue((q.false_accept <= q.different).all())
+        self.assertTrue((q.missed <= q.same).all())
+        self.assertTrue((t.corrected <= t.prefilled).all())
+        self.assertTrue((t.prefilled <= t.groups).all())
+        np.testing.assert_allclose(t.active_s, t.first_s + t.second_s)
+        self.assertAlmostEqual(s.at["all", "delta_s"], p.at["both", "delta_s"])
+        self.assertAlmostEqual(
+            p.at["second", "delta_s"] - p.at["first", "delta_s"],
+            p.at["interaction", "delta_s"],
+        )
+        self.assertTrue(p.permutations.eq(400).all())
+        np.testing.assert_allclose(p.exact_p, p["tail"] / 400)
+        for k in ["repeat", "reuse"]:
+            row = t[(t.cohort == "all") & (t.ui == k)].iloc[0]
+            self.assertAlmostEqual(row.active_s, s.at["all", k + "_s"])
+            self.assertEqual(row.mean_position, 24.5)
+            self.assertEqual(row.pages, 24)
+        e = read("observed/evidence")
+        self.assertEqual(e[e.cohort == "all"].n.sum(), 48)
+        self.assertTrue((e.agree <= e.same + e.different).all())
+        post = read("observed/repriced")
+        self.assertTrue((post.checks + post.deferred == post.pool).all())
+        self.assertTrue((post.same + post.different == post.known).all())
+        repeat = t.query("ui=='repeat' and cohort=='all'").iloc[0]
+        np.testing.assert_allclose(post.link_s, repeat.active_s / repeat.pages)
+        trig = read("observed/trigger").set_index("cohort")
+        self.assertEqual(trig.at["all", "pairs"], 12)
+        self.assertAlmostEqual(
+            trig.at["all", "interaction_s"], p.at["interaction", "delta_s"]
+        )
+
+    @skipUnless(
+        os.getenv("VISDRONE_NODE20_ROOT") and os.getenv("VISDRONE_NODE20_ANSWERS"),
+        "Private answers",
+    )
+    def test_answers(self):
+        from multiframe_observed import summarize
+        from multiframe_feedback import summarize as feedback
+
+        base = Path(os.environ["VISDRONE_NODE20_ROOT"])
+        output = summarize(
+            base,
+            base / "node20-review.html",
+            Path(os.environ["VISDRONE_NODE20_ANSWERS"]),
+        )
+        output.update(
+            feedback(
+                base,
+                base / "node20-review.html",
+                Path(os.environ["VISDRONE_NODE20_ANSWERS"]),
+            )
+        )
+        self.compare({"observed/" + k: v for k, v in output.items()})
+
     def test_restricted_design(self):
         signs = assignments()
         self.assertEqual(signs.shape, (400, 12))

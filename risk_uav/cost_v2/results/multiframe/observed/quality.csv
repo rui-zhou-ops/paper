@@ -1,0 +1,11 @@
+ui,cohort,n,same,different,unknown,accept,reject,skip,uncertain,blue_other,blue_shift,agree,false_accept,missed,pending_accept,added_same,added_different,extra_agree,extra_false_accept,extra_missed
+repeat,all,24,6,6,12,9,11,4,0,0,1,12,0,0,3,3,7,8,0,0
+repeat,background,4,0,0,4,0,0,4,0,0,0,0,0,0,0,0,2,0,0,0
+repeat,contrast,8,4,4,0,4,4,0,0,0,0,8,0,0,0,0,0,0,0,0
+repeat,offset,4,0,0,4,3,1,0,0,0,1,0,0,0,3,3,1,4,0,0
+repeat,short,8,2,2,4,2,6,0,0,0,0,4,0,0,0,0,4,4,0,0
+reuse,all,24,6,6,12,10,10,4,0,0,0,12,0,0,4,1,3,4,0,0
+reuse,background,4,0,0,4,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0
+reuse,contrast,8,4,4,0,4,4,0,0,0,0,8,0,0,0,0,0,0,0,0
+reuse,offset,4,0,0,4,3,1,0,0,0,0,0,0,0,3,0,0,0,0,0
+reuse,short,8,2,2,4,3,5,0,0,0,0,4,0,0,1,1,3,4,0,0

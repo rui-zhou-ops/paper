@@ -1,0 +1,5 @@
+cohort,pairs,first_s,second_s,both_s,interaction_s,second_faster,interaction_faster
+all,12,-33.377,-27.692,-61.069,5.685,10,8
+vehicle_both,10,-36.88,-27.96,-64.84,8.92,9,6
+triggered,10,-36.88,-27.96,-64.84,8.92,9,6
+not_triggered,2,3.503,0.268,3.771,-3.235,1,2

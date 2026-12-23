@@ -39,7 +39,7 @@ def prices(base, *, aggregate=False):
     return *rate, (ref.same + ref.different) / ref.pairs
 
 
-def budget(t, price, *, ticks_per_ms=30):
+def budget(t, price, *, ticks_per_ms=30, caps=None):
     link, dup, observability = price
     scale = ticks_per_ms * 1000
     require(
@@ -90,6 +90,8 @@ def budget(t, price, *, ticks_per_ms=30):
         slots = [(r.i, r.j) for r in d.itertuples()]
         for pct in [10, 20, 30]:
             cap = int(d.price.sum() * 1000 * pct / 100)
+            if caps is not None:
+                cap = caps[s, pct]
             for name in ["low", "risk", "uncertainty", "value", "ratio"]:
                 if name == "ratio":
                     ids = []
