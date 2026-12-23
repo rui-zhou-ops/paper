@@ -48,6 +48,7 @@
 | 2026-12-23 18:20–18:32 | 节点 22 · 近端目标、单帧和多车竞争的预设及决策锁定 | [设计](risk_uav/cost_v2/PROXIMAL_PLAN.md) · [锁定](risk_uav/cost_v2/PROXIMAL_LOCK.md) · [历史计时题单](risk_uav/cost_v2/PROXIMAL_TRIAL.md) |
 | 2026-12-23 18:32–18:46 | 节点 22 续 · 多车竞争改善首选，主方案未过风险和人工判据，真实试点用时增加 | [报告与复算](risk_uav/cost_v2/PROXIMAL.md) · [真实计时](risk_uav/cost_v2/PROXIMAL_OBSERVED.md) · [汇总图](risk_uav/cost_v2/results/proximal/summary.png) |
 | 2026-12-23 18:48–18:52 | 节点 23 · 校准、选择性初审、换序验收及返工预设 | [研究设计](risk_uav/cost_v2/NETCOST_PLAN.md) · [抽样程序](risk_uav/cost_v2/netcost_trial.py) |
+| 2026-12-23 18:52–19:05 | 节点 23 续 · 四批校准与分配，合并严格风险 7/86，人工多 178 项，当前试点待回收 | [结果与复算](risk_uav/cost_v2/NETCOST.md) · [净收益及对照](risk_uav/cost_v2/results/netcost/analysis/summary.csv) |
 
 ## 从仓库根目录运行
 
