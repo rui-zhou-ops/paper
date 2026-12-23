@@ -4,7 +4,7 @@
 
 **在原策略选择的询问位置上，加入真实回答没有改善直接相邻断点的平均预测。** 在相同的 439 个邻边上，Brier 分数由 0.185754 升到 0.186327，五折中一折改善。只有 4 个邻边可确认异 ID，防错能力仍难判断。现有证据不足以支持扩大自动传播，亦不能说明其他选点方法下的人工复核没有价值。
 
-[拟合前方案 33a7bff](https://github.com/rui52866/paper/blob/33a7bff5e39c1824e9f2f0efd1a0aed500e35e50/risk_uav/cost_v2/NEIGHBOR_PLAN.md) · [程序](neighbor_value.py) · [主表](results/neighbor_value.csv) · [分层与逐折](results/neighbor_strata.csv) · [事后检查](results/neighbor_posthoc.csv)
+[拟合前方案 33a7bff](https://github.com/rui-zhou-ops/paper/blob/33a7bff5e39c1824e9f2f0efd1a0aed500e35e50/risk_uav/cost_v2/NEIGHBOR_PLAN.md) · [程序](neighbor_value.py) · [主表](results/neighbor_value.csv) · [分层与逐折](results/neighbor_strata.csv) · [事后检查](results/neighbor_posthoc.csv)
 
 ## 1　从真实记录确定可比较的邻边
 

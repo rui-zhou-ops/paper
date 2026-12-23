@@ -1,6 +1,6 @@
 # 节点 17　评分前锁定
 
-2026-12-23 北京时间。[方案 cbe88cd](https://github.com/rui52866/paper/commit/cbe88cd2b5150391633b99ce2bbe99d78b91320b) · [主表摘要](results/joint/primary/lock.json) · [附加表摘要](results/joint/dense/lock.json) · [配对题单摘要](results/joint/trial/lock.json)。尚未读取两段新身份参考，未使用人工回答调参。
+2026-12-23 北京时间。[方案 cbe88cd](https://github.com/rui-zhou-ops/paper/commit/cbe88cd2b5150391633b99ce2bbe99d78b91320b) · [主表摘要](results/joint/primary/lock.json) · [附加表摘要](results/joint/dense/lock.json) · [配对题单摘要](results/joint/trial/lock.json)。尚未读取两段新身份参考，未使用人工回答调参。
 
 - 原 YOLO11s、SORT 式和 ByteTrack 前端在 1,152 帧得到 60 个事件、88 对两帧候选。M0210 仅 6 个事件。发现样本量小后、评分前另加敏感性试算，将检测输入从 1024 提到 1536，主跟踪检测阈值由 0.30 降到 0.15，得到 104 个事件、188 对。后者改变了两个量，用相同视频且分母改变，不合并，不替代主方案。复用主配置配准，仅共享相机坐标。[前端](joint_front.py)
 - [三处参考帧](joint_camera.py)各自配准，按距离断点时刻从近到远选第一个可映射的参考帧，不能映射不加分。六个画面上的[标区](joint_map.py)来自目视估计。收费站标出分道设施，夜间眩光处不标实线，路边一排持续停放目标仅作停车带近似。沿用[前次阈值](ROAD_PLAN.md)，额外把同一方向走廊内横移超过 0.65 个框尺度加纵移绝对值的四分之一标作冲突。未使用车辆身份或法规真值。

@@ -6,7 +6,7 @@
 
 **旧版计时对冲突题敏感。** 原试验按需组比完整组少用 45.74% 主动时间。事后排除涉及改答的两个完整配对后，降幅为 33.77%。因补录没有计时，不能用这两个数字推算新版的时间收益。原 10% 严格目标、自动建议和参考标注保持不变。
 
-[原计时与选项勘误](STRATA_TIME.md#choice-fix) · [补录前版本 8d9e0eb](https://github.com/rui52866/paper/commit/8d9e0ebc3193011e22e67c1b37f1aa396ab523ba) · [代码](strata_corrections.py) · [核对测试](test_strata_corrections.py) · [统计表](results/strata/corrections/)
+[原计时与选项勘误](STRATA_TIME.md#choice-fix) · [补录前版本 8d9e0eb](https://github.com/rui-zhou-ops/paper/commit/8d9e0ebc3193011e22e67c1b37f1aa396ab523ba) · [代码](strata_corrections.py) · [核对测试](test_strata_corrections.py) · [统计表](results/strata/corrections/)
 
 ## 1　记录如何对应
 

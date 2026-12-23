@@ -4,6 +4,7 @@
 
 ## 接续位置
 
+- **当前仓库**　[rui-zhou-ops/paper](https://github.com/rui-zhou-ops/paper) 的 `main` 分支。后续研究、日志和公开结果统一在此更新。
 - **目标**　延续 ICSI 2026 工作中“候选生成、独立复核”的思路，研究无人机视频中如何在限制误接风险的前提下减少车辆轨迹断点的人工处理。目标期刊为 [Mathematics](https://www.mdpi.com/journal/mathematics/special_issues/1D2U7S8T8E)。投稿时复查专刊状态和会议论文正式出版信息，未确认前不填 DOI、卷页或见刊日期。
 - **当前阶段**　[节点 21 真实复核及预测验证](risk_uav/cost_v2/EFFORT_OBSERVED.md)完成。首题提交后随机分配的 24 组共 297.998 主动秒，复用第二题平均少 0.050 秒，精确 p 为 0.970。固定相同训练样本后，加入首题信息令第二题 MAE 从 1.947 降至 1.804 秒。全页工时低估 42.079 秒。5 段新视频没有方法同时通过原 10% 风险和降低人工事件。
 - **下一个动作**　按[七节点计划](risk_uav/cost_v2/EFFORT_PLAN.md)进入节点 22，独立检验近端车辆有效性、单帧孤证与多车竞争。保留原 10%、固定两帧、简单排序与节点 12–21 对照，不预扣复用收益。已用 UAVDT 与 VisDrone 视频不再作为独立新样本，剩余 8 个合格拍摄编号供节点 22 和 24 分配。记录 09 已结束，不重抽，不开启 37 条或 36＋30。保留 19 条定向退回工作量。
@@ -17,6 +18,11 @@
 4. GitHub 保存源代码、配置和汇总，原始人工记录与含答案的产物单独保管。私有工作目录约定为 `private_review/YYYY-MM-DD/`。新环境若缺少人工记录，先用公开模拟台账回归测试。不要把模拟值补写为人工结果。
 
 ## 分阶段记录
+
+### 仓库迁移 · 2026-12-23 17:57–18:08　完整迁移节点 21 及以前的公开资料
+
+- 从 `rui52866/paper` 导入 [rui-zhou-ops/paper](https://github.com/rui-zhou-ops/paper)，保留原仓库。两边的迁移基线均为 [0f1f020](https://github.com/rui-zhou-ops/paper/commit/0f1f020dccd56b07317b9fab7ad0791bb1dc7e47)。只有 `main` 分支，无标签。对新仓库独立克隆运行 `git fsck --full`，核对 56 次提交的父子关系、1,255 个可达对象及基线的 774 个文件，结果一致。
+- 本地 `origin` 的拉取和推送地址已切换到新仓库。更新 29 份文档中的 107 个历史链接，保留原提交号和文件路径。研究进度仍为节点 21 已完成，下一步按计划进入节点 22。没有修改实验结果、原始数据或私有复核记录。
 
 ### 21 续 · 2026-12-23 17:39–17:43　首题后随机试验、逐题真实耗时与质量验证
 
@@ -85,7 +91,7 @@
 
 ### 16 续 · 2026-12-23 14:46–14:59　停车位置、道路几何和真实车辆有效性盲查
 
-从 [d66b540](https://github.com/rui52866/paper/commit/d66b5408573431b35357063324e8acb89aa723bd) 接续。先固定[道路试算方案及标区 93dbdcc](https://github.com/rui52866/paper/commit/93dbdcc6280f2004d5236b8c20bb8df4e46a245a)，再合并历史身份结果。真实车辆核验另列，未用于道路评分。[报告与复算](risk_uav/cost_v2/ROAD.md) · [道路汇总](risk_uav/cost_v2/results/attributes/road/) · [盲查报告](risk_uav/cost_v2/ATTRIBUTES_OBSERVED.md) · [计时汇总](risk_uav/cost_v2/results/attributes/observed/)
+从 [d66b540](https://github.com/rui-zhou-ops/paper/commit/d66b5408573431b35357063324e8acb89aa723bd) 接续。先固定[道路试算方案及标区 93dbdcc](https://github.com/rui-zhou-ops/paper/commit/93dbdcc6280f2004d5236b8c20bb8df4e46a245a)，再合并历史身份结果。真实车辆核验另列，未用于道路评分。[报告与复算](risk_uav/cost_v2/ROAD.md) · [道路汇总](risk_uav/cost_v2/results/attributes/road/) · [盲查报告](risk_uav/cost_v2/ATTRIBUTES_OBSERVED.md) · [计时汇总](risk_uav/cost_v2/results/attributes/observed/)
 
 - 已评分的十段共 7,048 帧、3,546 个事件、11,471 对候选。手工标记参考帧的局部方向、连续线、分隔带与停车区，校正镜头运动后 7,893 对可映射，2,794 对位于标记范围。道路三类规则提示 910 对冲突，505 对异 ID，405 对未确认。已知异 ID 有 426 对来自 M0702。节点 16 三段与原属性冲突合并后命中异 ID 从 46 增至 107，没有误拦已知同 ID，仍有 434 对未确认。
 - 停车区 708 对身份均未确认。位置支持组 228 对中 223 对有相同辅助编号，位置冲突组 275 对中 274 对对应同时存在的不同辅助轨迹。双侧标线条件下 17 对有 11 对异 ID，局限于一段。局部方向不等于已核实的单行道路，跨线仅为间接推断。
@@ -94,7 +100,7 @@
 
 ### 16 · 2026-12-23 14:25–14:44　车辆目标有效性、多属性冲突与断点复接
 
-从 [a70ef2a](https://github.com/rui52866/paper/commit/a70ef2a93c9b2191971ed1c71b5bce2d93967e9d) 接续。14:26:55 提交[预设方案](risk_uav/cost_v2/ATTRIBUTES_PLAN.md)，14:33:06 提交[评分前选择与盲查设计](risk_uav/cost_v2/ATTRIBUTES_LOCK.md)。开参考后未改原建议或样本，重建 11 张表摘要一致。[报告与复算](risk_uav/cost_v2/ATTRIBUTES.md) · [汇总](risk_uav/cost_v2/results/attributes/) · [离线盲查程序](risk_uav/cost_v2/attributes_review.py)
+从 [a70ef2a](https://github.com/rui-zhou-ops/paper/commit/a70ef2a93c9b2191971ed1c71b5bce2d93967e9d) 接续。14:26:55 提交[预设方案](risk_uav/cost_v2/ATTRIBUTES_PLAN.md)，14:33:06 提交[评分前选择与盲查设计](risk_uav/cost_v2/ATTRIBUTES_LOCK.md)。开参考后未改原建议或样本，重建 11 张表摘要一致。[报告与复算](risk_uav/cost_v2/ATTRIBUTES.md) · [汇总](risk_uav/cost_v2/results/attributes/) · [离线盲查程序](risk_uav/cost_v2/attributes_review.py)
 
 - 新序列 M0206、M0207、M1006 共 2,155 帧、741 个事件，前缀曾出现。训练排除原第 0、3 折，用 15 段旧序列的 9,150 对。两帧候选 2,263 对，其中 121 同 ID、231 异 ID、1,911 未确认。保留 13 个无候选事件。M0207 的参考只有 3 个 ID，不能从参考缺失推断非车。
 - 同一检测器复查两端，再结合车型、中央颜色、分块纹理、几何、补偿后方向。弱支持或强冲突共暂停 1,781 条，108 个有同 ID 的事件中 79 个失去全部已知正确候选。仅拦强冲突保留全部已知同 ID，命中 46 条异 ID，均来自 M1006。单项车色和车型各误拦 1 条同 ID。事后扩大视野使弱支持误拦从 89 降到 51，旧误检标记从 1/2 增至 2/2，不能作为独立验证。
@@ -103,14 +109,14 @@
 
 ### 15 续 · 2026-12-23 14:14–14:22　合题与单查真实计时、原框误检和外观一致性
 
-从 [2b76a67](https://github.com/rui52866/paper/commit/2b76a67a5dd663ad505e22f31ff4d75e5bdb6fb6) 接续。14:14:12 导出的 node15-time.json 完整通过 [36 页冻结题单校验](risk_uav/cost_v2/PATHS_TRIAL.md)。重建 190 幅图及框与网页载荷相符，导出和私有副本逐字节相同。[报告与复算](risk_uav/cost_v2/PATHS_OBSERVED.md) · [计时与判断](risk_uav/cost_v2/paths_observed.py) · [颜色诊断](risk_uav/cost_v2/paths_colour.py) · [汇总](risk_uav/cost_v2/results/paths/observed/)
+从 [2b76a67](https://github.com/rui-zhou-ops/paper/commit/2b76a67a5dd663ad505e22f31ff4d75e5bdb6fb6) 接续。14:14:12 导出的 node15-time.json 完整通过 [36 页冻结题单校验](risk_uav/cost_v2/PATHS_TRIAL.md)。重建 190 幅图及框与网页载荷相符，导出和私有副本逐字节相同。[报告与复算](risk_uav/cost_v2/PATHS_OBSERVED.md) · [计时与判断](risk_uav/cost_v2/paths_observed.py) · [颜色诊断](risk_uav/cost_v2/paths_colour.py) · [汇总](risk_uav/cost_v2/results/paths/observed/)
 
 - 合题多用 101.721 秒，平均每对多 8.477 秒，中位多 0.552 秒，精确双侧 p=0.20361。合题 14/14、单查 13/14 参考明确的关系答对，1 条未决。20 条参考不清。人工指出 11 组双匹配，8 组缺桥，另 3 组桥接参考不清。不推断质量等效或全流程降本。
 - 复核者发现原框跟踪路边牌子。事后复查两条疑似无效原轨迹涉及 3 页、43.041 秒。未覆写回答和计时。对已评分六段 5,576 条候选做外观诊断，明确子集色差 AUC 0.907。2,007 个有候选的事件中只按颜色选第一名，严格同 ID 由 288 减至 268。没有据此调整原门槛或消耗新视频。新增四项测试通过，含原始输入复算。
 
 ### 15 · 2026-12-23 13:19–13:36　同车关系、直接接续和按实测工时分配复核
 
-从 [f5a37b5](https://github.com/rui52866/paper/commit/f5a37b5bbdd82a663e04875010b4812bc7504118) 同步接续。13:21 提交[预设方案 6e94921](https://github.com/rui52866/paper/commit/6e9492106279c9ba56b67d4828ee16366ec5e9ef)。主方案仅选 4 条，追加等量诊断后原选择不变，13:26:59 在[版本 4bb1414](https://github.com/rui52866/paper/commit/4bb14147afd33eedf6e4e6e10c70c88f54063792)提交八表摘要及评分代码，之后才读取六段参考身份。[完整报告及命令](risk_uav/cost_v2/PATHS.md) · [自动评分](risk_uav/cost_v2/results/paths/automatic.csv) · [短段诊断](risk_uav/cost_v2/results/paths/bridges.csv) · [分配](risk_uav/cost_v2/results/paths/priority.csv) · [补齐计价](risk_uav/cost_v2/results/paths/completion.csv)
+从 [f5a37b5](https://github.com/rui-zhou-ops/paper/commit/f5a37b5bbdd82a663e04875010b4812bc7504118) 同步接续。13:21 提交[预设方案 6e94921](https://github.com/rui-zhou-ops/paper/commit/6e9492106279c9ba56b67d4828ee16366ec5e9ef)。主方案仅选 4 条，追加等量诊断后原选择不变，13:26:59 在[版本 4bb1414](https://github.com/rui-zhou-ops/paper/commit/4bb14147afd33eedf6e4e6e10c70c88f54063792)提交八表摘要及评分代码，之后才读取六段参考身份。[完整报告及命令](risk_uav/cost_v2/PATHS.md) · [自动评分](risk_uav/cost_v2/results/paths/automatic.csv) · [短段诊断](risk_uav/cost_v2/results/paths/bridges.csv) · [分配](risk_uav/cost_v2/results/paths/priority.csv) · [补齐计价](risk_uav/cost_v2/results/paths/completion.csv)
 
 - 六段新视频共 4,116 帧、2,017 个事件，前缀已见，拟合排除整个目标折。固定两帧 13/54、简单排序 219/356、节点 14 为 2/14、本轮主方案 1/4 未通过。主方案仅在 M0704 有选择，人工 2,013 项，比固定两帧多 50。节点 14 同量简单排序 1/14 未通过，却多留 40 个人工项。全体上没有达到风险与工作量双目标的方案。
 - 等量 356 条时，跳段惩罚使可见跳段从 7 降至 4，严格同 ID 从 139 降至 138，完整通过的多段路径仍为 21 条。41 组可排序的参考双匹配中有 18 组因前驱不足五次观测缺桥。节点 14 三次真实双选也都缺桥，三条桥接参考都不清，未补写。旧答卷和计时与原私有备份一致。
@@ -119,7 +125,7 @@
 
 ### 14 补录 · 2026-12-23 13:10–13:15　冲突题双匹配的质量与成本影响
 
-从 [8d9e0eb](https://github.com/rui52866/paper/commit/8d9e0ebc3193011e22e67c1b37f1aa396ab523ba) 接续。13:10:12 的 node14-conflicts-v2.json 通过版本与冻结题单检查，覆盖全部 12 道冲突题。原始 node14-time.json 仍为 36 题、18 对。两份答卷和私有副本分别一致，未改写或合并。[报告与复算](risk_uav/cost_v2/STRATA_CORRECTIONS.md) · [代码](risk_uav/cost_v2/strata_corrections.py) · [分组汇总](risk_uav/cost_v2/results/strata/corrections/)
+从 [8d9e0eb](https://github.com/rui-zhou-ops/paper/commit/8d9e0ebc3193011e22e67c1b37f1aa396ab523ba) 接续。13:10:12 的 node14-conflicts-v2.json 通过版本与冻结题单检查，覆盖全部 12 道冲突题。原始 node14-time.json 仍为 36 题、18 对。两份答卷和私有副本分别一致，未改写或合并。[报告与复算](risk_uav/cost_v2/STRATA_CORRECTIONS.md) · [代码](risk_uav/cost_v2/strata_corrections.py) · [分组汇总](risk_uav/cost_v2/results/strata/corrections/)
 
 - 9 题不变，3 题保留原选择并增加另一候选。三组候选在时间上均分离且间隔不超过 30 帧，未据此合并轨迹。整题仍仅 1 道有充分参考且判断正确，11 道参考不清。新增 3 条同车关系中 1 条有同 ID 支持，2 条参考不清。未将原先被迫单选解释成对另一候选的明确拒绝。
 - 仅对原计时作事后检查。排除改答涉及的 2 对后，剩余 16 对按需组少用 33.77%，再排除暂停所在的 1 对后少用 21.42%。沿用原名额外推的队列降幅分别为 29.75%、30.16%。两队列冲突名额仅相差 1，不能据此外推新界面的实际成本。补录耗时未测，不计为零。
@@ -133,7 +139,7 @@
 
 ### 14 续 · 2026-12-23 12:49–13:00　真实配对复核用时、判断质量与队列成本外推
 
-从 [1c6279b](https://github.com/rui52866/paper/commit/1c6279b884a2df9ecca21abacc87181857598e53) 接续。12:53 在读取人工回答与时长前提交[补充方案 13c6b78](https://github.com/rui52866/paper/commit/13c6b7828d686e9cf9241b26bf4395105c480478)。12:56:22 本地导出 node14-time.json。校验 36 个题号、18 对分配、计时和原冻结文件摘要。原始文件只读，副本与私有材料保存在 private_review/2026-12-23/node14。[研究报告及命令](risk_uav/cost_v2/STRATA_TIME.md) · [分析代码](risk_uav/cost_v2/strata_time_analysis.py) · [汇总](risk_uav/cost_v2/results/strata/timing/)
+从 [1c6279b](https://github.com/rui-zhou-ops/paper/commit/1c6279b884a2df9ecca21abacc87181857598e53) 接续。12:53 在读取人工回答与时长前提交[补充方案 13c6b78](https://github.com/rui-zhou-ops/paper/commit/13c6b7828d686e9cf9241b26bf4395105c480478)。12:56:22 本地导出 node14-time.json。校验 36 个题号、18 对分配、计时和原冻结文件摘要。原始文件只读，副本与私有材料保存在 private_review/2026-12-23/node14。[研究报告及命令](risk_uav/cost_v2/STRATA_TIME.md) · [分析代码](risk_uav/cost_v2/strata_time_analysis.py) · [汇总](risk_uav/cost_v2/results/strata/timing/)
 
 - 实测主动时间合计 252.898 秒，题内墙钟 312.108 秒。完整组和按需组各 18 题，分别为 163.948 与 88.950 秒。配对平均少用 4.17 秒，中位少用 1.50 秒，12 对按需更快，双侧精确检验 p=0.03085。未使用展开功能。完整组有一次暂停，查找导出时浏览器切换可能造成干扰，原因不能确定。主计时扣除暂停，事后去掉整对后平均少用 3.24 秒，p=0.06169。
 - 人工选择连接 33 次、拒接 1 次、非车辆 2 次。11 项有明确参考，均判断正确，全部为有可连接目标的题。其余 25 项参考不清，其中 23 项有明确人工判断。无法检验明确拒接场景的误接率，也不能用本轮回答修改自动风险。
@@ -141,7 +147,7 @@
 
 ### 14 · 2026-12-23 12:27–12:45　分层人工复核、异质任务分配与十二段新视频验证
 
-从 [23c91f1](https://github.com/rui52866/paper/commit/23c91f1aadf04d154edc3642ae122f38682d162f) 接续。12:29 提交[预设方案 19a8808](https://github.com/rui52866/paper/commit/19a8808ec28a11bdbd98e0814c00d62c54a2f190)，12:39 在[版本 50ab88a](https://github.com/rui52866/paper/commit/50ab88a80764d65ae53a1945793afd84e71b93a1)冻结自动决策、分层队列、配对题单和评分代码，再读取新参考身份。[研究报告与复算](risk_uav/cost_v2/STRATA.md) · [自动建议](risk_uav/cost_v2/results/strata/automatic.csv) · [分层](risk_uav/cost_v2/results/strata/layers.csv) · [分配](risk_uav/cost_v2/results/strata/priority.csv) · [计时程序](risk_uav/cost_v2/strata_timing.py)
+从 [23c91f1](https://github.com/rui-zhou-ops/paper/commit/23c91f1aadf04d154edc3642ae122f38682d162f) 接续。12:29 提交[预设方案 19a8808](https://github.com/rui-zhou-ops/paper/commit/19a8808ec28a11bdbd98e0814c00d62c54a2f190)，12:39 在[版本 50ab88a](https://github.com/rui-zhou-ops/paper/commit/50ab88a80764d65ae53a1945793afd84e71b93a1)冻结自动决策、分层队列、配对题单和评分代码，再读取新参考身份。[研究报告与复算](risk_uav/cost_v2/STRATA.md) · [自动建议](risk_uav/cost_v2/results/strata/automatic.csv) · [分层](risk_uav/cost_v2/results/strata/layers.csv) · [分配](risk_uav/cost_v2/results/strata/priority.csv) · [计时程序](risk_uav/cost_v2/strata_timing.py)
 
 - 沿用节点 13 前端。在 UAVDT 另 12 段、11,677 帧、3,506 个事件上留出评分。每段预测均排除原开发集中整个同折。七个前缀均已在旧开发集出现，不能称为全新场景。12 段新序列中主方案 30 自动、3,476 人工，较原分折固定两帧多 162 项人工。固定两帧 63/192 未通过，原比例简单排序 267/686，节点 12 为 33/49、节点 13 为 30/46。所有非空对照超标。
 - 未放行的 1,752 项前驱冲突中只有 10 项挑战者正确且第一名未确认，没有第一名明确错误且挑战者正确的情形。802 项低分候选有 39 条异 ID，903 项过筛候选有 391 条未确认，另 19 项无两帧候选。假设成本 2、1、2 和 20% 预算下，分层方案用 89、145、286 个名额分别命中 2、37、158 项。去掉最低覆盖下限命中增至 221 项，额外命中全部来自补证。
@@ -150,7 +156,7 @@
 
 ### 13 · 2026-12-23 11:52–12:13　身份风险、证据不足与七段新视频的任务分配验证
 
-从 [b097470](https://github.com/rui52866/paper/commit/b0974708e9cc8b9c6d0c3bb8dfa9dd154cd712d2) 接续。11:56 固定[验证方案 6e402b9](https://github.com/rui52866/paper/commit/6e402b970a5c2ca7e698a453f17a50376e3b1651)，12:03 在[版本 fbf4ee7](https://github.com/rui52866/paper/commit/fbf4ee7176b5306b90d2628fabf207aef39a4958)锁定决策摘要和评分程序，之后才读新场景参考身份。[研究报告与复算](risk_uav/cost_v2/SEPARATION.md) · [新场景主表](risk_uav/cost_v2/results/separation/held_automatic.csv) · [开发集主表](risk_uav/cost_v2/results/separation/development_automatic.csv) · [人工分工](risk_uav/cost_v2/results/separation/held_priority.csv) · [事后核对](risk_uav/cost_v2/results/separation/held_posthoc_stages.csv)
+从 [b097470](https://github.com/rui-zhou-ops/paper/commit/b0974708e9cc8b9c6d0c3bb8dfa9dd154cd712d2) 接续。11:56 固定[验证方案 6e402b9](https://github.com/rui-zhou-ops/paper/commit/6e402b970a5c2ca7e698a453f17a50376e3b1651)，12:03 在[版本 fbf4ee7](https://github.com/rui-zhou-ops/paper/commit/fbf4ee7176b5306b90d2628fabf207aef39a4958)锁定决策摘要和评分程序，之后才读新场景参考身份。[研究报告与复算](risk_uav/cost_v2/SEPARATION.md) · [新场景主表](risk_uav/cost_v2/results/separation/held_automatic.csv) · [开发集主表](risk_uav/cost_v2/results/separation/development_automatic.csv) · [人工分工](risk_uav/cost_v2/results/separation/held_priority.csv) · [事后核对](risk_uav/cost_v2/results/separation/held_posthoc_stages.csv)
 
 - 原 20 段按前缀五折回顾，全部旧视频拟合后迁移到 UAVDT 另五个前缀的七段完整视频，5,043 帧、739 个事件。因没有旧版检测和跟踪输出，新视频采用 YOLO11s、SORT 式跟踪和辅助 ByteTrack。场景与前端同时变化，未跨数据集。
 - 逐视频约束预测严格风险均值不超过 10%。新场景主方案 43 条自动、696 项人工，40 条同 ID、3 条未确认，实测 6.98%。固定两帧在旧数据校准时没有可行门槛，全部 739 项转人工。按旧比例保留两帧 109 条与简单排序 144 条时，分别有 17.43%、15.97% 未通过。节点 12 为 1/35，主方案少 8 项人工但多 2 条未确认。等量逐视频简单排序为 3/43，全局为 2/43。原 20 段主方案为 48/267，仍超标。
@@ -159,7 +165,7 @@
 
 ### 12 · 2026-12-23 11:30–11:41　直接人工核验价值、任务分配与质量抽查
 
-从 [7c75577](https://github.com/rui52866/paper/commit/7c75577c91bf7f126f168af2f65a7cfa40c41868) 接续。11:32 提交[拟合前方案 988d244](https://github.com/rui52866/paper/blob/988d244d3dc1158ede6b513f01a0b085a60af4d8/risk_uav/cost_v2/ALLOCATION_PLAN.md)。[中文报告与复算](risk_uav/cost_v2/ALLOCATION.md) · [程序](risk_uav/cost_v2/allocation.py) · [主表](risk_uav/cost_v2/results/allocation_summary.csv) · [真实回答](risk_uav/cost_v2/results/allocation_human.csv) · [质量检查](risk_uav/cost_v2/results/allocation_checks.csv)
+从 [7c75577](https://github.com/rui-zhou-ops/paper/commit/7c75577c91bf7f126f168af2f65a7cfa40c41868) 接续。11:32 提交[拟合前方案 988d244](https://github.com/rui-zhou-ops/paper/blob/988d244d3dc1158ede6b513f01a0b085a60af4d8/risk_uav/cost_v2/ALLOCATION_PLAN.md)。[中文报告与复算](risk_uav/cost_v2/ALLOCATION.md) · [程序](risk_uav/cost_v2/allocation.py) · [主表](risk_uav/cost_v2/results/allocation_summary.csv) · [真实回答](risk_uav/cost_v2/results/allocation_human.csv) · [质量检查](risk_uav/cost_v2/results/allocation_checks.csv)
 
 - 原 20 段 SORT30、3,356 个事件，固定两帧和全局分数前 657 条分别需人工 2,859、2,699 项，严格未通过 16.30%、14.46%。在同一 1,362 条合格候选上，按前缀五折训练两帧加十帧证据模型，逐视频求解二元整数规划。主设定假设明确问题损失为 10 个任务单位，预测限制为 10%。主方案人工 3,090 项、预计未通过 9.96%、实际 49/266（1 异 ID、48 未确认）。即使只最大化数量，当前约束下自动上限仍为 266 项。
 - 原 400 次真实询问涵盖 6 个参考异 ID，人工全部判为不同车。按明确问题风险选前 100 项覆盖 6 条，原低分优先覆盖 1 条，分别占历史前台查看时长的 32.63%、24.44%。事后按相同 25% 查看时间上限重排为 6 条、1 条。未曾询问的 1,075 个合格候选中仅有 3 条异 ID，前 200 项覆盖为 1、2 条。不是新人工试验，未测完整工时。
@@ -168,7 +174,7 @@
 
 ### 11 · 2026-12-23 11:18–11:27　真实回答对相邻断点的增量预测价值
 
-本地从早期版本快进至 [6a6b14a](https://github.com/rui52866/paper/commit/6a6b14ac43efc094bf62ec0310a16f8ab411212b)。11:20 提交[拟合前方案 33a7bff](https://github.com/rui52866/paper/blob/33a7bff5e39c1824e9f2f0efd1a0aed500e35e50/risk_uav/cost_v2/NEIGHBOR_PLAN.md)。[报告和命令](risk_uav/cost_v2/NEIGHBOR_VALUE.md) · [程序](risk_uav/cost_v2/neighbor_value.py) · [主表](risk_uav/cost_v2/results/neighbor_value.csv) · [分层](risk_uav/cost_v2/results/neighbor_strata.csv) · [事后检查](risk_uav/cost_v2/results/neighbor_posthoc.csv)
+本地从早期版本快进至 [6a6b14a](https://github.com/rui-zhou-ops/paper/commit/6a6b14ac43efc094bf62ec0310a16f8ab411212b)。11:20 提交[拟合前方案 33a7bff](https://github.com/rui-zhou-ops/paper/blob/33a7bff5e39c1824e9f2f0efd1a0aed500e35e50/risk_uav/cost_v2/NEIGHBOR_PLAN.md)。[报告和命令](risk_uav/cost_v2/NEIGHBOR_VALUE.md) · [程序](risk_uav/cost_v2/neighbor_value.py) · [主表](risk_uav/cost_v2/results/neighbor_value.csv) · [分层](risk_uav/cost_v2/results/neighbor_strata.csv) · [事后检查](risk_uav/cost_v2/results/neighbor_posthoc.csv)
 
 - 在本地下载目录找回原始 `chain-review.csv`，只读回放与节点 10 全表相符。扩展关闭，3,356 个事件中有效询问 400 次、链内建议 676 项、普通处理 2,280 项。模拟台账、独立盲查答案和个人计时均未作为预测证据。
 - 先确定多断点链首问两侧的邻边，再引入真实回答。382 次首问对应 439 个不同邻边，343 同 ID、4 异 ID、92 未确认。按原视频前缀五折留出，严格确认的 Brier 分数从 0.185754 升至 0.186327，回答增益 −0.000572，五折仅一折改善。按 9 个前缀分组重抽 5,000 次的固定预测分位范围为 [−0.001398, −0.000045]。
@@ -177,7 +183,7 @@
 
 ### 10 · 2026-12-22 22:03–22:10　创新性核查和人工回答消融
 
-从 [5f1dc52](https://github.com/rui52866/paper/commit/5f1dc526fff63aea2596819194b370865ba16446) 接续。[相关工作与对照说明](risk_uav/cost_v2/FEEDBACK_CHECK.md) · [复算代码](risk_uav/cost_v2/feedback_ablation.py) · [汇总](risk_uav/cost_v2/results/feedback_ablation.csv)
+从 [5f1dc52](https://github.com/rui-zhou-ops/paper/commit/5f1dc526fff63aea2596819194b370865ba16446) 接续。[相关工作与对照说明](risk_uav/cost_v2/FEEDBACK_CHECK.md) · [复算代码](risk_uav/cost_v2/feedback_ablation.py) · [汇总](risk_uav/cost_v2/results/feedback_ablation.csv)
 
 - 核对专刊范围、SPAM 分层标注、轨迹对主动学习与双重抽样。优先检验一次人工判断的增量价值。10% 是研究设定。保留原始目标和未达标结果。
 - 在抽样前的 657 项上做事后对照，核验集合与冻结清单完全相符。轨迹链用实际回答时与忽略回答时共有 655 项。使用回答移出 16 项、加入 2 项，减少 1 条参考异 ID。忽略回答时自动建议总数为 671。
@@ -186,7 +192,7 @@
 
 ### 09 · 2026-12-22 21:18–21:22　独立盲查首轮通过并停止
 
-基于 [7fb7c3d](https://github.com/rui52866/paper/commit/7fb7c3d9a0aea93907429cdd22ba85b51689dcbb) 和[抽样前方案](https://github.com/rui52866/paper/blob/0536e5be4ba151d59e11f7914e71a1f251e60f8c/risk_uav/cost_v2/AUDIT_PLAN.md)。[首轮中文报告与命令](risk_uav/cost_v2/AUDIT_OBSERVED.md) · [三页论文小节](risk_uav/cost_v2/results/audit_draft.pdf) · [研究汇总](risk_uav/cost_v2/results/audit_observed.json) · [复算程序](risk_uav/cost_v2/audit_outcome.py)
+基于 [7fb7c3d](https://github.com/rui-zhou-ops/paper/commit/7fb7c3d9a0aea93907429cdd22ba85b51689dcbb) 和[抽样前方案](https://github.com/rui-zhou-ops/paper/blob/0536e5be4ba151d59e11f7914e71a1f251e60f8c/risk_uav/cost_v2/AUDIT_PLAN.md)。[首轮中文报告与命令](risk_uav/cost_v2/AUDIT_OBSERVED.md) · [三页论文小节](risk_uav/cost_v2/results/audit_draft.pdf) · [研究汇总](risk_uav/cost_v2/results/audit_observed.json) · [复算程序](risk_uav/cost_v2/audit_outcome.py)
 
 - 项目负责人确认由另一位复核员独立完成，事前未看过参考答案、模型判断或案例解析。36 条来自 9 段视频，均与原清单和页面顺序相符，独立复核员全部判为同车。两阶段程序按第一阶段规则结束。每阶段分配单侧 0.025，未查集合人工未通过率上限为 62/621。
 - 严格标注在样本中确认 29 条，另 7 条未确认。保留集合中确认 516 条，另 105 条未确认。本次没有参考异 ID 的样本，无法据此估计错误检出能力。原主目标仍未达到。
@@ -195,7 +201,7 @@
 
 ### 08 · 2026-12-22 20:43–20:54　抽查成本、后续方案与论文方法稿
 
-从 [456ac59](https://github.com/rui52866/paper/commit/456ac59989daca5176a28eecd4a64de3a68e206c) 读取工作日志并核对本地抽样清单。首批 36 个 ID 与原页面一致。已在私有目录 handoff-20261222 准备 UAVDT-blind-1.zip，其中仅含原盲查页面和独立复核说明。尚无 blind-1.csv。当前只需要第一批，收到后按记录 07 执行。
+从 [456ac59](https://github.com/rui-zhou-ops/paper/commit/456ac59989daca5176a28eecd4a64de3a68e206c) 读取工作日志并核对本地抽样清单。首批 36 个 ID 与原页面一致。已在私有目录 handoff-20261222 准备 UAVDT-blind-1.zip，其中仅含原盲查页面和独立复核说明。尚无 blind-1.csv。当前只需要第一批，收到后按记录 07 执行。
 
 - [成本与计算器](risk_uav/cost_v2/AUDIT_COST.md) · [英文方法稿](risk_uav/cost_v2/results/audit_draft.pdf) · [论文源文件](submission/mathematics/audit_methods.tex) · [计时空表](risk_uav/cost_v2/results/timing_template.csv)
 - 将证据不足时未查建议全部转回人工。假设 657 条建议中独立人员会判为不同车或无法判断的总数为 K。只有 K ≤ 14 时本轮方案在该模型下预计减少人工处理。K = 14 时节省 0.83 项，K = 15 时增加 16.37 项。K 未知，不能用 112 条未确认的参考结果替代。
@@ -204,7 +210,7 @@
 
 ### 07 · 2026-12-22 20:15–20:18　冻结样本、离线页与回读测试
 
-[端点实验与复现命令](risk_uav/cost_v2/ENDPOINT_RESULTS.md) · [抽样前版本 0536e5b](https://github.com/rui52866/paper/commit/0536e5be4ba151d59e11f7914e71a1f251e60f8c) · [统计和读回程序](risk_uav/cost_v2/blind_audit.py)
+[端点实验与复现命令](risk_uav/cost_v2/ENDPOINT_RESULTS.md) · [抽样前版本 0536e5b](https://github.com/rui-zhou-ops/paper/commit/0536e5be4ba151d59e11f7914e71a1f251e60f8c) · [统计和读回程序](risk_uav/cost_v2/blind_audit.py)
 
 - 完成 49 行预设对照。端点和人工断点同时设 0.75 下限可把严格未通过比例降至 9.88%，但需额外人工 325 项。节省人工的设置中最低为 15.15%。维持原主方案失败的结论。
 - 由只限制身份分数后留下的 657 条一次抽取 73 条，分 36、37 两组，与 19 条定向补查无重叠。抽样清单和种子已本地冻结。两阶段仅在判定固定、等概率不放回抽样等条件下，给出剩余项目中人工未通过比例的上限。尚无新增实测接受率。
@@ -222,19 +228,19 @@ python blind_audit.py "$run" --first "$run/blind-1.csv" --second "$run/blind-2.c
 
 ### 06 · 2026-12-22 20:12–20:14　端点模型未达到双目标，冻结独立盲查方案
 
-遵循[运行前版本 d624235](https://github.com/rui52866/paper/commit/d6242356bc850407b34f497f6771862825f9a636)。8,518 个首尾片段按场景五折训练与测试。主阈值 0.90、身份下限 0.95 时仅保留 29 项，7 项未确认，保守比例 24.14%，需人工 3,327 项。实际回放的预设对照无一同时满足两项目标。主指标和负结果保留。
+遵循[运行前版本 d624235](https://github.com/rui-zhou-ops/paper/commit/d6242356bc850407b34f497f6771862825f9a636)。8,518 个首尾片段按场景五折训练与测试。主阈值 0.90、身份下限 0.95 时仅保留 29 项，7 项未确认，保守比例 24.14%，需人工 3,327 项。实际回放的预设对照无一同时满足两项目标。主指标和负结果保留。
 
 决定另行测量独立复核员对剩余自动建议的接受度。先记录[抽样规则与统计边界](risk_uav/cost_v2/AUDIT_PLAN.md)。该指标无法修复原有 10% 保守目标的失败。
 
 ### 05 · 2026-12-22 20:08–20:11　日志可恢复性、回放验证与后续方案
 
-先保存[首版工作日志 45718ab](https://github.com/rui52866/paper/commit/45718ab5d4b53e9230caef6f9d6f73462684590b)，核对远端内容与本地一致。再按[回放说明](risk_uav/cost_v2/REPLAY.md)验证导出和筛选。原始数据、结果表、误接图例和离线补查页分别保存在本地，未改变任何原始回答。风险决策目录 9 个测试、成本目录 13 个测试均通过。浏览器使用模拟作答验证 19 个补查事件的图片、刷新恢复、CSV 导出和页面无外部请求。
+先保存[首版工作日志 45718ab](https://github.com/rui-zhou-ops/paper/commit/45718ab5d4b53e9230caef6f9d6f73462684590b)，核对远端内容与本地一致。再按[回放说明](risk_uav/cost_v2/REPLAY.md)验证导出和筛选。原始数据、结果表、误接图例和离线补查页分别保存在本地，未改变任何原始回答。风险决策目录 9 个测试、成本目录 13 个测试均通过。浏览器使用模拟作答验证 19 个补查事件的图片、刷新恢复、CSV 导出和页面无外部请求。
 
 [运行前方案](risk_uav/cost_v2/ENDPOINT_PLAN.md)设定主阈值与对照。目标是用其他视频学到的轨迹端点质量区分可靠和不可靠的建议。原始候选、真值口径、人工路径保持不变。
 
 ### 04 · 2026-12-22 17:43–17:51　第一次实际回答回放
 
-基于 [第二轮冻结版本](https://github.com/rui52866/paper/tree/069df5d8ce081cb0b18433f86932b7ac735a4131/risk_uav/cost_v2) 的工作台，核对导出表的事件、候选、状态和依赖关系。3,356 行与算法重放一致，无待答的重点断点。默认关闭同视频扩展。下表为策略汇总，未发布个人答卷。
+基于 [第二轮冻结版本](https://github.com/rui-zhou-ops/paper/tree/069df5d8ce081cb0b18433f86932b7ac735a4131/risk_uav/cost_v2) 的工作台，核对导出表的事件、候选、状态和依赖关系。3,356 行与算法重放一致，无待答的重点断点。默认关闭同视频扩展。下表为策略汇总，未发布个人答卷。
 
 | 条件 | 计入人工 | 自动建议 | 同 ID | 异 ID | 未确认 | 保守未通过 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -249,19 +255,19 @@ python blind_audit.py "$run" --first "$run/blind-1.csv" --second "$run/blind-2.c
 
 ### 03 · 2026-12-22 16:51–17:01　轨迹链与成本模拟
 
-[3e83f30](https://github.com/rui52866/paper/commit/3e83f30ab9197dc49dec58a8ce8121442315ecea) · [069df5d](https://github.com/rui52866/paper/commit/069df5d8ce081cb0b18433f86932b7ac735a4131) · [工作台](risk_uav/cost_v2/review_chains.html)
+[3e83f30](https://github.com/rui-zhou-ops/paper/commit/3e83f30ab9197dc49dec58a8ce8121442315ecea) · [069df5d](https://github.com/rui-zhou-ops/paper/commit/069df5d8ce081cb0b18433f86932b7ac735a4131) · [工作台](risk_uav/cost_v2/review_chains.html)
 
 分开估计参考可判定性和条件同车分数。按视频分组生成折外分数，候选下限 0.25。先问链上最低分断点，同车才沿两侧各最多走 3 步，低于 0.40 停止。此前模拟开启同视频扩展得到 2,692 项人工、8.58% 保守未通过。实际使用时默认关闭扩展，直接对照应使用 2,816 项和 8.15%。
 
 ### 02 · 2026-12-22 16:28–16:50　三种决策与基线
 
-[5bebf14](https://github.com/rui52866/paper/commit/5bebf14f2dce3b37a2b2fc0f75a1a1441358ca0c) · [主表](risk_uav/results/SORT30_result.csv) · [投稿骨架 ea52e73](https://github.com/rui52866/paper/commit/ea52e73bd12e8f36306e58000f934f5ca1b044a2)
+[5bebf14](https://github.com/rui-zhou-ops/paper/commit/5bebf14f2dce3b37a2b2fc0f75a1a1441358ca0c) · [主表](risk_uav/results/SORT30_result.csv) · [投稿骨架 ea52e73](https://github.com/rui-zhou-ops/paper/commit/ea52e73bd12e8f36306e58000f934f5ca1b044a2)
 
 对比立即接回、增加观测、转人工。自适应等待需复核 3,005 项，比固定两帧多 146 项，保守未通过为 15.67%。两者均超过目标。后续将降低人工重复判断作为主要研究方向。
 
 ### 01 · 2026-12-22 15:35　前期论文和预实验归档
 
-[7d0648c](https://github.com/rui52866/paper/commit/7d0648c8bad739bcc5e58343a667a6e25350b4c9) · [原工作](paper-original/) · [预实验](uavdt_pilot/TRACKLET_PILOT.md)
+[7d0648c](https://github.com/rui-zhou-ops/paper/commit/7d0648c8bad739bcc5e58343a667a6e25350b4c9) · [原工作](paper-original/) · [预实验](uavdt_pilot/TRACKLET_PILOT.md)
 
 归档 ICSI 2026 稿件与代码。初步比较运动、语义和外观复核，多帧外观相对单帧的优势未稳定复现。新稿需明确区分原工作与无人机视频上的时序决策及人工成本贡献。
 

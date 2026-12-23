@@ -10,7 +10,7 @@
 
 ## 1　新场景如何留出
 
-- 11:56 在[方案版本 6e402b9](https://github.com/rui52866/paper/commit/6e402b970a5c2ca7e698a453f17a50376e3b1651)记录视频名单、前端、模型、对照、目标及分配预算。12:03 在[评分前版本 fbf4ee7](https://github.com/rui52866/paper/commit/fbf4ee7176b5306b90d2628fabf207aef39a4958)提交评分代码及[新场景](results/separation/held_lock.json)和[开发集](results/separation/development_lock.json)的 SHA-256 摘要。摘要覆盖视频清单、候选及其风险、自动选择和人工队列。完成锁定后才读取七段视频的参考身份评分。事后分析文件另加 `posthoc` 标记。
+- 11:56 在[方案版本 6e402b9](https://github.com/rui-zhou-ops/paper/commit/6e402b970a5c2ca7e698a453f17a50376e3b1651)记录视频名单、前端、模型、对照、目标及分配预算。12:03 在[评分前版本 fbf4ee7](https://github.com/rui-zhou-ops/paper/commit/fbf4ee7176b5306b90d2628fabf207aef39a4958)提交评分代码及[新场景](results/separation/held_lock.json)和[开发集](results/separation/development_lock.json)的 SHA-256 摘要。摘要覆盖视频清单、候选及其风险、自动选择和人工队列。完成锁定后才读取七段视频的参考身份评分。事后分析文件另加 `posthoc` 标记。
 - 沿用原 20 段 Faster R-CNN + SORT30，按 9 个视频前缀分五折生成开发集折外预测。迁移时用全部 20 段训练。按[UAVDT 项目](https://sites.google.com/view/grli-uavdt)工具包的目录，取其余视频中前缀未在原 20 段出现的全部 7 段，来自官方训练部分，共 5 个新前缀。它们未参与本项目模型训练或选阈值，仍属于同一数据集。用[视频镜像](https://huggingface.co/datasets/vanthanh/UAVDT-Benchmark-M/tree/main)取得所需原帧，校验所用条目的 CRC 和图像尺寸。[视频清单](results/separation/held_roster.csv)列出每段原帧按次序拼接的 SHA-256，以及检测和跟踪文件摘要。
 - 原工具包未提供这些视频对应的旧检测和跟踪输出。新场景统一使用 [COCO YOLO11s 权重](https://huggingface.co/Ultralytics/YOLO11/blob/main/yolo11s.pt)，不微调。输入长边 1024，保留 car、bus、truck，置信度至少 0.10，跨类别 NMS 的 IoU 为 0.70。主跟踪器为本轮实现的 SORT 式常速度滤波与匈牙利匹配，检测阈值 0.30，IoU 至少 0.30，最多保留一次漏检，累计三次命中后输出匹配框。辅助轨迹用 Ultralytics 8.4.2 默认 ByteTrack，30 fps。M0901 按原宽 960 计算边界，其他视频宽 1024，高度均为 540。**场景与前端同时变化**，无法单独估计其中一种变化的效果。
 - 沿用[事件与参考规则](../prepare.py)。按 30 帧缺口形成初始事件，逐帧一对一匹配要求 IoU 至少 0.5。每个端点至多五次观测中至少三次匹配同一参考 ID 且无冲突，才判定其身份。旧轨迹返回单列。无两帧候选、去冲突落选、未过门槛和其余未自动建议的事件全部计入人工。沿用原始事件分母，不能外推到检测器完全漏掉的车辆。

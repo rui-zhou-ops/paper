@@ -8,9 +8,9 @@
 
 节点 19 和 20 复用组的两页总时间较短，但在首次判断时已有时间差。本轮主要比较每个目标组的**第二页平均主动秒数**。先完成首题，再分层随机分配。首题是可用的难度信息，不能计入界面干预之前已经节省的时间。
 
-1. [0e8d751](https://github.com/rui52866/paper/commit/0e8d7514fe1a5d039b3f406a6dc3eba6b32092f6) 固定新视频、历史时间样本、慢题阈值和随机化方式。从此前未使用的 13 个合格拍摄编号随机抽取 5 个，保留 8 个给以后研究。沿用 [VisDrone2019-MOT](https://github.com/VisDrone/VisDrone-Dataset) [训练包](https://huggingface.co/datasets/vanthanh/VisDrone2019-MOT/blob/main/VisDrone2019-MOT-train.zip)及节点 19 的目标域校准。按存档目录分段取得抽中成员，分别校验长度和 CRC，整包 SHA-256 采用镜像值。下载标注时出现瞬时传输错误，重试后五份均通过检查。
-2. [53cfa7b](https://github.com/rui52866/paper/commit/53cfa7bcd7dc572c4bc8f6eeea321ac9a880a2a7) 锁定全量跟踪、自动建议、预算对照及时间预测代码，推送后才读取目标标注。测试视频与开发集和历史复核视频的拍摄编号分离。该结果检验同一目标数据集内的新视频迁移。
-3. [e700025](https://github.com/rui52866/paper/commit/e7000254b510864a51d5d9909b3caa1dccd8394f) 锁定定向人工题目与两种界面下的潜在预测值。没有预设分配序列。独立重建 16 张决策表、5 张排程表、2 张试验表，全部摘要一致，重建 HTML 与交付页面字节一致。
+1. [0e8d751](https://github.com/rui-zhou-ops/paper/commit/0e8d7514fe1a5d039b3f406a6dc3eba6b32092f6) 固定新视频、历史时间样本、慢题阈值和随机化方式。从此前未使用的 13 个合格拍摄编号随机抽取 5 个，保留 8 个给以后研究。沿用 [VisDrone2019-MOT](https://github.com/VisDrone/VisDrone-Dataset) [训练包](https://huggingface.co/datasets/vanthanh/VisDrone2019-MOT/blob/main/VisDrone2019-MOT-train.zip)及节点 19 的目标域校准。按存档目录分段取得抽中成员，分别校验长度和 CRC，整包 SHA-256 采用镜像值。下载标注时出现瞬时传输错误，重试后五份均通过检查。
+2. [53cfa7b](https://github.com/rui-zhou-ops/paper/commit/53cfa7bcd7dc572c4bc8f6eeea321ac9a880a2a7) 锁定全量跟踪、自动建议、预算对照及时间预测代码，推送后才读取目标标注。测试视频与开发集和历史复核视频的拍摄编号分离。该结果检验同一目标数据集内的新视频迁移。
+3. [e700025](https://github.com/rui-zhou-ops/paper/commit/e7000254b510864a51d5d9909b3caa1dccd8394f) 锁定定向人工题目与两种界面下的潜在预测值。没有预设分配序列。独立重建 16 张决策表、5 张排程表、2 张试验表，全部摘要一致，重建 HTML 与交付页面字节一致。
 4. 自动评测包含全部新视频。人工试验在全量预测锁定后有意选择不同类别的候选，用于评价复核耗时和质量，不能用其正负例比例估计全库风险。48 页中有 34 页来自同一视频，另三段分别有 8、4、2 页，需检查视频等权误差及单段影响。
 
 ## 历史人工成本与任务难度

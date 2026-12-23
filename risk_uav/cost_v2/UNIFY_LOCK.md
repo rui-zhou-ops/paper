@@ -1,6 +1,6 @@
 # 节点 18　外部评分前锁定
 
-北京时间 2026-12-23。[预设 90f7443](https://github.com/rui52866/paper/commit/90f74436414b9199638c522fdc4b870771943e1c) · [序列摘要](results/unify/roster.csv) · [决策摘要](results/unify/lock.json) · [题单摘要](results/unify/trial/lock.json)。已使用帧和无标签跟踪输出检查程序。外部身份标注在本次提交之后才用于评分。节点 17 旧答卷仅作开发回放。
+北京时间 2026-12-23。[预设 90f7443](https://github.com/rui-zhou-ops/paper/commit/90f74436414b9199638c522fdc4b870771943e1c) · [序列摘要](results/unify/roster.csv) · [决策摘要](results/unify/lock.json) · [题单摘要](results/unify/trial/lock.json)。已使用帧和无标签跟踪输出检查程序。外部身份标注在本次提交之后才用于评分。节点 17 旧答卷仅作开发回放。
 
 ### 数据与原对照
 

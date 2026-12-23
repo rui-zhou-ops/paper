@@ -4,7 +4,7 @@
 
 **第一组 36 条均判为同车，按原规则结束抽查，不启用第二组。** 盲查检验的是另一位复核员能否接受建议。严格参考标注下，保留建议的未确认比例仍为 16.91%，未达到原定 10% 目标。
 
-[抽样前的规则](https://github.com/rui52866/paper/blob/0536e5be4ba151d59e11f7914e71a1f251e60f8c/risk_uav/cost_v2/AUDIT_PLAN.md) · [机器可读汇总](results/audit_observed.json) · [论文小节 PDF](results/audit_draft.pdf) · [复算代码](audit_outcome.py)
+[抽样前的规则](https://github.com/rui-zhou-ops/paper/blob/0536e5be4ba151d59e11f7914e71a1f251e60f8c/risk_uav/cost_v2/AUDIT_PLAN.md) · [机器可读汇总](results/audit_observed.json) · [论文小节 PDF](results/audit_draft.pdf) · [复算代码](audit_outcome.py)
 
 ## 1. 核验与停止
 

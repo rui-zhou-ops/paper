@@ -4,7 +4,7 @@
 
 **主结论**　用另一组视频训练的端点质量模型，在本批实际回答回放中没有同时达到两项目标。单纯把阈值调高会把大量正确建议退回人工。建议继续关闭同视频扩展，把定向补查和独立随机盲查分开进行。
 
-[运行前的主实验方案](https://github.com/rui52866/paper/blob/d6242356bc850407b34f497f6771862825f9a636/risk_uav/cost_v2/ENDPOINT_PLAN.md) · [五折模型表现](results/endpoint_folds.csv) · [公开模拟完整表](results/endpoint_simulation_grid.csv) · [盲查方案](AUDIT_PLAN.md)
+[运行前的主实验方案](https://github.com/rui-zhou-ops/paper/blob/d6242356bc850407b34f497f6771862825f9a636/risk_uav/cost_v2/ENDPOINT_PLAN.md) · [五折模型表现](results/endpoint_folds.csv) · [公开模拟完整表](results/endpoint_simulation_grid.csv) · [盲查方案](AUDIT_PLAN.md)
 
 ## 方法
 
@@ -57,7 +57,7 @@ python endpoint_gate.py --events "$run/events.csv" --out "$run"
 
 ## 独立盲查的操作顺序
 
-[抽样前冻结的统计规则](https://github.com/rui52866/paper/blob/0536e5be4ba151d59e11f7914e71a1f251e60f8c/risk_uav/cost_v2/AUDIT_PLAN.md)采用“只限制身份分数”的 657 条池，单独衡量复核员接受度。不要把定向退回的 19 条作为随机样本。个人答卷、图像、抽样名单和随机种子都留在私有目录。已有抽样清单时程序复用该清单，新会话必须保留原 audit_manifest.json。不要删掉清单重抽。
+[抽样前冻结的统计规则](https://github.com/rui-zhou-ops/paper/blob/0536e5be4ba151d59e11f7914e71a1f251e60f8c/risk_uav/cost_v2/AUDIT_PLAN.md)采用“只限制身份分数”的 657 条池，单独衡量复核员接受度。不要把定向退回的 19 条作为随机样本。个人答卷、图像、抽样名单和随机种子都留在私有目录。已有抽样清单时程序复用该清单，新会话必须保留原 audit_manifest.json。不要删掉清单重抽。
 
 ```bash
 python blind_audit.py "$run" --cache ../../private_review/rgb

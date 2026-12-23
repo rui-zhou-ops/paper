@@ -6,7 +6,7 @@
 
 ## 1　验证条件
 
-从节点 15 的 a70ef2a 接续。先提交[方案 36d8c01](https://github.com/rui52866/paper/commit/36d8c01e180ea14bf709de94cd7e2f4c0a25147b)，再提交[代码与 11 张决策表的摘要 2c759cd](https://github.com/rui52866/paper/commit/2c759cd6a3ff63d2d8f8e0380da995dfd8332678)，随后才读取新序列参考身份。用相同的前端与属性缓存再生成一次，11 张表的 SHA-256 均相符。没有重抽题目或改动参考标注。
+从节点 15 的 a70ef2a 接续。先提交[方案 36d8c01](https://github.com/rui-zhou-ops/paper/commit/36d8c01e180ea14bf709de94cd7e2f4c0a25147b)，再提交[代码与 11 张决策表的摘要 2c759cd](https://github.com/rui-zhou-ops/paper/commit/2c759cd6a3ff63d2d8f8e0380da995dfd8332678)，随后才读取新序列参考身份。用相同的前端与属性缓存再生成一次，11 张表的 SHA-256 均相符。没有重抽题目或改动参考标注。
 
 - 新留出序列 M0206、M0207、M1006 共 2,155 帧。前缀在以往实验中出现过，不能推及独立新场景。YOLO11s 检测，SORT 式主轨迹，辅助 ByteTrack，最大断点 30 帧。两帧候选仅指生成时机。复接使用整段视频，包含后续证据。
 - [开发集](attributes_data.py)排除原第 0、3 折，取节点 13、14、15 的 7、5、3 段，分别为 1,499、4,484、3,167 条候选，共 9,150 条。原对照按各自历史分折和训练数据重放。base16 与 fusion 同训练集，专门比较新增属性。

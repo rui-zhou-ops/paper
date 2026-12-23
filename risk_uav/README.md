@@ -27,7 +27,7 @@ python plot.py
 
 ## 原始输入
 
-- [原仓库快照](https://github.com/rui52866/paper/tree/7d0648c8bad739bcc5e58343a667a6e25350b4c9/uavdt_pilot) 用于帧级匹配的 analyze.py、association.py，及 data/modern_tracker/ 中的 20 份 ByteTrack 8.4.2 轨迹和运行清单。对照 comparison_050.csv，两个跟踪器逐序列的框数和真值匹配数均一致。
+- [原仓库快照](https://github.com/rui-zhou-ops/paper/tree/7d0648c8bad739bcc5e58343a667a6e25350b4c9/uavdt_pilot) 用于帧级匹配的 analyze.py、association.py，及 data/modern_tracker/ 中的 20 份 ByteTrack 8.4.2 轨迹和运行清单。对照 comparison_050.csv，两个跟踪器逐序列的框数和真值匹配数均一致。
 - [UAVDT 项目页](https://sites.google.com/view/grli-uavdt/)及[原始论文](https://openaccess.thecvf.com/content_ECCV_2018/papers/Dawei_Du_The_Unmanned_Aerial_ECCV_2018_paper.pdf)。从[工具包镜像](https://huggingface.co/datasets/vanthanh/UAVDT-Benchmark-M/tree/main)取得 UAV-benchmark-MOTD_v1.0.zip。SHA-256 为 1e565da8c2a035bf1e56b1322de76c74b73702ea3b0f918f45debf69c2b26799。解包后指定含 GT 和 RES_MOT/FRCNN/SORT 的目录。本轮不用额外下载 6.8 GB 完整视频包。
 - [RGB 逐帧镜像](https://huggingface.co/datasets/mythrise66/UAV_6G/tree/main/uavdt_yolo/images/test)仅用于复核。按序列名和帧号定位，检查图像完整性和 1024 × 540 尺寸。遵守原始数据集使用条件，未经许可不要公开再分发素材。以往样本的镜像核验记录见原仓库 DATASETS.md，本轮没有逐帧与原始全量视频包比对。
 

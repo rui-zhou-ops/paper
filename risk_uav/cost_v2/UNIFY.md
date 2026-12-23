@@ -6,7 +6,7 @@
 
 ## 外部视频与数据完整性
 
-在 [90f7443](https://github.com/rui52866/paper/commit/90f74436414b9199638c522fdc4b870771943e1c) 固定方案，在 [ae993fa](https://github.com/rui52866/paper/commit/ae993fa2eb9f783a04cb3a0cf8d64aa01c7b9245) 固定代码、决策与计时题单，之后打开外部身份参考。新用 [VisDrone2019-MOT](https://github.com/VisDrone/VisDrone-Dataset) 验证集全部 7 段、2,846 帧。使用[验证集镜像](https://huggingface.co/datasets/vanthanh/VisDrone2019-MOT/tree/main)和[官方标注说明](https://github.com/VisDrone/VisDrone2018-MOT-toolkit)，以本项目的车辆断点规则评分，未计算官方排行榜指标。
+在 [90f7443](https://github.com/rui-zhou-ops/paper/commit/90f74436414b9199638c522fdc4b870771943e1c) 固定方案，在 [ae993fa](https://github.com/rui-zhou-ops/paper/commit/ae993fa2eb9f783a04cb3a0cf8d64aa01c7b9245) 固定代码、决策与计时题单，之后打开外部身份参考。新用 [VisDrone2019-MOT](https://github.com/VisDrone/VisDrone-Dataset) 验证集全部 7 段、2,846 帧。使用[验证集镜像](https://huggingface.co/datasets/vanthanh/VisDrone2019-MOT/tree/main)和[官方标注说明](https://github.com/VisDrone/VisDrone2018-MOT-toolkit)，以本项目的车辆断点规则评分，未计算官方排行榜指标。
 
 - [覆盖表](results/unify/coverage.csv)包括 40,286 个有效目标参考框、19,360 个主跟踪输出框、16,803 个一对一匹配。首段 464 帧没有本次四类有效车辆参考，主跟踪也无输出，保留零事件记录。另六段共 614 个片段、443 个断点。断点分母取决于前端，无法据此估计所有在场车辆的恢复率。
 - 旧算法及训练集沿用各自版本。按预设选原第 0 折模型用于需要折号的对照，节点 17 用无道路分支，外部场景没有可用标区。原两段道路结果保留在[节点 17](JOINT.md)，不与本轮合并。工作副本为 960 × 540，统一缩放可能影响小目标。不同来源和拍摄尺度下的分数不保证仍校准。

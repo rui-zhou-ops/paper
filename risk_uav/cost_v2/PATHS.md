@@ -6,7 +6,7 @@
 
 **暂不扩大自动放行。** 主方案平均预测损失 9.73%，实际 4 条中 1 条未确认，严格未通过 25%。另外 3 条同 ID 连接有 2 条跳过可确认的中间段。按节点 14 实测单价分配，20% 预算内联合队列比仅单查多找到 8 个复核机会。把延后的可计价事件补齐，混合单价下反而多用约 145 秒。新版同质量降本仍待实测。
 
-[预设方案 6e94921](https://github.com/rui52866/paper/commit/6e9492106279c9ba56b67d4828ee16366ec5e9ef) · [评分前版本 4bb1414](https://github.com/rui52866/paper/commit/4bb14147afd33eedf6e4e6e10c70c88f54063792) · [等量诊断说明](PATHS_LOCK.md) · [冻结摘要](results/paths/lock.json) · [汇总目录](results/paths/) · [新计时方案](PATHS_TRIAL.md)
+[预设方案 6e94921](https://github.com/rui-zhou-ops/paper/commit/6e9492106279c9ba56b67d4828ee16366ec5e9ef) · [评分前版本 4bb1414](https://github.com/rui-zhou-ops/paper/commit/4bb14147afd33eedf6e4e6e10c70c88f54063792) · [等量诊断说明](PATHS_LOCK.md) · [冻结摘要](results/paths/lock.json) · [汇总目录](results/paths/) · [新计时方案](PATHS_TRIAL.md)
 
 ## 1　怎样分开身份与直接连接
 

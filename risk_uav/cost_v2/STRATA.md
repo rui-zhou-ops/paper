@@ -6,7 +6,7 @@
 
 **有限预算下，优先处理什么会改变结果。** 在假设成本 895 单位下，分层方案优先核对 520 项，命中 197 个参考机会，低分优先为 720 项、85 个。差异主要来自把更多名额分给补证。去掉各层下限后命中 221 个，冲突优先名额由 89 减至 14。未排到前面的任务仍计人工。现有资料不足以宣称减少了实际总工时。
 
-[预设方案 19a8808](https://github.com/rui52866/paper/commit/19a8808ec28a11bdbd98e0814c00d62c54a2f190) · [评分前版本 50ab88a](https://github.com/rui52866/paper/commit/50ab88a80764d65ae53a1945793afd84e71b93a1) · [决策摘要](results/strata/lock.json) · [视频清单](results/strata/roster.csv) · [全部汇总](results/strata)
+[预设方案 19a8808](https://github.com/rui-zhou-ops/paper/commit/19a8808ec28a11bdbd98e0814c00d62c54a2f190) · [评分前版本 50ab88a](https://github.com/rui-zhou-ops/paper/commit/50ab88a80764d65ae53a1945793afd84e71b93a1) · [决策摘要](results/strata/lock.json) · [视频清单](results/strata/roster.csv) · [全部汇总](results/strata)
 
 12:29 固定方案。12:39 在参考评分前发布视频、候选、自动选择、优先队列与 36 题配对名单的 SHA-256 摘要。评分时逐表检查，未按结果改门槛或换视频。第 5 节为评分后追加的分析。新计时试验单列。
 

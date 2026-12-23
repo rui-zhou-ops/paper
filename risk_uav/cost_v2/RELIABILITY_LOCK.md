@@ -1,6 +1,6 @@
 # 节点 19　评分前锁定
 
-2026-12-23 北京时间。[预设 6f70d82](https://github.com/rui52866/paper/commit/6f70d828b36d5fc0f38a1e573b2233b676aa7ad3) · [目录校验](results/reliability/members.csv) · [图像与前端](results/reliability/roster.csv) · [模型输出](results/reliability/lock.json) · [题单](results/reliability/trial/lock.json)。8 段新视频的标注内容尚未下载。只读了训练包目录中的文件名、长度、CRC 和选中序列的原图。每条 JPEG 解压后对照 ZIP 校验。节点 18 的验证集现在用作有标注的目标域开发集。
+2026-12-23 北京时间。[预设 6f70d82](https://github.com/rui-zhou-ops/paper/commit/6f70d828b36d5fc0f38a1e573b2233b676aa7ad3) · [目录校验](results/reliability/members.csv) · [图像与前端](results/reliability/roster.csv) · [模型输出](results/reliability/lock.json) · [题单](results/reliability/trial/lock.json)。8 段新视频的标注内容尚未下载。只读了训练包目录中的文件名、长度、CRC 和选中序列的原图。每条 JPEG 解压后对照 ZIP 校验。节点 18 的验证集现在用作有标注的目标域开发集。
 
 1. [定位](reliability_box.py)以同帧有效车辆框的最大 IoU 为位置目标，允许两个预测框匹配同一个位置，不把分配失败等同于位置差。分类为最大 IoU ≥0.50，回归为最大 IoU。输入含几何、边距、轨迹长度、运动残差、同源检测及 ByteTrack 支持。用梯度提升，60 轮、9 叶、学习率 0.08、最小叶 40。旧域的定位预测按视频留一，训练全部旧数据后预测新视频。原始检测一致性仅为未校准代理。
 2. [身份与校准](reliability_freeze.py)用节点 18 的严格可判定标签与条件同车标签。只在时间可行边拟合标准化逻辑回归，原分数先截断到百万分之一和一减百万分之一之间再取 logit。比较原节点 18、直接校准、分离模型及加定位模型。分离模型用节点 15 可判定分数、近端支持、头部观测数、属性和辅助信息估计可判定概率 q。加定位版再加入首尾最多五次观测的定位概率与预期 IoU 均值。两版共用条件同车模型 p，输入原联合分数、旧条件同车分数、冲突和辅助跟踪。严格同车分数为 q 乘 p。时间不可行边均为零。主指标为全候选 Brier，另报负对数似然、10 等宽箱 ECE 与分视频结果。原 10% 风险约束、跳段、冲突、原参考以及各代对照不改。883 个事件，2,271 条候选。固定两帧选 115 条、简单排序 172 条、节点 18 选 2 条，三个新模型均为 0 条。

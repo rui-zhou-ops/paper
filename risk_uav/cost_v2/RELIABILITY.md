@@ -1,6 +1,6 @@
 # 节点 19　身份可判定性、车辆框定位与重复融合
 
-2026-12-23 北京时间 · [预设 6f70d82](https://github.com/rui52866/paper/commit/6f70d828b36d5fc0f38a1e573b2233b676aa7ad3) · [评分前锁定 36eb3c6](https://github.com/rui52866/paper/commit/36eb3c6e3b3411d9a8b0844c47976fe8505cf2c4) · [模型与试验](RELIABILITY_LOCK.md) · [真实复核和计时](RELIABILITY_OBSERVED.md) · [公开汇总](results/reliability/)
+2026-12-23 北京时间 · [预设 6f70d82](https://github.com/rui-zhou-ops/paper/commit/6f70d828b36d5fc0f38a1e573b2233b676aa7ad3) · [评分前锁定 36eb3c6](https://github.com/rui-zhou-ops/paper/commit/36eb3c6e3b3411d9a8b0844c47976fe8505cf2c4) · [模型与试验](RELIABILITY_LOCK.md) · [真实复核和计时](RELIABILITY_OBSERVED.md) · [公开汇总](results/reliability/)
 
 **结论**　跨域校准改善了整体预测。区分身份参考能否判定和条件同车概率，对主指标的改善最大。定位模型能更好地预报框质量，但把定位特征加入身份可判定性模型后，主指标略差。自适应融合保住了参考匹配，但只处理了 5/787 次共现。校准后没有自动建议，未达到原 10% 风险与减少人工的联合目标。黄框判断复用的真实计时有初步收益，尚无法确认因果效果与质量等效。
 

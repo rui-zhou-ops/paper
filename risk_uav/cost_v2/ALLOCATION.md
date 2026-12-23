@@ -6,7 +6,7 @@
 
 **直接核验值得进一步研究。** 在原 400 次真实询问上，按明确问题风险排在最前的 100 项覆盖全部 6 条参考异 ID，原低分优先覆盖 1 条。但在未被原工作台询问的候选里，哪种顺序领先会随预算变化。不能据此省去余下的人工处理。
 
-[拟合前方案 988d244](https://github.com/rui52866/paper/blob/988d244d3dc1158ede6b513f01a0b085a60af4d8/risk_uav/cost_v2/ALLOCATION_PLAN.md) · [分配代码](allocation.py) · [抽查计算](allocation_audit.py) · [测试](test_allocation.py) · [主表](results/allocation_summary.csv)
+[拟合前方案 988d244](https://github.com/rui-zhou-ops/paper/blob/988d244d3dc1158ede6b513f01a0b085a60af4d8/risk_uav/cost_v2/ALLOCATION_PLAN.md) · [分配代码](allocation.py) · [抽查计算](allocation_audit.py) · [测试](test_allocation.py) · [主表](results/allocation_summary.csv)
 
 ## 1　什么问题值得优先核验
 
