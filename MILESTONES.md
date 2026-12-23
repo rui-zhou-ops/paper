@@ -32,6 +32,7 @@
 | 2026-12-23 13:19–13:36 | 节点 15 · 身份与直接接续分离、六段验证与真实单价下的任务分配 | [预设方案 6e94921](https://github.com/rui52866/paper/commit/6e9492106279c9ba56b67d4828ee16366ec5e9ef) · [评分前锁定 4bb1414](https://github.com/rui52866/paper/commit/4bb14147afd33eedf6e4e6e10c70c88f54063792) · [报告与复算](risk_uav/cost_v2/PATHS.md) · [汇总](risk_uav/cost_v2/results/paths/) · [补充计时](risk_uav/cost_v2/PATHS_TRIAL.md) |
 | 2026-12-23 14:14–14:22 | 节点 15 续 · 合题真实计时、原框误检及颜色一致性核查 | [报告](risk_uav/cost_v2/PATHS_OBSERVED.md) · [计时](risk_uav/cost_v2/paths_observed.py) · [颜色诊断](risk_uav/cost_v2/paths_colour.py) · [汇总](risk_uav/cost_v2/results/paths/observed/) |
 | 2026-12-23 14:25–14:44 | 节点 16 · 三段车辆目标核验与多属性复接，冻结 24 题盲查 | [预设 36d8c01](https://github.com/rui52866/paper/commit/36d8c01e180ea14bf709de94cd7e2f4c0a25147b) · [评分前锁定 2c759cd](https://github.com/rui52866/paper/commit/2c759cd6a3ff63d2d8f8e0380da995dfd8332678) · [报告与复算](risk_uav/cost_v2/ATTRIBUTES.md) · [汇总](risk_uav/cost_v2/results/attributes/) · [盲查程序](risk_uav/cost_v2/attributes_review.py) |
+| 2026-12-23 14:46–14:59 | 节点 16 续 · 十段道路几何事后试算和 24 题真实核验 | [道路试算方案 93dbdcc](https://github.com/rui52866/paper/commit/93dbdcc6280f2004d5236b8c20bb8df4e46a245a) · [停车与车道约束](risk_uav/cost_v2/ROAD.md) · [道路汇总](risk_uav/cost_v2/results/attributes/road/) · [车辆盲查结果](risk_uav/cost_v2/ATTRIBUTES_OBSERVED.md) · [计时](risk_uav/cost_v2/results/attributes/observed/) |
 
 ## 从仓库根目录运行
 

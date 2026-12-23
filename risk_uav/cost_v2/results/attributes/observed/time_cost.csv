@@ -1,0 +1,4 @@
+group,n,other,active_s,wall_s,edits,pauses,mean_s,median_s,touched_pairs,touched_events,fixed2,score,fusion,combined,reference_s,break_even_checks
+total,24,2,96.99,107.556,0,1,4.04125,2.2625,5,4,0,0,0,0,28.23958333,17.1727038
+weak,12,2,49.235,49.235,0,0,4.102916667,2.569,5,4,0,0,0,0,28.23958333,8.717373663
+pass,12,0,47.755,58.321,0,1,3.979583333,2.222,0,0,0,0,0,0,0,8.455330136

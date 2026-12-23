@@ -1,0 +1,3 @@
+weak,population,n,vehicle,other,uncertain,active_s,wall_s,pauses,vehicle_expanded,other_expanded,uncertain_expanded,vehicle_weighted_share,other_weighted_share,uncertain_weighted_share
+False,312,12,12,0,0,47.755,58.321,1,312,0,0,1,0,0
+True,498,12,10,2,0,49.235,49.235,0,408,90,0,0.8192771084,0.1807228916,0

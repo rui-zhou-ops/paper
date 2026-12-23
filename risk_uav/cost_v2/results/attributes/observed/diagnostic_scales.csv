@@ -1,0 +1,7 @@
+view,flagged,n,vehicle,other,uncertain
+original,False,12,12,0,0
+original,True,12,10,2,0
+wider,False,13,13,0,0
+wider,True,11,9,2,0
+both,False,14,14,0,0
+both,True,10,8,2,0

@@ -1,0 +1,6 @@
+shift,rule,events,empty,changed,gained,lost,correct,wrong,unknown,returns,edges,conflict,support,held_correct,held_wrong,held_unknown,held_returns,support_correct,support_wrong,support_unknown,support_returns,had_correct,lost_events,newly_empty,extra_saved
+centre,all,3546,28,64,0,0,654,300,2564,0,11471,1185,228,0,505,680,0,0,0,228,0,666,0,101,1084
+left,all,3546,28,65,0,0,654,300,2564,0,11471,1182,239,0,491,691,0,0,0,239,0,666,0,91,1091
+right,all,3546,28,61,0,0,654,300,2564,0,11471,1131,223,0,484,647,0,0,0,223,0,666,0,97,1034
+up,all,3546,28,58,0,0,654,300,2564,0,11471,1099,231,0,453,646,0,0,0,231,0,666,0,96,1003
+down,all,3546,28,65,0,0,654,299,2565,0,11471,1239,234,0,508,731,0,0,0,234,0,666,0,105,1134
