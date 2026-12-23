@@ -106,7 +106,7 @@ def batch(model, jobs, output):
     jobs.clear()
 
 
-def sequence(root, s, n, model, out, wide=False):
+def sequence(root, s, n, model, out, wide=False, *, frames_root=None):
     import cv2
 
     path = root / "front" / s
@@ -124,7 +124,7 @@ def sequence(root, s, n, model, out, wide=False):
     camera = np.zeros((n + 1, 3))
     prev = None
     for t in range(1, n + 1):
-        buf = (root / "frames" / s / f"img{t:06d}.jpg").read_bytes()
+        buf = ((frames_root or root / "frames") / s / f"img{t:06d}.jpg").read_bytes()
         frames_hash.update(buf)
         im = cv2.imdecode(np.frombuffer(buf, np.uint8), cv2.IMREAD_COLOR)
         gray = cv2.resize(

@@ -30,8 +30,8 @@ def cost_seconds():
     return d.active_s / d.pages
 
 
-def check_automatic(t, labels, ends):
-    total, by = automatic(t, labels, ends, EXTRA)
+def check_automatic(t, labels, ends, *, extra=EXTRA, volume=VOLUME, custom=()):
+    total, by = automatic(t, labels, ends, extra)
     auto = t["automatic"]
     attr = t["attributes"]
     legacy = old_evaluate(t, labels)
@@ -44,14 +44,14 @@ def check_automatic(t, labels, ends):
     by = by.rename(columns={"mean_loss": "node15_diagnostic"})
     total = total.rename(columns={"mean_loss": "node15_diagnostic"})
     by["predicted_sum"] = 0.0
-    for m in EXTRA:
+    for m in extra:
         x = auto[auto.method == m].merge(attr, on=PAIR, validate="one_to_one")
         require(
             mask(x, m).all() and len(x) == (auto.method == m).sum(), "Blocked selection"
         )
         fit = m.removeprefix("vol_").removeprefix("equal_")
-        loss = x[(fit if fit in FITS else "fusion") + "_g"]
-        if m not in VOLUME:
+        loss = x[(fit if fit in FITS or fit in custom else "fusion") + "_g"]
+        if m not in volume:
             require(
                 loss.le(0.20000001).all()
                 and loss.groupby(x.seq).mean().le(0.10000001).all(),
@@ -64,7 +64,7 @@ def check_automatic(t, labels, ends):
     total["predicted_sum"] = total.method.map(by.groupby("method").predicted_sum.sum())
     for q in (total, by):
         q["mean_bound_input"] = q.pop("predicted_sum").where(
-            q.method.isin(EXTRA)
+            q.method.isin(extra)
         ) / q.auto.replace(0, np.nan)
         q["manual_equivalent_s"] = q.manual * cost_seconds()
         q["saved_equivalent_s"] = q.saved_vs_fixed2 * cost_seconds()

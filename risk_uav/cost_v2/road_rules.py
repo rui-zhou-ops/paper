@@ -23,12 +23,12 @@ RULES = ["static", "opposite_map", *CUES, "roads", "all"]
 
 
 class Camera:
-    def __init__(self, folder, r):
+    def __init__(self, folder, r, anchor=None):
         with np.load(folder / (r.seq + ".npz"), allow_pickle=False) as d:
             if (
                 d["source"] != r.frames_sha256
                 or d["tracks"] != r.sort_sha256
-                or d["anchor"] != ANCHORS[r.seq]
+                or d["anchor"] != (anchor if anchor is not None else ANCHORS[r.seq])
             ):
                 raise ValueError("Incompatible registration")
             self.attempted = d["attempted"].tolist()

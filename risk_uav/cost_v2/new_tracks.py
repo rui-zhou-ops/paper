@@ -92,7 +92,17 @@ def write_rows(path, rows):
             f.write(f"{t},{int(k)},{x:.6f},{y:.6f},{w:.6f},{h:.6f},{score:.6f}\n")
 
 
-def run(root, weights, out, sequences, videos=VIDEOS, widths=None):
+def run(
+    root,
+    weights,
+    out,
+    sequences,
+    videos=VIDEOS,
+    widths=None,
+    *,
+    resolution=1024,
+    minimum=0.30,
+):
     if hashlib.sha256(weights.read_bytes()).hexdigest() != WEIGHT:
         raise ValueError("Expected pinned YOLO11s checkpoint")
     (out / "config").mkdir(parents=True, exist_ok=True)
@@ -141,7 +151,7 @@ def run(root, weights, out, sequences, videos=VIDEOS, widths=None):
                 images.append(im)
             outputs = model.predict(
                 images,
-                imgsz=1024,
+                imgsz=resolution,
                 rect=True,
                 conf=0.10,
                 iou=0.70,
@@ -156,7 +166,9 @@ def run(root, weights, out, sequences, videos=VIDEOS, widths=None):
                 raw = result.boxes.data.cpu().numpy()[:, :5].astype(float)
                 raw[:, 2:4] -= raw[:, :2]
                 det.extend((t, -1, *r) for r in raw)
-                sort.extend((t, *r) for r in tracker.step(raw[raw[:, 4] >= 0.30, :4]))
+                sort.extend(
+                    (t, *r) for r in tracker.step(raw[raw[:, 4] >= minimum, :4])
+                )
                 raw[:, :2] += raw[:, 2:4] / 2
                 for x, y, r, b, k, s, _, _ in byte.update(DetectionBatch(raw)):
                     other.append((t, k, x, y, r - x, b - y, s))

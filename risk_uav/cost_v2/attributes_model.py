@@ -168,13 +168,13 @@ def pairs(k, ends):
     )
 
 
-def estimate(root, views, cache):
+def estimate(root, views, cache, *, videos=VIDEOS, target=None):
     with np.load(cache, allow_pickle=False) as data:
         dev = pd.DataFrame({s: data[s] for s in PAIR})
         x, y = data["x"], data["audit"]
     require(
         set(dev.seq).issubset(TRAIN)
-        and not set(dev.seq.str[:3]) & {s[:3] for s in VIDEOS},
+        and not set(dev.seq.str[:3]) & {s[:3] for s in videos},
         "Target in training",
     )
     from attributes_vision import SOURCES
@@ -188,9 +188,9 @@ def estimate(root, views, cache):
                 sorted(set(SOURCES[num]) & set(TRAIN)),
             )
         )
-    folder = root / "node16" / "front"
-    ends = endpoints(views, folder, VIDEOS)
-    k, q, spans = evidence(folder, VIDEOS)
+    folder = (target or root / "node16") / "front"
+    ends = endpoints(target / "views" if target else views, folder, videos)
+    k, q, spans = evidence(folder, videos)
     attr = pairs(k, ends)
     features = pd.concat([pairs(dev, old), attr], ignore_index=True)
     require(np.isfinite(features.to_numpy(float)).all(), "Non-finite descriptors")

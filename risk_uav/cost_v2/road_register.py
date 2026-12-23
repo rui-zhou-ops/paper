@@ -72,7 +72,7 @@ def match(cur, ref):
     return h, y[good], np.median(validation), support
 
 
-def build(folder, r, out):
+def build(folder, r, out, anchor=None):
     import cv2
 
     cv2.setNumThreads(1)
@@ -104,8 +104,9 @@ def build(folder, r, out):
         digest.update(path(t).read_bytes())
     if digest.hexdigest() != r.frames_sha256:
         raise ValueError("Changed video")
-    ref = features(ANCHORS[r.seq])
-    keys = sorted(set(range(1, r.frames + 1, STEP)) | {ANCHORS[r.seq], r.frames})
+    anchor = anchor if anchor is not None else ANCHORS[r.seq]
+    ref = features(anchor)
+    keys = sorted(set(range(1, r.frames + 1, STEP)) | {anchor, r.frames})
     records = []
     points = []
     for t in keys:
@@ -132,7 +133,7 @@ def build(folder, r, out):
             points=points,
             source=r.frames_sha256,
             tracks=r.sort_sha256,
-            anchor=ANCHORS[r.seq],
+            anchor=anchor,
         )
 
 

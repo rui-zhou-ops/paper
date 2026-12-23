@@ -37,7 +37,7 @@ def volume(graph, base):
     return pd.concat(out, ignore_index=True)
 
 
-def legacy_tables(folder, cache, videos=VIDEOS):
+def legacy_tables(folder, cache, videos=VIDEOS, *, keep_scores=False):
     raw, roster = predict(folder, videos)
     pool = structure(raw)
     base = decide(raw, pool, int(roster.events.sum()))
@@ -54,6 +54,7 @@ def legacy_tables(folder, cache, videos=VIDEOS):
     print(auto.groupby(["method", "seq"]).size(), jobs.role.value_counts(), flush=True)
     plan = schedules(jobs)
     return dict(
+        **({"scores": raw[PAIR + ["score"]]} if keep_scores else {}),
         roster=roster,
         pool=pool,
         automatic=pd.concat([base, auto, volume(graph, base)], ignore_index=True),
