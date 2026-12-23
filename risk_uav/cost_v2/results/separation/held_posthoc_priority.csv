@@ -1,0 +1,8 @@
+pool,method,candidates,issues,wrong,returns,known,unknown,slots,identity_hits,evidence_hits,weighted,any_issue,any_unknown,wrong_known
+manual_below025,low_score,148,6,6,0,35,113,12,1,9,19,4,20,0.1714285714
+manual_below025,old_issue,148,6,6,0,35,113,12,4,10,50,5,16,0.1714285714
+manual_below025,strict,148,6,6,0,35,113,12,3,11,41,4,20,0.1714285714
+manual_below025,greedy,148,6,6,0,35,113,12,3,12,42,3,20,0.1714285714
+manual_below025,old_joint,148,6,6,0,35,113,12,4,12,52,4,18,0.1714285714
+manual_below025,equal_joint,148,6,6,0,35,113,12,3,12,42,3,20,0.1714285714
+manual_below025,joint,148,6,6,0,35,113,12,3,12,42,3,20,0.1714285714

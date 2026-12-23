@@ -1,0 +1,5 @@
+pool,base,prefixes,delta,p025,p975
+narrow,low_score,9,35,12,60.025
+narrow,old_joint,9,15,-21,49.025
+wide,low_score,9,70,20,129
+wide,old_joint,9,-13,-47,18

@@ -19,6 +19,7 @@
 | 抽查成本分析 | [研究结论](risk_uav/cost_v2/AUDIT_COST.md) · [离线计算器](risk_uav/cost_v2/audit_cost.html) · [英文小节预览](risk_uav/cost_v2/results/audit_draft.pdf) |
 | 人工回答的增量价值 | [节点 10 等任务量排序对照](risk_uav/cost_v2/FEEDBACK_CHECK.md) · [节点 11 相邻断点预测](risk_uav/cost_v2/NEIGHBOR_VALUE.md) · [汇总](risk_uav/cost_v2/results/neighbor_value.csv) |
 | 直接人工核验与任务分配 | [节点 12 研究报告](risk_uav/cost_v2/ALLOCATION.md) · [主表](risk_uav/cost_v2/results/allocation_summary.csv) · [复核优先级](risk_uav/cost_v2/results/allocation_human.csv) · [抽查成本](risk_uav/cost_v2/results/allocation_checks.csv) |
+| 身份核验与补证 | [节点 13 七段新场景验证](risk_uav/cost_v2/SEPARATION.md) · [评分前方案](risk_uav/cost_v2/SEPARATION_PLAN.md) · [任务分配](risk_uav/cost_v2/separation.py) · [结果汇总](risk_uav/cost_v2/results/separation/) |
 | Mathematics 投稿 | [LaTeX 写作骨架、编译和打包说明](submission/mathematics/README.md) |
 
 UAVDT 与 nuScenes 原始数据、模型权重和缓存通过复现说明中的来源获取。结果目录保存研究产生的逐候选 CSV、汇总表和 ByteTrack 预测。原始数据的使用条件见 [UAVDT](https://sites.google.com/view/grli-uavdt) 和 [nuScenes](https://www.nuscenes.org/terms-of-use)。

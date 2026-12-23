@@ -1,0 +1,15 @@
+pool,method,candidates,issues,wrong,returns,known,unknown,slots,identity_hits,evidence_hits,weighted,any_issue,any_unknown,wrong_known
+wide,low_score,277,0,0,0,158,119,25,0,18,18,0,34,0
+wide,old_issue,277,0,0,0,158,119,25,0,11,11,0,19,0
+wide,strict,277,0,0,0,158,119,25,0,16,16,0,36,0
+wide,greedy,277,0,0,0,158,119,25,0,21,21,0,32,0
+wide,old_joint,277,0,0,0,158,119,25,0,19,19,0,27,0
+wide,equal_joint,277,0,0,0,158,119,25,0,20,20,0,32,0
+wide,joint,277,0,0,0,158,119,25,0,21,21,0,32,0
+narrow,low_score,224,0,0,0,141,83,19,0,15,15,0,29,0
+narrow,old_issue,224,0,0,0,141,83,19,0,8,8,0,13,0
+narrow,strict,224,0,0,0,141,83,19,0,14,14,0,28,0
+narrow,greedy,224,0,0,0,141,83,19,0,14,14,0,23,0
+narrow,old_joint,224,0,0,0,141,83,19,0,15,15,0,19,0
+narrow,equal_joint,224,0,0,0,141,83,19,0,14,14,0,22,0
+narrow,joint,224,0,0,0,141,83,19,0,14,14,0,23,0
