@@ -40,7 +40,7 @@ def resize(z, s, t):
     return jpeg.tobytes(), (w, h, width)
 
 
-def process(base, z, s, weights):
+def process(base, z, s, weights, videos=VIDEOS):
     os.environ.update(
         MKL_THREADING_LAYER="SEQUENTIAL",
         OMP_NUM_THREADS="1",
@@ -58,7 +58,7 @@ def process(base, z, s, weights):
     dest = base / "frames" / s
     dest.mkdir(parents=True, exist_ok=False)
     dims = set()
-    for t in range(1, VIDEOS[s] + 1):
+    for t in range(1, videos[s] + 1):
         data, shape = resize(z, s, t)
         dims.add(shape)
         (dest / f"img{t:06d}.jpg").write_bytes(data)
@@ -67,14 +67,14 @@ def process(base, z, s, weights):
     w, h, width = dims.pop()
     print(s, w, h, width, flush=True)
     out = base / "front"
-    run(base / "frames", weights, out, [s], VIDEOS, {s: width})
+    run(base / "frames", weights, out, [s], videos, {s: width})
     (out / s / "width.txt").write_text(str(width), encoding="ascii")
     (out / s / "size.txt").write_text(f"{w} {h}", encoding="ascii")
     import ultralytics
 
     views = base / "views"
     views.mkdir(exist_ok=True)
-    sequence(base, s, VIDEOS[s], ultralytics.YOLO(str(weights)), views)
+    sequence(base, s, videos[s], ultralytics.YOLO(str(weights)), views)
 
 
 if __name__ == "__main__":

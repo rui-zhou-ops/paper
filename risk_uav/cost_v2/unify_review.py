@@ -12,11 +12,11 @@ def tag():
     return "node18-v1-" + digest(PUBLIC / "trial/lock.json")
 
 
-def payload(base):
+def payload(base, *, trial_reader=read_trial, frozen_reader=frozen, tagger=tag):
     tasks = []
     images = {}
-    table = read_trial(base)["trial"]
-    roster = frozen(base)["roster"].set_index("seq")
+    table = trial_reader(base)["trial"]
+    roster = frozen_reader(base)["roster"].set_index("seq")
     source = {}
     for s in table.seq.unique():
         root = base / "front" / s
@@ -62,7 +62,7 @@ def payload(base):
             )
             prior.append(strip(other, sorted(win), [q.focus]))
         tasks.append(dict(target=target, prior=prior))
-    return dict(tag=tag(), tasks=tasks, images=[z for i, z in images.values()])
+    return dict(tag=tagger(), tasks=tasks, images=[z for i, z in images.values()])
 
 
 def build(base, out):

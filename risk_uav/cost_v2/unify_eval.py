@@ -104,14 +104,16 @@ def coeval(by, ids, gt):
             )
 
 
-def assess(base, t, archive):
-    check(archive)
+def assess(base, t, archive, *, open_checked=None):
+    if open_checked is None:
+        check(archive)
+        open_checked=ZipFile
     ends = {}
     refs = []
     sources = []
     duplicates = []
     frames = []
-    with ZipFile(archive) as z:
+    with open_checked(archive) as z:
         for r in t["roster"].itertuples():
             path = base / "front" / r.seq
             for key in ("sort", "byte", "detections"):
