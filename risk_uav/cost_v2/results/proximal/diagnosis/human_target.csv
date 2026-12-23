@@ -1,0 +1,6 @@
+layer,n,matched,first_vehicle,first_other,first_unknown,all_vehicle,all_other,all_unknown,mixed
+all,16,8,13,1,2,12,2,1,1
+no_box,8,0,5,1,2,4,2,1,1
+matched,8,8,8,0,0,8,0,0,0
+single,8,4,6,0,2,6,0,1,1
+thin,8,0,5,1,2,4,2,1,1

@@ -1,0 +1,9 @@
+arm,kind,groups,n,active_s,exempt,first_other,same,wrong,agree,accepted_unknown
+adaptive,contrast,2,6,50.459,0,0,2,4,6,0
+adaptive,isolated,2,6,32.745,0,0,0,0,0,1
+adaptive,single,2,6,38.613,0,0,0,0,0,3
+adaptive,weak,2,6,46.673,0,0,0,0,0,1
+ordinary,contrast,2,6,31.73,0,0,2,3,5,0
+ordinary,isolated,2,6,19.977,0,0,0,0,0,0
+ordinary,single,2,6,15.912,0,0,0,0,0,1
+ordinary,weak,2,6,18.704,0,1,0,0,0,0

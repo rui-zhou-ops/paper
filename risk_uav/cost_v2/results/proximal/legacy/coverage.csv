@@ -1,0 +1,8 @@
+role,seq,n,original,added_same,added_different,after,unresolved,conflicts,testable,secondary_disagree
+link,total,1498,799,1,42,842,656,24,444,0
+link,uav0000143_02250_v,731,448,1,40,489,242,24,269,0
+link,uav0000309_00000_v,650,282,0,2,284,366,0,160,0
+link,uav0000326_01035_v,117,69,0,0,69,48,0,15,0
+overlap,total,18,2,1,1,4,14,0,0,0
+overlap,uav0000143_02250_v,9,2,0,1,3,6,0,0,0
+overlap,uav0000309_00000_v,9,0,1,0,1,8,0,0,0

@@ -1,0 +1,2 @@
+node,videos,events,fixed_auto,fixed_manual,score_auto,score_correct,score_fail,pooled_max,per_video_max,pooled_net,per_video_net,pooled_max_task_reduction_pct,min_keep,min_confirmed,example_auto_5pct,example_good_5pct,example_gap_5pct,audit_required_confirmed,audit_pool,audit_remaining,audit_checks
+22,3,376,51,325,70,61,9,67,62,16,11,4.923,52,47,68,62,1,80,85,52,33

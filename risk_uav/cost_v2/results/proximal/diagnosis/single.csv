@@ -1,0 +1,10 @@
+layer,rank,edges,events,matched,nearby_conflict,any_aligned,aligned,different,missing,supported
+any,score,151,48,24,0,11,11,12,25,6
+any,margin,151,48,24,0,11,11,12,25,6
+any,hit,151,48,24,0,11,11,12,25,6
+adjacent,score,95,29,23,0,10,10,12,7,3
+adjacent,margin,95,29,23,0,10,10,12,7,3
+adjacent,hit,95,29,23,0,10,10,12,7,3
+missing,score,56,19,1,0,1,1,0,18,3
+missing,margin,56,19,1,0,1,1,0,18,3
+missing,hit,56,19,1,0,1,1,0,18,3

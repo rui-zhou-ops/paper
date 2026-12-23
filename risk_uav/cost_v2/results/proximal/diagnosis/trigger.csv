@@ -1,0 +1,7 @@
+arm,scope,assigned,seen,revisit_s,all_s,with_context_s,without_context_s,auto,full,initial_noncar,final_noncar,revised
+adaptive,all,24,24,9.506,168.49,49.729,118.761,9,20,3,4,1
+adaptive,first,8,8,9.506,69.454,7.076,62.378,1,10,0,1,1
+adaptive,later,16,16,0,99.036,42.653,56.383,8,10,3,3,0
+ordinary,all,24,24,1.744,86.323,0,86.323,0,6,3,3,0
+ordinary,first,8,8,0,24.989,0,24.989,0,0,1,1,0
+ordinary,later,16,16,1.744,61.334,0,61.334,0,6,2,2,0

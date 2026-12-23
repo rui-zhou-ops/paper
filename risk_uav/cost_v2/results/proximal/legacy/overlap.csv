@@ -1,0 +1,11 @@
+group,seq,pairs,same,different,unknown,two_refs,shared_ref,shared_only
+all,total,18,2,0,16,2,5,5
+all,uav0000143_02250_v,9,2,0,7,2,4,4
+all,uav0000309_00000_v,9,0,0,9,0,1,1
+suspect,total,12,2,0,10,0,5,5
+suspect,uav0000143_02250_v,5,2,0,3,0,4,4
+suspect,uav0000309_00000_v,7,0,0,7,0,1,1
+strong,total,0,0,0,0,0,0,0
+batch,total,9,2,0,7,0,5,5
+batch,uav0000143_02250_v,5,2,0,3,0,4,4
+batch,uav0000309_00000_v,4,0,0,4,0,1,1

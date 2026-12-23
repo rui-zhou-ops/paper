@@ -1,0 +1,7 @@
+method,events,proposed,available,same,wrong,returns,unknown,skipped
+score,376,373,122,110,85,0,178,14
+fusion_p,376,373,122,116,81,0,176,17
+unify_p,376,373,122,118,79,0,176,18
+platt_p,376,373,122,118,79,0,176,18
+separate_p,376,373,122,116,78,0,179,15
+calibrated_p,376,373,122,113,81,0,179,16
