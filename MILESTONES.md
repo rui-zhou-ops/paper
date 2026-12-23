@@ -22,6 +22,7 @@
 | 2026-12-22 20:43–20:54 | 首批交接、盲查期望成本与英文方法稿 | [成本分析](risk_uav/cost_v2/AUDIT_COST.md) · [计算器](risk_uav/cost_v2/audit_cost.html) · [方法 PDF](risk_uav/cost_v2/results/audit_draft.pdf) · [工时表](risk_uav/cost_v2/results/timing_template.csv) |
 | 2026-12-22 21:18–21:22 | 第一组独立复核完成，按规则首轮停止 | [核验结果](risk_uav/cost_v2/AUDIT_OBSERVED.md) · [论文更新](risk_uav/cost_v2/results/audit_draft.pdf) · [计算程序](risk_uav/cost_v2/audit_outcome.py) |
 | 2026-12-22 22:03–22:10 | 创新性核查与人工答案对相邻断点的作用 | [文献与实验](risk_uav/cost_v2/FEEDBACK_CHECK.md) · [对照程序](risk_uav/cost_v2/feedback_ablation.py) · [汇总](risk_uav/cost_v2/results/feedback_ablation.csv) |
+| 2026-12-23 11:18–11:27 | 节点 11 · 真实回答没有稳定改善直接邻边预测 | [拟合前方案 33a7bff](https://github.com/rui52866/paper/commit/33a7bff5e39c1824e9f2f0efd1a0aed500e35e50) · [研究结论与复算](risk_uav/cost_v2/NEIGHBOR_VALUE.md) · [程序](risk_uav/cost_v2/neighbor_value.py) · [汇总](risk_uav/cost_v2/results/neighbor_value.csv) · [测试](risk_uav/cost_v2/test_neighbor_value.py) |
 
 ## 从仓库根目录运行
 

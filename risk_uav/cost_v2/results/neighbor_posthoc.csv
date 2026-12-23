@@ -1,0 +1,4 @@
+diagnostic,fits,brier_without,brier_with,brier_gain,gain_min,gain_max,positive
+own_plus_reply,1,0.1794608634,0.1797625944,-0.0003017310959,,,
+nine_prefix_folds,1,0.1786220272,0.1793080754,-0.0006860482316,,,
+delete_prefix_refit,9,,,,-0.0006986763625,-3.482467207e-05,0
