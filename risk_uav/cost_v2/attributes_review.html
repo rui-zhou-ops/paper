@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>节点 16 · 车辆目标核验</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f7;color:#173549;font:16px/1.55 system-ui,'Microsoft YaHei',sans-serif}
+main{margin:auto;max-width:1100px;padding:12px 22px}
+header,nav,.answers,.figures,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{font-size:15px;letter-spacing:.03em;color:#345568}
+h1{font-size:clamp(20px,2.1vw,26px);margin:4px 0}
+p{margin:6px 0}
+b{color:#075c58}small{font-size:14px;color:#466073}
+button{background:white;color:inherit;border:1px solid #b2c2ca;font:inherit;padding:6px 16px;cursor:pointer;border-radius:8px}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,button:not(:disabled):hover{outline:3px solid #1b8b8b;outline-offset:1px}
+button[aria-pressed=true],.primary{background:#096561;color:white;border-color:#096561}
+progress{width:100%;height:8px;accent-color:#14736e}
+#view{background:white;padding:8px 16px;border-radius:12px;border:1px solid #d7e0e6}
+.figures{justify-content:center;align-items:stretch;flex-wrap:nowrap}
+.figures button{padding:3px 3px 0;width:32%;max-width:310px;font-size:13px}
+canvas{display:block;width:100%;border-radius:4px;background:#172937}
+.figures canvas{width:100%;max-height:26vh;object-fit:contain}
+#full{width:auto;height:auto;max-width:100%;max-height:31vh;margin:4px auto;cursor:zoom-in}
+#full.large{max-height:none;cursor:zoom-out}
+.answers{margin:9px auto}
+.answers button{flex:1;padding:10px;font-weight:600;font-size:17px}
+#start,#finish{text-align:center;background:white;padding:32px 14px;margin:10vh auto;border-radius:14px}
+#start button,#finish button{margin:14px auto 0;padding:10px 18px}
+#notice{font-size:14px;color:#9e3c0e}
+[hidden]{display:none!important}
+@media(max-width:600px){main{padding:8px}#view{padding:6px}.answers button{font-size:15px;padding:9px 0}.figures{gap:4px}.figures button{padding:2px}.line{gap:4px}}
+</style>
+</head>
+<body>
+<main>
+<header><strong>节点 16　/　车辆目标核验</strong><b id="page"></b><span id="count"></span></header>
+<progress id="progress" value="0" max="24"></progress>
+<div id="notice" role="status"></div>
+<section id="start">
+<h1 id="intro">黄框跟踪的目标是车辆吗？</h1>
+<p>按同一组画面判断一个目标。小汽车、客车、货车都算，停放的车辆也算。</p>
+<p>若黄框跟踪的是路牌、棚顶、路面等，选“非车辆”。请忽略框旁经过的车。</p>
+<p>目标太小、受遮挡、框在多个物体间跳动或无法确认时，选“无法判断”。</p>
+<p><small>每次选择自动进入下一题。可回看修改。切换窗口自动暂停，完成后下载答卷。</small></p>
+<button class="primary" id="begin" disabled>正在加载本地画面…</button>
+</section>
+<section id="work" hidden>
+<div class="line"><h1>黄框跟踪的目标是车辆吗？</h1><button id="pause">暂停</button></div>
+<div id="view">
+<div id="crops" class="figures"></div>
+<canvas id="full" title="点击放大或还原" aria-label="完整画面"></canvas>
+<div class="line"><small id="caption"></small><small>点上图切换帧，点全景放大或还原</small></div>
+</div>
+<div class="answers" id="choices">
+<button data-value="vehicle">1　车辆</button>
+<button data-value="other">2　非车辆</button>
+<button data-value="uncertain">3　无法判断</button>
+</div>
+<nav><button id="prev">上一题</button><small>停放车辆也算。忽略框旁的车。可按 1、2、3 选择。</small><button id="next">下一题</button></nav>
+</section>
+<section id="finish" hidden>
+<h1>全部核验完成</h1>
+<p>请下载 node16-validity.json，保留在本机下载目录。文件仅含选项、题号、计时和版本标记。</p>
+<button id="back">回看修改</button> <button class="primary" id="save">下载答卷</button>
+</section>
+</main>
+<script>
+"use strict";
+const data=/*PAYLOAD*/null;
+const $=id=>document.getElementById(id);
+if (!data) {
+  $("begin").textContent="此处是模板，请打开已生成的本地复核页";
+} else {
+  const total=data.items.length, pictures=[], buttons=[...$("choices").children];
+  let rows=data.items.map((_,i)=>({item:i+1,answer:null,active:0,wall:0,pauses:0,edits:0}));
+  let i=0, active=null, opened=null, readyAt=0;
+  function warning(){$("notice").textContent="当前浏览器无法保存进度。请在本窗口完成并下载后再关闭。"}
+  try {
+    const old=JSON.parse(localStorage.getItem(data.tag));
+    if(old && old.rows.length===total && old.i>=0 && old.i<=total){
+      rows=old.rows; i=old.i;
+    }
+  } catch(e){warning()}
+  function store(){
+    try{ localStorage.setItem(data.tag, JSON.stringify({i,rows})) }catch(e){warning()}
+  }
+  function status(){
+    const done=rows.filter(r=>r.answer).length;
+    $("page").textContent=i<total?"当前第 "+(i+1)+" / "+total+" 题":"共 "+total+" 题";
+    $("count").textContent="已完成 "+done+" 题";
+    $("progress").value=done;
+  }
+  function panel(id){
+    for(const s of ["start","work","finish"])$(s).hidden=s!==id;
+    status();
+  }
+  function draw(canvas,pic,crop){
+    const [index,frame,x,y,w,h]=pic, img=pictures[index];
+    const scale=crop?Math.min(8,600/Math.max(64,3*Math.max(w,h))):1;
+    const dx=crop?300-(x+w/2)*scale:0, dy=crop?180-(y+h/2)*scale:0;
+    canvas.width=crop?600:img.naturalWidth;
+    canvas.height=crop?360:img.naturalHeight;
+    const c=canvas.getContext("2d");
+    c.drawImage(img,dx,dy,img.naturalWidth*scale,img.naturalHeight*scale);
+    const margin=crop?4:2;
+    for(const [colour,width] of [["#101c24",margin+2],["#ffde30",margin]]){
+      c.strokeStyle=colour; c.lineWidth=width;
+      c.strokeRect(x*scale+dx-margin,y*scale+dy-margin,w*scale+2*margin,h*scale+2*margin);
+    }
+  }
+  function show(j){
+    const pic=data.items[i][j];
+    [...$("crops").children].forEach((b,k)=>b.setAttribute("aria-pressed",String(k===j)));
+    draw($("full"),pic,false);
+    $("caption").textContent="完整画面　·　第 "+pic[1]+" 帧";
+  }
+  function render(){
+    if(i===total){panel("finish"); return}
+    const pics=data.items[i];
+    $("full").classList.remove("large");
+    $("crops").replaceChildren();
+    pics.forEach((p,j)=>{
+      const b=document.createElement("button"), c=document.createElement("canvas");
+      draw(c,p,true); b.append(c,"第 "+p[1]+" 帧");
+      b.onclick=()=>show(j);
+      $("crops").append(b);
+    });
+    show(Math.floor(pics.length/2));
+    buttons.forEach(b=>b.setAttribute("aria-pressed",String(rows[i].answer===b.dataset.value)));
+    $("prev").disabled=i===0;
+    $("next").disabled=!rows[i].answer;
+    if(document.activeElement instanceof HTMLButtonElement)document.activeElement.blur();
+    $("next").textContent=i+1===total?"完成":"下一题";
+    panel("work");
+    window.scrollTo(0,0);
+    active=performance.now();
+    if(opened===null)opened=active;
+    readyAt=active+230;
+  }
+  function record(){
+    if(opened===null)return;
+    const now=performance.now(), r=rows[i];
+    if(active!==null)r.active+=Math.round(now-active);
+    r.wall=Math.max(r.active,r.wall+Math.round(now-opened));
+    active=opened=null;
+  }
+  function move(j){
+    record(); i=j; store(); render();
+  }
+  function answer(value){
+    if(active===null || performance.now()<readyAt)return;
+    const r=rows[i];
+    if(r.answer && value!==r.answer)r.edits++;
+    r.answer=value;
+    move(i+1);
+  }
+  function pause(){
+    if(active===null)return;
+    record(); opened=performance.now(); rows[i].pauses++;
+    $("intro").textContent="计时已暂停";
+    $("begin").textContent="继续核验";
+    panel("start"); store();
+  }
+  $("full").onclick=()=>$("full").classList.toggle("large");
+  $("pause").onclick=pause;
+  $("prev").onclick=()=>move(i-1);
+  $("next").onclick=()=>move(i+1);
+  $("back").onclick=()=>move(total-1);
+  buttons.forEach(b=>b.onclick=()=>answer(b.dataset.value));
+  window.addEventListener("keydown",e=>{
+    if(!e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && /^[123]$/.test(e.key))
+      answer(buttons[Number(e.key)-1].dataset.value);
+  });
+  window.addEventListener("blur",pause);
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});
+  window.addEventListener("pagehide",()=>{pause();record();store()});
+  $("save").onclick=()=>{
+    if(rows.some(r=>!r.answer||!r.active))return;
+    const blob=new Blob([JSON.stringify({tag:data.tag,rows})],{type:"application/json"});
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(blob); a.download="node16-validity.json";
+    document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  };
+  status();
+  Promise.all(data.images.map(src=>{
+    const img=new Image(); pictures.push(img);
+    img.src="data:image/jpeg;base64,"+src;
+    return img.decode();
+  })).then(()=>{
+    $("begin").disabled=false;
+    $("begin").textContent=rows.some(r=>r.answer)?"继续核验":"开始核验";
+    $("begin").onclick=render;
+    if(i===total)render();
+  }).catch(()=>{$("notice").textContent="画面加载失败，请用 Chrome 或 Edge 打开本地文件。"});
+}
+</script>
+</body>
+</html>

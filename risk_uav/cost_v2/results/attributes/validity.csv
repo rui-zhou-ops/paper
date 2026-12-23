@@ -1,0 +1,7 @@
+seq,weak,n,reference_supported,sampled
+M0206,False,45,19,4
+M0206,True,138,27,4
+M0207,False,194,4,4
+M0207,True,128,2,4
+M1006,False,73,43,4
+M1006,True,232,102,4

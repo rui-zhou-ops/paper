@@ -1,0 +1,5 @@
+gate,fixed_auto,manual,pairs,with_candidates,empty,multi,extra_pairs,lost_events,one_check_per_event_s
+all,6,735,2247,722,13,545,1525,0,4151.21875
+conflict,6,735,1853,685,50,485,1168,0,4151.21875
+weak,6,735,647,238,497,147,409,74,4151.21875
+combined,6,735,479,226,509,124,253,74,4151.21875

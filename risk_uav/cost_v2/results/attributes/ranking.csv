@@ -1,0 +1,13 @@
+method,n,same,wrong,unknown,returns,held,gained,lost
+original,728,107,39,582,0,0,0,0
+base16,728,107,41,580,0,0,0,0
+fusion,728,107,41,580,0,0,0,0
+omit_valid,728,107,41,580,0,0,0,0
+omit_type,728,107,41,580,0,0,0,0
+omit_colour,728,107,41,580,0,0,0,0
+omit_pattern,728,107,42,579,0,0,0,0
+omit_shape,728,107,41,580,0,0,0,0
+omit_motion,728,107,41,580,0,0,0,0
+valid_only,728,29,13,199,0,487,1,79
+conflict_only,728,107,38,546,0,37,0,0
+combined,728,29,11,188,0,500,1,79

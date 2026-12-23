@@ -27,18 +27,19 @@ TRAIN = {
 }
 
 
-def patch(im, row):
+def patch(im, row, wide=False):
     import cv2
 
     x, y, w, h = row[2:6]
-    side = max(80, round(4 * max(w, h)))
+    side = max(80, round(4 * max(w, h))) * (2 if wide else 1)
     a, b = round(x + w / 2 - side / 2), round(y + h / 2 - side / 2)
-    scale = 224 / side
+    size = 448 if wide else 224
+    scale = size / side
     target = np.array([x - a, y - b, x + w - a, y + h - b]) * scale
     src = cv2.warpAffine(
         im,
         np.float32([[scale, 0, -a * scale], [0, scale, -b * scale]]),
-        (224, 224),
+        (size, size),
         borderValue=(114, 114, 114),
     )
     return src, target
@@ -89,7 +90,7 @@ def batch(model, jobs, output):
         return
     result = model.predict(
         [v[0] for v in jobs],
-        imgsz=224,
+        imgsz=jobs[0][0].shape[0],
         rect=False,
         conf=0.10,
         iou=0.70,
@@ -105,7 +106,7 @@ def batch(model, jobs, output):
     jobs.clear()
 
 
-def sequence(root, s, n, model, out):
+def sequence(root, s, n, model, out, wide=False):
     import cv2
 
     path = root / "front" / s
@@ -143,7 +144,7 @@ def sequence(root, s, n, model, out):
             camera[t, 2] = float(valid)
         prev = z
         for row in request[t]:
-            jobs.append((*patch(im, row), row, attributes(im, row)))
+            jobs.append((*patch(im, row, wide), row, attributes(im, row)))
             if len(jobs) == 64:
                 batch(model, jobs, output)
     batch(model, jobs, output)
@@ -165,6 +166,11 @@ if __name__ == "__main__":
     for key in ("root", "weights", "out"):
         p.add_argument("--" + key, type=Path, required=True)
     p.add_argument("--sequence", nargs="+")
+    p.add_argument(
+        "--wide",
+        action="store_true",
+        help="Post-hoc double context at unchanged object scale",
+    )
     a = p.parse_args()
     if hashlib.sha256(a.weights.read_bytes()).hexdigest() != WEIGHT:
         raise ValueError("Wrong weights")
@@ -184,4 +190,4 @@ if __name__ == "__main__":
         if s not in choices:
             raise ValueError("Unplanned sequence")
         num, n = next((k, v[s]) for k, v in SOURCES.items() if s in v)
-        sequence(a.root / ("node" + str(num)), s, n, model, a.out)
+        sequence(a.root / ("node" + str(num)), s, n, model, a.out, a.wide)

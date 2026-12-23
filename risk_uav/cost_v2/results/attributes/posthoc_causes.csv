@@ -1,0 +1,10 @@
+ref,state,edges,zero_vote,median_short_side_px,median_weaker_peak
+correct,low_votes,88,72,23.5270655,0
+correct,retained,32,0,23.343671,0.4442190826
+correct,static_only,1,0,24.694926,0.4773590565
+unknown,low_votes,1296,958,16.981873,0.1568574011
+unknown,retained,587,0,13.305655,0.4410642385
+unknown,static_only,28,0,21.0937245,0.3505707383
+wrong,low_votes,194,170,20.613836,0
+wrong,retained,33,0,20.856759,0.4405514896
+wrong,static_only,4,0,23.366638,0.4479341209

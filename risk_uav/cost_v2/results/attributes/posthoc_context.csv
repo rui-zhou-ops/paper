@@ -1,0 +1,13 @@
+audit,weak,wider,edges
+correct,False,False,29
+correct,False,True,3
+correct,True,False,41
+correct,True,True,48
+unknown,False,False,511
+unknown,False,True,76
+unknown,True,False,413
+unknown,True,True,911
+wrong,False,False,30
+wrong,False,True,3
+wrong,True,False,79
+wrong,True,True,119

@@ -1,0 +1,4 @@
+seq,frames,gt_frames,gt_boxes,gt_tracks,edges,both_missing,only_old_missing,only_new_missing,both_clear
+M0206,562,562,5283,19,388,302,19,21,46
+M0207,885,571,1062,3,1090,1059,14,15,2
+M1006,708,708,22991,69,785,157,86,238,304
