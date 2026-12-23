@@ -35,6 +35,7 @@
 | 2026-12-23 14:46–14:59 | 节点 16 续 · 十段道路几何事后试算和 24 题真实核验 | [道路试算方案 93dbdcc](https://github.com/rui52866/paper/commit/93dbdcc6280f2004d5236b8c20bb8df4e46a245a) · [停车与车道约束](risk_uav/cost_v2/ROAD.md) · [道路汇总](risk_uav/cost_v2/results/attributes/road/) · [车辆盲查结果](risk_uav/cost_v2/ATTRIBUTES_OBSERVED.md) · [计时](risk_uav/cost_v2/results/attributes/observed/) |
 | 2026-12-23 15:01–15:21 | 节点 17 · 道路与车辆身份联合复接，两段新序列评分，五对人工计时待回收 | [预设 cbe88cd](https://github.com/rui52866/paper/commit/cbe88cd2b5150391633b99ce2bbe99d78b91320b) · [锁定 e2554fa](https://github.com/rui52866/paper/commit/e2554fac3f206c1f3590e6fa0e77a1430fb5e2fe) · [结果与复算](risk_uav/cost_v2/JOINT.md) · [汇总](risk_uav/cost_v2/results/joint/) · [人工复核](risk_uav/cost_v2/joint_review.py) |
 | 2026-12-23 15:27–15:34 | 节点 17 续 · 10 题真实复核，折叠组全部展开，多用 23.239 秒，14 条可判定关系均一致 | [结果与复算](risk_uav/cost_v2/JOINT_OBSERVED.md) · [计时与质量](risk_uav/cost_v2/results/joint/observed/) · [真实回答回放](risk_uav/cost_v2/joint_observed.py) · [轨迹结构与参考覆盖](risk_uav/cost_v2/joint_postreview.py) |
+| 2026-12-23 15:58–16:19 | 节点 18 · VisDrone 七段外部验证、重复轨迹融合与身份统一，锁定八对共享端点核验 | [预设 90f7443](https://github.com/rui52866/paper/commit/90f74436414b9199638c522fdc4b870771943e1c) · [锁定 ae993fa](https://github.com/rui52866/paper/commit/ae993fa2eb9f783a04cb3a0cf8d64aa01c7b9245) · [报告与复算](risk_uav/cost_v2/UNIFY.md) · [汇总](risk_uav/cost_v2/results/unify/) · [计时设计](risk_uav/cost_v2/unify_trial.py) |
 
 ## 从仓库根目录运行
 

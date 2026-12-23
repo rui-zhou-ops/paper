@@ -1,0 +1,4 @@
+method,events,proposed,available,same,wrong,returns,unknown,skipped
+score,443,440,111,98,69,0,273,11
+fusion_p,443,440,111,106,63,0,271,12
+unify_p,443,440,111,105,62,0,273,12
