@@ -6,7 +6,8 @@
 
 - **当前仓库**　[rui-zhou-ops/paper](https://github.com/rui-zhou-ops/paper) 的 `main` 分支。后续研究、日志和公开结果统一在此更新。
 - **目标**　延续 ICSI 2026 工作中“候选生成、独立复核”的思路，研究无人机视频中如何在限制误接风险的前提下减少车辆轨迹断点的人工处理。目标期刊为 [Mathematics](https://www.mdpi.com/journal/mathematics/special_issues/1D2U7S8T8E)。投稿时复查专刊状态和会议论文正式出版信息，未确认前不填 DOI、卷页或见刊日期。
-- **当前阶段**　节点 25 补充 F 完成[联合误差界与匹配保留问题查新](risk_uav/cost_v2/CAPACITY_HR.md)。两篇受限论文已核对摘要，尚缺全文。仅文献和推导复核，未启动节点 26。
+- **当前阶段**　节点 25 补充 G 完成[指定叶边保留、双目标匹配与上界最优性查新](risk_uav/cost_v2/CAPACITY_LEAF.md)。仅复核文献和数学论证，既有结果不变，节点 26 未启动。
+- **节点 25 补充 F**　完成[联合误差界与匹配保留问题查新](risk_uav/cost_v2/CAPACITY_HR.md)。两篇受限论文已核对摘要，尚缺全文。仅文献和推导复核，未启动节点 26。
 - **节点 25 补充 E**　完成[匹配结构与颜色计数查新](risk_uav/cost_v2/CAPACITY_STRUCTURE.md)，仅查阅文献与已有资料。原判据和实验不变，节点 26 未启动。
 - **节点 25 补充 D**　完成[容量命题 4、5 文献对照](risk_uav/cost_v2/CAPACITY_NOVELTY.md)，核对已有优化模型和条件边界。仅查新，未开展新实验，节点 26 未启动。
 - **节点 25 补充 C**　已完成[跨领域调研与组合方案](risk_uav/cost_v2/TRANSFER25.md)、[33 项文献证据表](risk_uav/cost_v2/TRANSFER25_SOURCES.md)及[数学推导和公开复算](risk_uav/cost_v2/TRANSFER25_THEORY.md)。原 10% 严格风险与减少人工的联合目标尚未达到。所有对照不变，未启动节点 26。
@@ -27,6 +28,12 @@
 4. GitHub 保存源代码、配置和汇总，原始人工记录与含答案的产物单独保管。私有工作目录约定为 `private_review/YYYY-MM-DD/`。新环境若缺少人工记录，先用公开模拟台账回归测试。不要把模拟值补写为人工结果。
 
 ## 分阶段记录
+
+### 25 补充 G · 2026-12-24 17:54–18:09　指定叶边保留与双目标匹配查新
+
+- 以 `9c69d00` 为基准，接续补充 F，完成[指定叶边、双目标匹配和取等条件核查](risk_uav/cost_v2/CAPACITY_LEAF.md)。重点核读 Fukuda 等 2026 年 Mathematical Programming 论文第 4 节，确认可定向到单侧的指定端点保留问题有现成双目标求解方法。区分两侧指定叶边、固定数量、预算流及一般敏感性问题。
+- 复核上界取等的参数范围、修复代价和双倍损失反例。仅对照[原分配](risk_uav/cost_v2/results/capacity/distance/extension.csv)及[图统计](risk_uav/cost_v2/results/capacity/profiles/graphs.csv)。两批原分配均不能说明观察到双倍损失，原 25、23 条仍按预测端解释。未证明全流程人时下降。
+- 复核入口见文献表及原文位置。仅纸面分析，无实验命令，未变更数据、程序、原 10% 判据或失败对照，节点 26 未启动。后续优先独立审查双侧情形能否由更一般的离散凸优化与交换定理推出。两篇 Büsing 与 Comis 论文仍缺全文，不作首创声明。
 
 ### 25 补充 F · 2026-12-24 17:22–17:39　联合误差界与匹配保留问题查新
 
