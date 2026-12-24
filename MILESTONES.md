@@ -72,6 +72,7 @@
 | 2026-12-24 19:30–19:48 | 节点 25 补充 I · [联合改动与修复](risk_uav/cost_v2/JOINT25.md) · [数学证明](risk_uav/cost_v2/JOINT25_THEORY.md) · [复现](risk_uav/cost_v2/JOINT25_REPRO.md) · [结果](risk_uav/cost_v2/results/joint25/) | 保留双重 10% 约束和全部对照。节点 24、25 达最低数量时，理想联合最少改动 26、23 条。固定旧最低价代表集修复需放弃 3、2 个原价位置。两种求解核对 13 段，11 项测试通过。仅事后诊断，历史未达标结论不变，未用新视频，未启动节点 26。 |
 | 2026-12-24 20:10–20:29 | 节点 25 补充 J · [方案](risk_uav/cost_v2/MOTION25_PLAN.md) · [开发实验](risk_uav/cost_v2/MOTION25.md) · [推导与复现](risk_uav/cost_v2/MOTION25_REPRO.md) · [汇总](risk_uav/cost_v2/results/motion25/) | 仅节点 19–22 的 24 段开发数据，23 个新增组合。主方案 12/75，探索性 scene_RT 为 8/101，仍比固定两帧多留 163 项人工。达 265 条的理想最少改动分别为 77、69。原 10% 和全部对照保留，联合目标未过，10 项测试通过。未用新视频或启动节点 26。 |
 | 2026-12-24 20:45–21:03 | 节点 25 补充 K · [约定](risk_uav/cost_v2/SCENE25_PLAN.md) · [场景、端点和校准](risk_uav/cost_v2/SCENE25.md) · [数量分配与证明](risk_uav/cost_v2/SCENE25_THEORY.md) · [复现](risk_uav/cost_v2/SCENE25_REPRO.md) · [汇总](risk_uav/cost_v2/results/scene25/) | 仅原四批开发数据。17 个配置，主方案 45/216，多留 48 项人工。逐段数量固定时最少也有 22 条未通过，允许 21 条。原分数下事后联合容量 202，达 265 条至少理想修正 26 条。原 10% 及全部对照不变，联合目标未过。公开复算及 12 项测试通过，节点 26 未启动。 |
+| 2026-12-24 21:19–21:35 | 节点 25 补充 L · [约定](risk_uav/cost_v2/SELECT25_PLAN.md) · [高分误判与选择后校准](risk_uav/cost_v2/SELECT25.md) · [理论及反例](risk_uav/cost_v2/SELECT25_THEORY.md) · [复现](risk_uav/cost_v2/SELECT25_REPRO.md) · [汇总](risk_uav/cost_v2/results/select25/) | 仅开发四批，16 项消融加两个对照。RS 初选 2/43，RSPG 仅剩 1 条，S 为 5/79。排序与整体位移分开验证，联合容量下界筛查不保证可实现。保留原 10% 及全部对照，无新视频，未启动节点 26。16 项测试及公开复算通过。 |
 
 ## 从仓库根目录运行
 

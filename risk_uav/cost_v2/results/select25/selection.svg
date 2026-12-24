@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 465" width="1080" height="465" role="img">
+<title>选择后校准与自动量下降</title><rect width="1080" height="465" fill="white"/>
+<g font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="32" y="39" fill="#143147" font-size="21" text-anchor="start" font-weight="700">A   同一批初选连接的失败率</text>
+<text x="32" y="69" fill="#596b7a" font-size="15" text-anchor="start" font-weight="400">43 条初选连接保持不变，只比较风险估计</text>
+<text x="35" y="135" fill="#143147" font-size="16" text-anchor="start" font-weight="400">实际</text>
+<rect x="116" y="115" width="62.325581395380006" height="26" fill="#166550" rx="2"/>
+<text x="187.32558139538" y="135" fill="#166550" font-size="16" text-anchor="start" font-weight="700">4.65%</text>
+<text x="35" y="215" fill="#143147" font-size="16" text-anchor="start" font-weight="400">校准前</text>
+<rect x="116" y="195" width="131.284095843154" height="26" fill="#26749a" rx="2"/>
+<text x="256.284095843154" y="215" fill="#26749a" font-size="16" text-anchor="start" font-weight="700">9.80%</text>
+<text x="35" y="295" fill="#143147" font-size="16" text-anchor="start" font-weight="400">校准后</text>
+<rect x="116" y="275" width="312.55239870222" height="26" fill="#b14425" rx="2"/>
+<text x="437.55239870222" y="295" fill="#b14425" font-size="16" text-anchor="start" font-weight="700">23.32%</text>
+<path d="M250 92V329" stroke="#163047" stroke-width="1.6" stroke-dasharray="4 4"/>
+<text x="250" y="353" fill="#143147" font-size="15" text-anchor="middle" font-weight="500">10% 预算</text>
+<rect x="524" y="25" width="1" height="406" fill="#ccd6df" rx="2"/>
+<text x="550" y="39" fill="#143147" font-size="21" text-anchor="start" font-weight="700">B   各批初选和重新放行数量</text>
+<text x="550" y="69" fill="#596b7a" font-size="15" text-anchor="start" font-weight="400">蓝色为初选，红色为校准后重新放行</text>
+<text x="550" y="127" fill="#143147" font-size="16" text-anchor="start" font-weight="400">第 19 批</text>
+<rect x="632" y="107" width="350" height="16" fill="#26749a" rx="2"/>
+<text x="991" y="121" fill="#26749a" font-size="15" text-anchor="start" font-weight="700">35</text>
+<rect x="632" y="130" width="0" height="16" fill="#b14425" rx="2"/>
+<text x="641" y="144" fill="#b14425" font-size="15" text-anchor="start" font-weight="700">0</text>
+<text x="550" y="194" fill="#143147" font-size="16" text-anchor="start" font-weight="400">第 20 批</text>
+<rect x="632" y="174" width="10" height="16" fill="#26749a" rx="2"/>
+<text x="651" y="188" fill="#26749a" font-size="15" text-anchor="start" font-weight="700">1</text>
+<rect x="632" y="197" width="0" height="16" fill="#b14425" rx="2"/>
+<text x="641" y="211" fill="#b14425" font-size="15" text-anchor="start" font-weight="700">0</text>
+<text x="550" y="261" fill="#143147" font-size="16" text-anchor="start" font-weight="400">第 21 批</text>
+<rect x="632" y="241" width="10" height="16" fill="#26749a" rx="2"/>
+<text x="651" y="255" fill="#26749a" font-size="15" text-anchor="start" font-weight="700">1</text>
+<rect x="632" y="264" width="10" height="16" fill="#b14425" rx="2"/>
+<text x="651" y="278" fill="#b14425" font-size="15" text-anchor="start" font-weight="700">1</text>
+<text x="550" y="328" fill="#143147" font-size="16" text-anchor="start" font-weight="400">第 22 批</text>
+<rect x="632" y="308" width="60" height="16" fill="#26749a" rx="2"/>
+<text x="701" y="322" fill="#26749a" font-size="15" text-anchor="start" font-weight="700">6</text>
+<rect x="632" y="331" width="0" height="16" fill="#b14425" rx="2"/>
+<text x="641" y="345" fill="#b14425" font-size="15" text-anchor="start" font-weight="700">0</text>
+<text x="32" y="402" fill="#143147" font-size="16" text-anchor="start" font-weight="600">实际有 2 条未确认，另外 41 条直接支持。</text>
+<text x="550" y="402" fill="#143147" font-size="16" text-anchor="start" font-weight="600">校准后放弃了 2 条未确认和 40 条正确连接。</text>
+<text x="32" y="439" fill="#596b7a" font-size="15" text-anchor="start" font-weight="400">节点 25 补充 L   /   仅开发数据   /   RS 初选与 RSP 重选   /   主方案 RSPG 在本例中保留相同的 1 条</text>
+</g>
+</svg>
