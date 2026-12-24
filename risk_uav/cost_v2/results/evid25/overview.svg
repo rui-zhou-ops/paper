@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 560" role="img" aria-labelledby="title desc">
+<title id="title">节点 25 补充 N 的开发结果与事后上界</title>
+<desc id="desc">主方案前三批数量不足，第四批风险超标。第 19 批即使在宽松条件下选到 116 条，也至少 15 条未通过，只允许 11 条。</desc>
+<rect width="1080" height="560" fill="#f3f7f8"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<text x="32" y="44" font-size="26" font-weight="700" fill="#153447" text-anchor="start">节点 25 补充 N　｜　数量和严格风险要同时过线</text>
+<text x="32" y="76" font-size="17" font-weight="400" fill="#466475" text-anchor="start">仅用原四批开发数据。左侧为封存后核对的结果，右侧为已知答案的数学分析。</text>
+<rect x="24" y="101" width="506" height="431" rx="11" fill="white"/>
+<rect x="550" y="101" width="506" height="431" rx="11" fill="white"/>
+<text x="48" y="140" font-size="21" font-weight="700" fill="#153447" text-anchor="start">主方案 ERW　实际放行</text>
+<text x="48" y="174" font-size="16" font-weight="400" fill="#466475" text-anchor="start">横条为自动量，竖线为该批至少所需数量</text>
+<text x="48" y="212" font-size="15" font-weight="400" fill="#466475" text-anchor="start">批次</text>
+<text x="130" y="212" font-size="15" font-weight="400" fill="#466475" text-anchor="start">自动量 / 数量线</text>
+<text x="490" y="212" font-size="15" font-weight="400" fill="#466475" text-anchor="end">严格风险</text>
+<text x="50" y="255" font-size="18" font-weight="700" fill="#153447" text-anchor="start">19</text>
+<path d="M103 250 L357 250" stroke="#e9eff0" stroke-width="14"/>
+<path d="M103 250 L152.2 250" stroke="#00766d" stroke-width="14"/>
+<path d="M340.79999999999995 237 L340.79999999999995 263" stroke="#153447" stroke-width="3"/>
+<text x="105" y="238" font-size="15" font-weight="600" fill="#153447" text-anchor="start">24 / 116</text>
+<text x="490" y="255" font-size="18" font-weight="700" fill="#00766d" text-anchor="end">8.33%</text>
+<text x="50" y="315" font-size="18" font-weight="700" fill="#153447" text-anchor="start">20</text>
+<path d="M103 310 L357 310" stroke="#e9eff0" stroke-width="14"/>
+<path d="M103 310 L133.75 310" stroke="#00766d" stroke-width="14"/>
+<path d="M176.8 297 L176.8 323" stroke="#153447" stroke-width="3"/>
+<text x="105" y="298" font-size="15" font-weight="600" fill="#153447" text-anchor="start">15 / 36</text>
+<text x="490" y="315" font-size="18" font-weight="700" fill="#00766d" text-anchor="end">0.00%</text>
+<text x="50" y="375" font-size="18" font-weight="700" fill="#153447" text-anchor="start">21</text>
+<path d="M103 370 L357 370" stroke="#e9eff0" stroke-width="14"/>
+<path d="M103 370 L152.2 370" stroke="#00766d" stroke-width="14"/>
+<path d="M234.2 357 L234.2 383" stroke="#153447" stroke-width="3"/>
+<text x="105" y="358" font-size="15" font-weight="600" fill="#153447" text-anchor="start">24 / 64</text>
+<text x="490" y="375" font-size="18" font-weight="700" fill="#00766d" text-anchor="end">4.17%</text>
+<text x="50" y="435" font-size="18" font-weight="700" fill="#153447" text-anchor="start">22</text>
+<path d="M103 430 L357 430" stroke="#e9eff0" stroke-width="14"/>
+<path d="M103 430 L228.04999999999998 430" stroke="#00766d" stroke-width="14"/>
+<path d="M209.6 417 L209.6 443" stroke="#153447" stroke-width="3"/>
+<text x="105" y="418" font-size="15" font-weight="600" fill="#153447" text-anchor="start">61 / 52</text>
+<text x="490" y="435" font-size="18" font-weight="700" fill="#ae4021" text-anchor="end">11.48%</text>
+<text x="48" y="499" font-size="17" font-weight="600" fill="#153447" text-anchor="start">前三批数量不足，第 22 批超过 10%。</text>
+<text x="575" y="140" font-size="21" font-weight="700" fill="#153447" text-anchor="start">第 19 批　事后放宽选边条件</text>
+<text x="575" y="174" font-size="16" font-weight="400" fill="#466475" text-anchor="start">严格未通过数</text>
+<text x="730" y="174" font-size="16" font-weight="600" fill="#ae4021" text-anchor="start">●  最少未通过</text>
+<text x="883" y="174" font-size="16" font-weight="600" fill="#00766d" text-anchor="start">━  允许上限</text>
+<path d="M613 426 L1010 426" stroke="#dde7e9" stroke-width="1"/>
+<text x="599" y="431" font-size="14" font-weight="400" fill="#466475" text-anchor="end">10</text>
+<path d="M613 361 L1010 361" stroke="#dde7e9" stroke-width="1"/>
+<text x="599" y="366" font-size="14" font-weight="400" fill="#466475" text-anchor="end">15</text>
+<path d="M613 296 L1010 296" stroke="#dde7e9" stroke-width="1"/>
+<text x="599" y="301" font-size="14" font-weight="400" fill="#466475" text-anchor="end">20</text>
+<path d="M613 231 L1010 231" stroke="#dde7e9" stroke-width="1"/>
+<text x="599" y="236" font-size="14" font-weight="400" fill="#466475" text-anchor="end">25</text>
+<path d="M781 205 L781 444" stroke="#9eacb3" stroke-width="2"/>
+<text x="788" y="216" font-size="15" font-weight="400" fill="#153447" text-anchor="start">数量线 116</text>
+<circle cx="613" cy="439" r="4.5" fill="#ae4021"/>
+<path d="M602 413 L624 413" stroke="#00766d" stroke-width="4"/>
+<text x="613" y="465" font-size="14" font-weight="400" fill="#466475" text-anchor="middle">110</text>
+<circle cx="641" cy="426" r="4.5" fill="#ae4021"/>
+<path d="M630 413 L652 413" stroke="#00766d" stroke-width="4"/>
+<circle cx="669" cy="413" r="4.5" fill="#ae4021"/>
+<path d="M658 413 L680 413" stroke="#00766d" stroke-width="4"/>
+<text x="669" y="465" font-size="14" font-weight="400" fill="#466475" text-anchor="middle">112</text>
+<circle cx="697" cy="400" r="4.5" fill="#ae4021"/>
+<path d="M686 413 L708 413" stroke="#00766d" stroke-width="4"/>
+<circle cx="725" cy="387" r="4.5" fill="#ae4021"/>
+<path d="M714 413 L736 413" stroke="#00766d" stroke-width="4"/>
+<text x="725" y="465" font-size="14" font-weight="400" fill="#466475" text-anchor="middle">114</text>
+<circle cx="753" cy="374" r="4.5" fill="#ae4021"/>
+<path d="M742 413 L764 413" stroke="#00766d" stroke-width="4"/>
+<circle cx="781" cy="361" r="4.5" fill="#ae4021"/>
+<path d="M770 413 L792 413" stroke="#00766d" stroke-width="4"/>
+<text x="781" y="465" font-size="14" font-weight="400" fill="#466475" text-anchor="middle">116</text>
+<text x="791" y="355" font-size="16" font-weight="700" fill="#ae4021" text-anchor="start">15</text>
+<text x="791" y="407" font-size="16" font-weight="700" fill="#00766d" text-anchor="start">11</text>
+<circle cx="809" cy="348" r="4.5" fill="#ae4021"/>
+<path d="M798 413 L820 413" stroke="#00766d" stroke-width="4"/>
+<circle cx="837" cy="335" r="4.5" fill="#ae4021"/>
+<path d="M826 413 L848 413" stroke="#00766d" stroke-width="4"/>
+<text x="837" y="465" font-size="14" font-weight="400" fill="#466475" text-anchor="middle">118</text>
+<circle cx="865" cy="322" r="4.5" fill="#ae4021"/>
+<path d="M854 413 L876 413" stroke="#00766d" stroke-width="4"/>
+<circle cx="893" cy="309" r="4.5" fill="#ae4021"/>
+<path d="M882 400 L904 400" stroke="#00766d" stroke-width="4"/>
+<text x="893" y="465" font-size="14" font-weight="400" fill="#466475" text-anchor="middle">120</text>
+<circle cx="921" cy="296" r="4.5" fill="#ae4021"/>
+<path d="M910 400 L932 400" stroke="#00766d" stroke-width="4"/>
+<circle cx="949" cy="270" r="4.5" fill="#ae4021"/>
+<path d="M938 400 L960 400" stroke="#00766d" stroke-width="4"/>
+<text x="949" y="465" font-size="14" font-weight="400" fill="#466475" text-anchor="middle">122</text>
+<circle cx="977" cy="257" r="4.5" fill="#ae4021"/>
+<path d="M966 400 L988 400" stroke="#00766d" stroke-width="4"/>
+<circle cx="1005" cy="231" r="4.5" fill="#ae4021"/>
+<path d="M994 400 L1016 400" stroke="#00766d" stroke-width="4"/>
+<text x="1005" y="465" font-size="14" font-weight="400" fill="#466475" text-anchor="middle">124</text>
+<text x="575" y="499" font-size="17" font-weight="600" fill="#153447" text-anchor="start">自动量达到 116 条时，至少超出 4 条。</text>
+</g></svg>

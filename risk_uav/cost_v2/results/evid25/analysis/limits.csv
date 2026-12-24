@@ -1,0 +1,5 @@
+node,target,required_ok,per_video,per_edge,extreme_failed,min_failed_at_target,max_ok,credit_ceiling,joint_upper,deficit
+19,116,105,107,124,25,15,101,101,112,4
+20,36,33,35,41,5,0,38,38,41,0
+21,64,58,60,68,9,1,64,64,68,0
+22,52,47,83,100,15,0,89,90,98,0
