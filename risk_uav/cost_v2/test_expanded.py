@@ -47,6 +47,7 @@ class TestExpanded(unittest.TestCase):
 
     def test_exact_combinatorics(self):
         from expanded_trial import exact
+        from expanded_audit import signed_tail
 
         # Integer identities, not participant data.
         for d in [[0, 0, 0], [0, -2, 1, 1, 2, 3], [9, -2, 4, 7, 6, 1], [3, -3]]:
@@ -55,6 +56,7 @@ class TestExpanded(unittest.TestCase):
                 for sign in product([-1, 1], repeat=len(d))
             )
             self.assertEqual(exact(d), (tail, 2 ** len(d)))
+            self.assertEqual(signed_tail(d), exact(d))
         self.assertEqual(exact(np.ones(48, dtype=int)), (2, 2**48))
         self.assertEqual(exact(np.zeros(48, dtype=int)), (2**48, 2**48))
 
@@ -251,6 +253,109 @@ class TestExpanded(unittest.TestCase):
             ("coverage", report),
         ]:
             self.check(folder, func(Path(BASE)))
+
+    def test_real_time_accounting(self):
+        keys = ["rank", "ending", "check"]
+        totals = read("observed/totals").set_index(keys)
+        t = read("observed/timing")
+        self.assertEqual(len(totals), 8)
+        self.assertTrue(totals.events.eq(12).all())
+        self.assertTrue((t.detail_s <= t.active_s).all())
+        self.assertEqual(t.handled.sum(), 206)
+        self.assertAlmostEqual(t.active_s.sum(), 1627.743)
+        by_arm = t.pivot(index=keys, columns="stage", values="active_s")
+        np.testing.assert_allclose(by_arm.sum(axis=1), totals.total_s)
+        sessions = read("observed/sessions")
+        self.assertEqual(len(sessions), 6)
+        self.assertTrue(sessions.events.eq(16).all())
+        np.testing.assert_allclose(
+            sessions.total_s,
+            sessions[["initial_s", "qa_s", "redo_s", "pending_s"]].sum(axis=1),
+        )
+        np.testing.assert_allclose(
+            sessions.groupby("ending").total_s.sum(),
+            totals.groupby(level="ending").total_s.sum(),
+        )
+        for factor, key, low, high in [
+            ("stopping", "ending", "full", "stop"),
+            ("acceptance", "check", "single", "batch"),
+            ("ranking", "rank", "score", "joint"),
+        ]:
+            r = read("observed/effects").query("factor==@factor").set_index("stage")
+            groups = by_arm.groupby(level=key).sum()
+            diff = (groups.loc[high] - groups.loc[low]) / 48
+            np.testing.assert_allclose(diff, r.loc[diff.index, "delta_s"])
+            self.assertAlmostEqual(diff.sum(), r.at["total", "delta_s"])
+
+    def test_real_inference(self):
+        p = read("observed/effects").query("stage=='total'").set_index("factor")
+        s = read("observed/sensitivity").set_index("factor").loc[p.index]
+        self.assertTrue((s.pairs == 48).all())
+        self.assertTrue((s.paths == 2**48).all())
+        np.testing.assert_array_equal(s["tail"], p["tail"])
+        np.testing.assert_allclose(s["tail"] / s.paths, p.p)
+        np.testing.assert_allclose(s.mean_s, p.delta_s)
+        self.assertTrue(p.loc[["stopping", "acceptance"], "holm"].eq(1).all())
+        self.assertTrue(pd.isna(p.at["ranking", "holm"]))
+
+    def test_final_dispositions(self):
+        d = read("observed/flow").set_index("subset")
+        all_cases = d.loc["all"]
+        for left, right, total in [
+            ("full", "stop", "all"),
+            ("single", "batch", "all"),
+            ("actually_deferred", "stop_without_deferral", "stop"),
+        ]:
+            np.testing.assert_array_equal(d.loc[left] + d.loc[right], d.loc[total])
+        self.assertEqual(all_cases.used, 0)
+        self.assertEqual(d.at["batch", "offered_condition"], 44)
+        self.assertEqual(d.at["batch", "compatible_assigned"], 28)
+        self.assertEqual(
+            all_cases.changed, all_cases.added + all_cases.removed + all_cases.switched
+        )
+        self.assertEqual(all_cases.deferred_chosen, 0)
+        self.assertEqual(all_cases.early, 23)
+        self.assertEqual(all_cases.missed_but_same, all_cases.missed)
+        self.assertEqual(all_cases.missed_deferred, 1)
+        self.assertEqual(all_cases.skip_with_direct, 0)
+        self.assertEqual(all_cases.conflict_with_direct, 0)
+        self.assertEqual(all_cases.flagged, 13)
+        self.assertEqual(
+            all_cases.flagged,
+            all_cases.open + all_cases.missed + all_cases.skip + all_cases.conflict,
+        )
+        self.assertEqual(
+            all_cases.chosen,
+            all_cases.flagged_chosen
+            + all_cases.unknown_unflagged
+            + all_cases.clean_direct,
+        )
+        q = read("observed/quality").query("stage=='final'")
+        self.assertTrue((q.accepted == q.skip + q.direct + q.wrong + q.unknown).all())
+        self.assertEqual(q.candidates.sum(), 248)
+        self.assertEqual(q.identity_agree.sum(), 102)
+        for col, field in [
+            ("accepted", "chosen"),
+            ("unknown", "chosen_unknown"),
+            ("direct", "direct"),
+            ("missed", "missed"),
+            ("still_open", "open"),
+        ]:
+            self.assertEqual(q[col].sum(), all_cases[field])
+        r = read("observed/agreement").set_index(["subset", "rule"])
+        self.assertEqual(
+            r.at[("accepted", "limited"), "false_same"], all_cases.conflict
+        )
+        self.assertEqual(
+            r.at[("deferred", "original"), "same"], all_cases.deferred_same
+        )
+
+    @unittest.skipUnless(BASE and ANSWERS, "complete private exports")
+    def test_real_diagnostics(self):
+        from expanded_audit import audit
+
+        b = Path(BASE)
+        self.check("observed", audit(b, b / "pages", Path(ANSWERS)))
 
     @unittest.skipUnless(BASE and ANSWERS, "complete private exports")
     def test_actual(self):

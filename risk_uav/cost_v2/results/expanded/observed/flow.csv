@@ -1,0 +1,8 @@
+subset,events,deferred,deferred_same,deferred_chosen,early,normal_qa,compatible,offered_condition,compatible_assigned,used,redo,identity_flip,pending,redo_and_pending,open,open_chosen,changed,added,removed,switched,other_candidate,direct_available,missed,missed_without_choice,missed_but_same,missed_deferred,chosen,direct,skip,skip_with_direct,chosen_unknown,conflict,conflict_with_direct,flagged,flagged_chosen,unknown_unflagged,clean_direct
+all,96,36,7,0,23,90,55,44,28,0,6,3,8,4,6,5,4,2,1,1,1,30,2,0,2,1,62,28,3,0,31,2,0,13,12,23,27
+full,48,0,0,0,0,46,30,23,15,0,2,1,3,2,3,2,0,0,0,0,0,14,1,0,1,0,29,13,2,0,14,0,0,6,5,12,12
+stop,48,36,7,0,23,44,25,21,13,0,4,2,5,2,3,3,4,2,1,1,1,16,1,0,1,1,33,15,1,0,17,2,0,7,7,11,15
+actually_deferred,23,36,7,0,23,23,11,10,6,0,0,0,1,0,1,1,0,0,0,0,0,12,1,0,1,1,23,11,1,0,11,1,0,4,4,8,11
+stop_without_deferral,25,0,0,0,0,21,14,11,7,0,4,2,4,2,2,2,4,2,1,1,1,4,0,0,0,0,10,4,0,0,6,1,0,3,3,3,4
+single,48,18,5,0,13,46,27,0,0,0,2,0,3,2,2,1,1,0,0,1,1,13,1,0,1,0,32,12,2,0,18,1,0,6,5,15,12
+batch,48,18,2,0,10,44,28,44,28,0,4,3,5,2,4,4,3,2,1,0,0,17,1,0,1,1,30,16,1,0,13,1,0,7,7,8,15
