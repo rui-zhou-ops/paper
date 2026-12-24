@@ -1,0 +1,13 @@
+node,goal,stage,volume,quota,lower,constructed,at_least,first_best,kept,fail_in_certificate,strict_in_certificate,manual_saved
+24,one,frozen,73,7,26,26,26,73,47,4,69,1
+24,one,eligible,73,7,26,26,26,73,47,4,69,1
+24,five_pct,frozen,101,10,42,42,42,101,59,7,94,29
+24,five_pct,eligible,101,10,41,41,41,101,60,9,92,29
+24,ten_pct,frozen,130,13,60,60,60,130,70,11,119,58
+24,ten_pct,eligible,130,13,59,59,59,130,71,12,118,58
+25,one,frozen,87,8,23,23,23,87,64,6,81,1
+25,one,eligible,87,8,23,23,23,87,64,6,81,1
+25,five_pct,frozen,151,15,54,54,54,151,97,14,137,65
+25,five_pct,eligible,151,15,54,54,54,151,97,14,137,65
+25,ten_pct,frozen,215,21,90,90,90,215,125,20,195,129
+25,ten_pct,eligible,215,21,90,90,90,215,125,19,196,129
