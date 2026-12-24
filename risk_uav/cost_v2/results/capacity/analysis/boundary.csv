@@ -1,0 +1,3 @@
+node,target,capacity,joint_max,min_fail_at_capacity,max_fail_at_capacity,joint_min_manual,high,active,free_k,free_min,min_worst,min_shift
+24,73,14,13,2,3,636,8,3,16,0.1772528698,0.1819512510,0.0819512510
+25,87,19,17,3,3,1354,9,3,22,0.1471622339,0.1492626551,0.0492626551
