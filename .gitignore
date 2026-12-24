@@ -18,6 +18,9 @@ Thumbs.db
 
 # Keep participant records, images and local audit outputs out of Git.
 /private_review/
+node25b-response*.json
+node25b-private*/
+node25b-*.zip
 chain-review*.csv
 chain-followup*.csv
 followup_key.csv
