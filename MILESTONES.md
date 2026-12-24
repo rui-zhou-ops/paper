@@ -62,6 +62,7 @@
 | 2026-12-24 11:42–11:57 | 节点 25 补充 A · [自动复接可行性与数量边界](risk_uav/cost_v2/CAPACITY.md) · [证明](risk_uav/cost_v2/CAPACITY_THEORY.md) · [核算表](risk_uav/cost_v2/results/capacity/analysis/) | 节点 24、25 事后分析。预测容量 14、19，叠加原严格 10% 实测后最多 13、17，少做一项人工需要 73、87。未启用新视频或启动节点 26。 |
 | 2026-12-24 12:19 | 节点 25 补充 B · [独立人工盲审协议](risk_uav/cost_v2/BLIND25.md) · [制包](risk_uav/cost_v2/blind25.py) · [封存摘要](risk_uav/cost_v2/results/blind25/lock.json) · [回收校验](risk_uav/cost_v2/blind25_check.py) | 13 组优先核查和另 23 条待补证连接，合计 36 组、92 条候选、35 条原选连接。使用原 5 段已揭盲材料。正式离线包已核验，待独立真人作答。原严格 10% 和全部对照保留，节点 26 未启动。 |
 | 2026-12-24 15:05–15:06 | 节点 25 补充 B · [多份答卷技术核验](risk_uav/cost_v2/blind25_intake.py) · [原方案](risk_uav/cost_v2/BLIND25.md) | 三份不同导出分别本地封存。每份 36 组、92 条候选、2,165 个应显示帧位通过技术校验，仍为同一组材料。按单人方案先核实来源与偏离，暂未比较。 |
+| 2026-12-24 15:16–15:24 | 节点 25 补充 B · [独立复核及原判断者复判](risk_uav/cost_v2/BLIND25_OBSERVED.md) · [分层表](risk_uav/cost_v2/results/blind25/aggregate.csv) · [配对表](risk_uav/cost_v2/results/blind25/paired.csv) | 两名独立复核员保留原连接 27/35、21/35，共同保留 21 条。原判断者复判 26/35，单列。独立转交并集 23/36 组。保留分歧及回收偏离记录，无裁决。原严格 10% 与全部对照不变，节点 26 未启动。 |
 
 ## 从仓库根目录运行
 

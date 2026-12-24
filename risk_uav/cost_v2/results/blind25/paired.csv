@@ -1,0 +1,5 @@
+subset,both_old,one_old,neither_old,both_same_vehicle,both_different_vehicle,other_identity,same_direct,both_none,both_uncertain,same_target_stop,split,split_one_direct,split_two_direct,split_no_direct,binary_agree,binary_disagree,not_binary
+all,21,6,8,33,2,0,21,6,0,0,9,6,0,3,90,1,1
+priority,3,4,5,10,2,0,3,3,0,0,7,4,0,3,31,1,0
+coverage,18,2,3,23,0,0,18,3,0,0,2,2,0,0,59,0,1
+lacked_strict,21,5,5,29,2,0,21,3,0,0,7,5,0,2,79,0,1
