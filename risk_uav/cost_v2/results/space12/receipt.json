@@ -1,0 +1,18 @@
+{
+  "plan": "5b4a277dfb64f1b1d8a91a32a2e09482e74f253912ad9e576b23c26c02925db7",
+  "replicates": 20000,
+  "seed": 20261225,
+  "sequences": 49,
+  "sites": [
+    "08",
+    "09",
+    "10",
+    "13"
+  ],
+  "source": "53bc143d7fccf151f0352c6a26f5d0203ae10647a70b6b4e186ce984b1daca6b",
+  "tables": {
+    "concentration": "d2cd08e0798563f94a23ecbd83f9bdc619c1f2b7487db5a7d0de43f27e4ab80b",
+    "omit": "ba32d60cc29944d57881027fca1b23220d60964633a8343e87f8348ff0ec0553",
+    "resample": "1409c81fbe6094e557a11cd9d8be4d8bd85023afbe3a7ea355115c3db1caa369"
+  }
+}

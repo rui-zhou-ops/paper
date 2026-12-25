@@ -91,6 +91,7 @@
 | 2026-12-25 16:37–16:40 | 固定机位第九阶段 · [预定方案](risk_uav/cost_v2/SPACE9_PLAN.md) · [方向相关的运动估计](risk_uav/cost_v2/SPACE9.md) · [汇总](risk_uav/cost_v2/results/space9/) | 远端横向绝对误差 7.73 → 6.16 cm，但径向仍约 3.67 m，超 10 m 的 302 次不变。未替代 K。 |
 | 2026-12-25 16:41–16:44 | 固定机位第十阶段 · [预定方案](risk_uav/cost_v2/SPACE10_PLAN.md) · [跨帧车框尺寸与运动特征](risk_uav/cost_v2/SPACE10.md) · [汇总](risk_uav/cost_v2/results/space10/) | W 全参考 2 m 内命中比 K 多 734 次，超 10 m 也多 8 次。远端长段均值改善，短段退步，未替代 K。 |
 | 2026-12-25 16:44–16:46 | 固定机位第十一阶段 · [预定方案](risk_uav/cost_v2/SPACE11_PLAN.md) · [同量提示下的大误差识别](risk_uav/cost_v2/SPACE11.md) · [汇总](risk_uav/cost_v2/results/space11/) | 按序列提示 10% 共 6,999 次，C、E3、按粗距离分别找到 K 超 10 m 的 106、161、147 次，均有漏报。坐标未变。 |
+| 2026-12-25 16:46–16:55 | 固定机位第十二阶段 · [预定方案](risk_uav/cost_v2/SPACE12_PLAN.md) · [开发结果总览与整序列稳定性](risk_uav/cost_v2/SPACE12.md) · [汇总](risk_uav/cost_v2/results/space12/) | 20,000 次按序列成对重抽。去掉 13 后其他路口远端超 10 m 从 R 的 225 变为 K 的 226，固定观测 Y 加运动则从 248 降至 226。 |
 
 ## 从仓库根目录运行
 
