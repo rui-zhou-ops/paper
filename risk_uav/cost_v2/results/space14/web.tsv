@@ -1,0 +1,100 @@
+group	query
+seg	trajectory segmentation monotone criterion greedy algorithm minimum number segments Buchin framework
+seg	piecewise affine identification minimum switching systems bounded error greedy segmentation convex infeasible subsequence algorithms
+max	maximum feasible subsystem irreducible infeasible subsystem cover Chinneck Parker hitting sets consensus maximization vision l infinity outliers
+max	maximum consensus fitting geometric vision infeasible subsystems guaranteed outlier removal L infinity optimization
+lips	Lipschitz isotonic regression uniform approximation bounded second differences L infinity feasibility convex optimization
+lips	Lipschitz selection finiteness principle metric spaces ball intersection trajectory bounded speed Lipschitz approximation uniform
+cn	路侧 单目 相机 车辆 三维定位 道路 坡度 交通 轨迹提取 标定 误差 中国公路学报
+cn	路侧监控视频 车辆轨迹 提取 定位误差 真实道路 非平面 中文 交通运输工程学报
+cam	roadside monocular camera 3D vehicle localization non flat road surface uncertainty ground depth roadside V2X-Seq
+cam	CenterLoc3D roadside ground plane MonoGAE roadside BEVHeight CVPR vehicle localization
+cam2	fixed traffic surveillance camera trajectory extraction road grade non flat road homography vehicle localization high accuracy trajectory reconstruction I-24 3D camera
+cam2	3D vehicle localization on non-planar road surface fixed surveillance camera calibration depth maps trajectory reconstruction
+sm	Optimization viewpoint Kalman smoothing Aravkin robust smoothing pseudo Huber convex heavy tailed
+sm	reconstructing vehicle trajectories traffic video NGSIM smoothing acceleration constraints outliers Montanino Punzo
+anno	roadside dataset DAIR-V2X annotation errors label noise V2X-Seq SPD benchmark misalignment camera lidar
+anno	I-24 motion multi-camera vehicle tracking annotation errors trajectory smoothing identity HOTA
+journal	site:mdpi.com/journal/mathematics aims scope novel theoretical mathematical contributions applied mathematics instructions
+journal	site:mdpi.com/journal/mathematics/special_issues/1D2U7S8T8E
+seg2	Buchin segmenting trajectories a framework and algorithms decreasing longest prefix greedy DOI monotone
+seg2	segmentation timeseries fewest segments bounded error greedy simple functions piecewise linear longest prefix hereditary
+slice	Time Series Cleaning under Speed and Acceleration Constraints minimum distance minimum modification NP Song 2021
+slice	trajectory smoothing set membership state estimation bounded acceleration velocity outliers maximum number measurements
+times	trajectory filtering bounded acceleration L infinity minimum maximum error second order difference constraints approximation time series convex feasibility
+times	trajectory simplification kinematic constraints maximum acceleration speed trajectory repair minimum changes outlier detection 2025 2026
+cn2	车辆轨迹 重构 交通视频 轨迹修正 平滑 加速度 异常值 车辆轨迹重构 中文 交通运输 视频提取
+cn2	车辆轨迹 路侧 交通视频 车辆轨迹提取 车高修正 摄像头 误差 路侧单目 标定 透视变换 期刊
+cn3	路侧单目 车辆 三维目标检测 地面高度 非平坦 中文期刊 道路 误差 site:cn
+cn3	单目 路侧 车辆 距离 视觉定位 逆透视 三维重建 监控视频 交通运输 学报 site:cn
+nopt	minimum switching identification switched linear systems bounded noise segmentation minimum number of switches greedy infeasible sets
+nopt	piecewise segmentation identification minimum number switches bounded error greedy shortest path switched affine systems
+risk	HOTA higher order tracking accuracy localization association Luiten original paper
+risk	conformal prediction uncertainty multi step trajectory simultaneous coverage time series distribution shift data dependence
+cam3	V2X-Seq SPD annotation errors roadside camera misalignment ground truth label noise DAIR vehicle infrastructure spatial temporal calibration detection VPS
+cam3	V2X-Seq SPD tracking 3D trajectory reconstruction label errors DAIR roadside camera lidar ground truth correction
+traffic	NGSIM trajectory reconstruction Montanino Punzo trajectory error acceleration outlier correction 2015 freeway
+traffic	I-24 MOTION vehicle trajectory rectification convex optimization acceleration smoothing trajectory errors
+journal2	site:mdpi.com/2227-7390 traffic vehicle trajectory reconstruction optimization smoothing trajectory tracking cameras position estimation
+journal2	site:mdpi.com/journal/mathematics special issue 1D2U7S8T8E Mathematics application
+i24	"I-24" trajectory rectification post processing GPS acceleration convex optimization I24-MOTION vehicle trajectories QP tracking Wang
+i24	"trajectory" I24 motion vehicle trajectory stitching optimization rectification post-processing L1
+i24data	site:openaccess.thecvf.com "Interstate-24" 3D dataset vehicle tracking
+i24data	site:openaccess.thecvf.com V2X-Seq SPD BEVHeight CVPR Roadside
+huber	V-spline adaptive smoothing acceleration velocity penalty trajectory reconstruction time varying
+huber	robust smoothing state space model outliers pseudo huber acceleration penalty estimation Kalman
+bound	"On the Maximum Feasible Subsystem Problem" hypergraphs infeasible Amaldi mathematical programming Pfetsch branch cut
+bound	"Outlier Removal Using Duality" infeasible L infinity Olsson
+conf	conformal prediction simultaneous coverage multiple timesteps trajectories CopulaCPTS Neurips
+conf	conformal prediction beyond exchangeability Barber distribution drift conformalized quantile regression
+mono	site:openaccess.thecvf.com BEVHeight roadside height ground surface estimated camera depth monocular
+mono	DAIR V2X V2X-Seq SPD roadside 3D detection BEVHeight uncertainty calibration extrinsics 2025 2026 camera ground plane
+timecn	"协同自适应巡航控制环境下车辆轨迹数据重构方法" 作者 DOI
+timecn	"基于CenterNet的路侧单目视角车辆3D形态精确感知" 作者 "路侧感知单元"
+grid	"Convex" "trajectory" "outliers" "acceleration" vehicle trajectory rectification L1 uncertainty trajectory reconstruction error speed
+grid	site:arxiv.org constrained discrete trajectory smoothing speed acceleration constraints minimum number of outliers maximum feasible subset
+other	vehicle trajectory reconstruction from video aerial and roadside homography nonplanar multi sensor vehicle height projection correction calibration uncertainty monocular road map
+other	highD drone trajectory dataset smoothing Kalman rts postprocess traffic trajectory extraction NGSIM Punzo
+li	site:openaccess.thecvf.com multi object tracking noisy annotations labels identity switches evaluation annotations noisy MOT labels
+li	vehicle trajectories annotation errors roadside lidar camera misalignment 3D box label noise correction inconsistent labels V2X roadside
+rm	"RM3DMOT" V2X-Seq tracking DOI motion appearance
+rm	V2X-Seq SPD monocular 3D object tracking roadside vehicle localization uncertainty trajectory Wang
+cal	"Correcting and Quantifying Systematic Errors in 3D Box Annotations" CVPR authors 2026
+cal	"Automatic vehicle trajectory data reconstruction at scale" DOI traffic Wang
+seg3	"Minimum" "segmentation" "outliers" trajectory minimum number outliers segmented fitting segmentation time series outliers dynamic programming
+seg3	optimal segmented regression minimum number of outliers piecewise linear segmentation with outliers bounded error
+cqx	conformalized quantile regression Romano Neurips
+cqx	Trajectory prediction simultaneous conformal prediction multiple timesteps simultaneous coverage trajectories CopulaCPTS
+zh3	"基于CenterNet的路侧单目视角车辆3D形态精确感知" 唐 "中国公路学报"
+zh3	"智能网联环境下路侧感知单元数据质量在线监测框架" 作者 引用 中国公路学报
+noisest	IIS hypergraphs infeasible subsystem covering Parker Ryan hitting sets maximum geometric consensus 2003 Amaldi Greedy infeasible constraints removal maximum feasible subsystem optimization
+noisest	"set-membership" estimation "outliers" minimum inconsistent measurements bounded error state estimation robust maximum consensus
+speed	"speed" "acceleration constraints" time series repair acceleration repair multidimensional trajectories error bound minimum changes solution 2025 2026 arxiv streaming
+speed	trajectory denoising speed acceleration constraints trajectory repair minimum outliers trajectory smoothing worst case approximation position trajectory error bounded acceleration SOCP kinematic
+ot	"outlier-tolerant" segmentation trajectory Buchin outliers criteria stable trajectory "outliers" shortest segmentation
+ot	"outlier" "Segmentation of trajectories" criteria outlier tolerance optimal segmentation error
+rmo	"RM3DMOT" "roadside" V2X Seq 2026 DOI 3706528
+conf2	"CopulaCPTS" multi-step conformal forecasting simultaneous guarantee trajectories conference
+ngo	Montanino Punzo trajectory reconstruction NGSIM multistep DOI original trajectory data reconstruction papers lane traffic
+error	"bounded error" "outliers" robust set-membership estimation interval measurements q relaxed intersection trajectory estimation
+error	robust bounded-error estimation outliers q-relaxed intersection interval Jaulin state estimation
+top	maximum consensus robust estimation support duality exact outlier removal infeasible convex feasibility maximum feasible subsystem bisection violations l infinity Olsson
+cl	Stream data cleaning under speed acceleration constraints trajectory repair minimum modification
+cl	Multivariate time series cleaning speed constraints minimum number changes NP hard trajectory repair l infinity acceleration
+cr	convex optimization distance to intersection of convex sets minimizing maximum distance from point to convex sets generalized Sylvester problem dual Nguyen second order cone programming
+cr	convex optimization conic duality second order cone programming minimum norm approximation Boyd Vandenberghe Slater
+curve	curve simplification minimum number segments with outliers time series spatio temporal constraints approximation outliers segmentation
+curve	minimum number of segments trajectory segmentation with outliers monotone criteria breaks Buchin outliers
+noisy	L infinity fitting vision outlier removal LP type problems Olsson Enqvist Sim Kahl minimum errors outlier removal multiple view geometry
+noisy	convex consensus maximization feasible set cover duality outlier robust fitting constraints minimum outliers mixed integer Helly theorem
+near	"bounded" "acceleration" "time series cleaning" multivariate speed minimum repair distance 2026 trajectories Song
+near	"speed constraints" "trajectory" "minimum" repairs multivariate trajectory cleaning advanced acceleration acceleration bounds L infinity
+china	"路侧" "单目" "车辆定位" 交通监控 车辆定位 误差 摄像机 site:cn 汽车工程学报
+china	基于路侧摄像机的车辆定位方法 单目 车辆三维定位 视角 标定 中国公路学报 路侧 视觉
+math	site:mdpi.com/2227-7390/ "Trajectory Reconstruction" vehicle optimization smoothing traffic trajectory estimation Mathematics
+more14	"outliers" "segmentation" fixed number segments minimum outliers trajectory monotone global budget dynamic programming k links curve simplification with outliers
+more14	polynomial algorithm minimum outliers piecewise linear approximation outliers "outliers" time series fitting k segments robust max error min number of points
+more14	"outliers" "trajectory segmentation" total budget outliers dynamic programming minimum number of segments outliers van Kreveld
+more14	outliers curve simplification vertices outliers dynamic programming minimum k segments Frechet robust with shortcuts outliers
+more14	minimize uncovered points with k intervals dynamic programming prefix maximum coverage skip outliers fixed length interval real line
+more14	segmentation time series outliers minimum correction budget maximum norm piecewise constant segmentation dynamic programming outliers maximum inliers changepoint
