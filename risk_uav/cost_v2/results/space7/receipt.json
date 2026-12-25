@@ -1,0 +1,11 @@
+{
+  "cases": 33,
+  "chain": "932c89a406e0e7fb916a742be327822f27edb433a329d242f64a4221c71a1590",
+  "lp_failures": 0,
+  "mip_failures": 0,
+  "tables": {
+    "certificates": "436a21a8d70f0b164f725c998a68d65af788d6f349cc73e101e3bdd4f9654201",
+    "motion": "91720e5256cced9082aee2a2dae64624cbefe554d068d1232c0b10bdf44d8278",
+    "witness": "d9c499dd92ebc7a027eb18488c586d72de90e69c404964428cf0cef5fac2bae7"
+  }
+}

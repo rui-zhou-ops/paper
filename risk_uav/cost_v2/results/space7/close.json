@@ -1,0 +1,13 @@
+{
+  "audit": [
+    {
+      "budget": 7,
+      "checked": 20,
+      "min_subsequence_lower": 9.949906336247864,
+      "threshold": 10,
+      "unresolved": 18
+    }
+  ],
+  "closed": "a8a5fba4b94bae448e87f49fb96d987e372d6e735d65cbfd6bcec4b91ec24d15",
+  "extra": "240d7cbb123da7c3226ca8e06a64b73e4388c2a10bf64bede175e79030f5d59b"
+}

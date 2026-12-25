@@ -1,0 +1,22 @@
+{
+  "audit": [
+    {
+      "budget": 6,
+      "possible": 0,
+      "tried": 0
+    },
+    {
+      "budget": 7,
+      "feasible": {
+        "facets": 64,
+        "kept_error": 9.999990000000006,
+        "over": 7,
+        "ratio": 0.9999990000001657
+      },
+      "possible": 20,
+      "tried": 2
+    }
+  ],
+  "close": "36ce86dd5eee2207a29d75623c9092260492f5944ee14ea840ac9e1cc1d29882",
+  "final": "7a7a49f3c1045feea052873b0f9164ab758d66f09f8465395bb95afaea4fda42"
+}
