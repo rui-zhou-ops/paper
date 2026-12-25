@@ -1,0 +1,59 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>定位误差 · 四路口开发评估</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f7;color:#142b40;font:15px/1.55 'Segoe UI','Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}
+main{margin:auto;max-width:1360px;padding:22px 28px}header,.row,.toggle{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}h1{margin:3px 0;font-weight:660;font-size:27px}h2{font-weight:640;font-size:18px;margin:0}.k{font-size:13px;color:#38736d;letter-spacing:1.4px;font-weight:650}.sub,small{color:#5a7083;font-size:13px}.row{margin-bottom:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.panel{padding:16px 20px;background:white;border:1px solid #dae4e7;border-radius:12px;min-width:0}
+.stats{margin-top:15px;display:grid;grid-template-columns:repeat(4,1fr);background:#102d42;border-radius:12px;color:white;padding:15px 8px}
+.stats>div{padding-left:20px;border-right:1px solid #496171}.stats>div:last-child{border:0}.stats small{color:#c4d3de}.stats b{display:block;font-size:27px;font-weight:550;letter-spacing:.5px;line-height:1.5}.stats em{color:#7be5ce;font-style:normal}
+button,select{border:1px solid #cfdbdf;border-radius:6px;color:#284357;background:white;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}button.sel,button:hover{background:#0b7267;border-color:#0b7267;color:white}.legend{display:flex;gap:13px;color:#5a7083;font-size:13px}.legend span:before{content:"";display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;background:#9cadc9}.legend span:last-child:before{background:#13877d}
+.pair{display:grid;grid-template-columns:72px 1fr 65px;align-items:center;gap:10px;margin:11px 0;font-size:14px}.track{background:#f1f4f7;border-radius:3px}.bar{background:#9cadc9;height:12px;margin:0 0 4px;border-radius:2px;position:relative}.bar:last-child{background:#13877d;margin:0}.bar label{font-size:12px;position:absolute;left:calc(100% + 6px);top:-4px;font-weight:600;color:#344d64}.gain{text-align:right;color:#0b7267;font-weight:600}.muted{color:#5a7083;font-size:13px;line-height:1.6;margin:7px 0 0}
+#map{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;margin-top:9px}#map button{height:30px;border:0;padding:0;border-radius:3px;font-size:13px}#map button:hover,#map button:focus{outline:2px solid #143048}.hint{margin-top:7px;font-size:13px;min-height:22px;color:#39566c}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:14px}td,th{padding:6px 3px;border-bottom:1px solid #ecf0f3}td:first-child,th:first-child{text-align:left}th{font-size:13px;font-weight:500;color:#627482}
+.warning{color:#9d481a;font-weight:600}.ok{color:#0b786a;font-weight:600}.foot{font-size:13px;color:#5a7083;margin-top:11px}#detail{margin-top:14px}.scroller{overflow:auto}.scroller table{min-width:660px}
+@media(max-width:850px){main{padding:12px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr;row-gap:10px}.stats b{font-size:20px}.stats>div{border:0;padding-left:10px}h1{font-size:23px}.panel{padding:14px}.pair{grid-template-columns:63px 1fr 54px;gap:5px;font-size:13px}.toggle{gap:4px}#map button{font-size:11px}}
+</style></head><body><main>
+<header><div><div class="k">北京亦庄　 /　 V2X-SEQ SPD　 /　 空间定位 01</div><h1>不同路口的车辆定位误差</h1><div class="sub">四轮各留出一个开发路口 · 49 段 · 7,480 帧 · 58,946 次配对　｜　独立路口 06 和 16 未启用</div></div>
+<div><div class="toggle" id="metric"><button class="sel" value="mean">平均误差</button><button value="p90">P90</button><button value="median">中位数</button><button value="rmse">均方根</button></div><div class="legend" style="margin-top:8px"><span>固定 0.80 米</span><span>自适应校正</span></div></div></header>
+<div class="stats" id="stats"></div>
+<div class="grid"><section class="panel"><div class="row"><h2>各路口 · 米</h2><small>与固定高度对照相比</small></div><div id="sites"></div><div class="muted">每个路口都只用其余三个路口拟合。49 段中 46 段均值改善，3 段变差。最大单次误差从 62.41 增至 72.57 米。</div></section>
+<section class="panel"><div class="row"><h2>按前向距离分组 · 米</h2><small>合并配对观测</small></div><div id="bands"></div><div class="muted">分组用参考距离，模型输入不含参考距离。120 米以外的定位误差仍然较大。</div></section>
+<section class="panel"><div class="row"><h2>画面中的平均误差 · 米</h2><div><select id="site" aria-label="路口"></select> <select id="method" aria-label="方法"><option value="new">校正后</option><option value="baseline">校正前</option></select></div></div>
+<small>原画面 8 列 × 6 行　·　冷色误差小，暖色误差大，空白为无配对</small>
+<div id="map"></div><div class="hint" id="hint">选择网格查看配对数量和变化</div>
+<div class="muted">每格 240 × 180 原图像素。按跟踪框中心分格，少于 30 次配对以 * 提醒。</div></section>
+<section class="panel"><div class="row"><h2>误差半径能覆盖多少观测？</h2><small>目标 90%</small></div>
+<table><thead><tr><th>开发路口</th><th>配对率</th><th>平均半径</th><th>实际覆盖率</th></tr></thead><tbody id="risk"></tbody></table>
+<div class="muted">覆盖率按配对观测计算。预测半径可用于排序，尚无 90% 可靠覆盖保证。该指标与车辆身份复接的 10% 严格门槛分开评价。</div></section></div>
+<section class="panel" id="detail"><div class="row"><h2>分组核对</h2><!--TRACK_LINK--><select id="group" aria-label="分组"><option value="range5">前向距离</option><option value="kind">参考车型</option><option value="occ">遮挡代码</option><option value="trunc">截断代码</option><option value="seq">逐段查看</option></select></div>
+<div class="scroller"><table><thead><tr><th>组别</th><th>配对 / 参考</th><th>均值改善前后 (m)</th><th>P90 前后 (m)</th><th>配对且 ≤ 2 m / 全参考</th><th>校正后 &gt; 10 m</th></tr></thead><tbody id="details"></tbody></table></div>
+</section>
+<section class="panel" style="margin-top:14px"><div class="row"><h2>远处为什么难定位？</h2><small>配对观测 · 事后几何诊断</small></div>
+<div class="scroller"><table><thead><tr><th>前向距离</th><th>向下 1 像素</th><th>向右 1 像素</th><th>高度偏差 10 厘米</th><th>满足地面核查条件 / 配对</th><th>只调高度仍超 10 米</th></tr></thead><tbody id="geometry"></tbody></table></div>
+<div class="muted">第 2–4 列为水平位置变化量的中位数，按原图计算。地面核查只用每段首帧点云，远处支持不足，无法判定坡度贡献。末列假设逐次已知参考位置，在 0–2.2 米内取最优有效高度，给出这一类方法仍然无法消除的超限次数。</div></section>
+<div class="foot">配对以图像 IoU ≥ 0.50 一对一确定。误差为估计位置与官方三维框中心之间的水平距离。连续帧存在相关性，结果仅用于开发。数据来源　V2X-Seq（CVPR 2023）。</div>
+</main><script>
+const D=/*DATA*/null,$=s=>document.getElementById(s),f=v=>(+v).toFixed(2),pct=v=>(+v*100).toFixed(1)+'%',names=['08','09','10','13'];
+function rows(group){return D.metrics.filter(r=>r.group===group&&r.method==='B').map(b=>[b,D.metrics.find(h=>h.group===group&&h.level===b.level&&h.method==='H')])}
+function bars(k,g,el){let a=rows(g),max=Math.max(...a.flatMap(([b,h])=>[+b[k],+h[k]]));
+$(el).innerHTML=a.map(([b,h])=>'<div class="pair"><span>'+(g==='site'?'亦庄 '+b.level:b.level+' m')+'</span><div class="track">'+[b,h].map(t=>'<div class="bar" style="width:'+81*t[k]/max+'%"><label>'+f(t[k])+'</label></div>').join('')+'</div><span class="gain">'+(+h[k]<=+b[k]?'↓':'↑')+pct(Math.abs(1-h[k]/b[k]))+'</span></div>').join('')}
+function draw(k){
+let [b,h]=['B','H'].map(m=>D.equal_weight.find(v=>v.unit==='site'&&v.method===m));
+let [a,z]=rows('all')[0];
+$('stats').innerHTML=[['路口等权 · 米',f(b[k])+' → <em>'+f(h[k])+'</em>'],['相对下降','<em>'+pct(1-h[k]/b[k])+'</em>'],['全参考配对且误差 ≤ 2 米',pct(a.total_hit)+' → '+pct(z.total_hit)],['配对中误差超过 10 米',a.over10+' → '+z.over10]].map(([l,s])=>'<div><small>'+l+'</small><b>'+s+'</b></div>').join('');
+bars(k,'site','sites');bars(k,'range5','bands');
+}
+for(let b of $('metric').children)b.onclick=()=>{for(let e of $('metric').children)e.classList.toggle('sel',e===b);draw(b.value)};
+for(let site of names)$('site').add(new Option('亦庄 '+site,site));$('site').value='10';
+function map(){let z=D.grid.filter(v=>v.site===$('site').value),mode=$('method').value;$('map').innerHTML='';
+for(let i=0;i<48;i++){let v=z.find(t=>+t.col+8*t.row===i),b=document.createElement('button');$('map').appendChild(b);b.style.background='#edf1f4';if(!v){b.disabled=true;continue}
+let p=+v[mode];b.style.background=p<1?'#c9efe8':p<2?'#8bd6c7':p<3?'#fae0a1':p<5?'#fbb076':p<10?'#dc6941':'#983829';b.style.color=p>=5?'white':'#1a3544';b.textContent=p.toFixed(1)+(+v.n<30?'*':'');
+b.onclick=b.onmouseenter=b.onfocus=()=>{$('hint').textContent='第 '+(+v.row+1)+' 行 · 第 '+(+v.col+1)+' 列　'+v.n+' 次配对　'+f(v.baseline)+' → '+f(v.new)+' 米'}
+} $('hint').textContent='选择网格查看配对数量和变化'}
+$('method').onchange=$('site').onchange=map;
+$('risk').innerHTML=rows('site').concat(rows('all')).map(([b])=>{let a=D.radii.find(z=>z.group===b.group&&z.level===b.level);return '<tr><td>'+(b.level==='all'?'全部配对':'亦庄 '+b.level)+'</td><td>'+pct(b.n/b.ref)+'</td><td>'+f(a.radius_mean)+' m</td><td class="'+(a.coverage90>=.9?'ok':'warning')+'">'+pct(a.coverage90)+'</td></tr>'}).join('');
+function detail(){$('details').innerHTML=rows($('group').value).map(([b,h])=>'<tr><td>'+b.level+'</td><td>'+b.n+' / '+b.ref+'</td><td class="'+(+h.mean>+b.mean?'warning':'ok')+'">'+f(b.mean)+' → '+f(h.mean)+'</td><td>'+f(b.p90)+' → '+f(h.p90)+'</td><td>'+pct(b.total_hit)+' → '+pct(h.total_hit)+'</td><td>'+h.over10+'</td></tr>').join('')}
+$('geometry').innerHTML=D.geometry.map(v=>{let r=D.surface_check.find(t=>t.site==='all'&&t.band===v.band);
+return '<tr><td>'+v.band+' m</td><td>'+(+v.perpx).toFixed(3)+' m</td><td>'+(+v.sidepx).toFixed(3)+' m</td><td>'+f(v.height_slopes/10)+' m</td><td>'+r.supported+' / '+r.n+'</td><td>'+v.min_over10+'</td></tr>'}).join('');
+$('group').onchange=detail;draw('mean');detail();map()
+</script></body></html>

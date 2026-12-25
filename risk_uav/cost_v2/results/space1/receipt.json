@@ -1,0 +1,77 @@
+{
+  "design": "20064b1b1c517797bde1676a699484684199bbd531768e3c1bb9829ac7824add",
+  "development": {
+    "features": [
+      "dist",
+      "sens",
+      "perpx",
+      "sidepx",
+      "bearing",
+      "ph",
+      "pw",
+      "h",
+      "w",
+      "aspect",
+      "margin",
+      "edge",
+      "overlap"
+    ],
+    "folds": {
+      "08": {
+        "constant": -0.12906551526773738,
+        "inner_n": 52665,
+        "ntest": 6281,
+        "ntrain": 52665,
+        "training": [
+          "09",
+          "10",
+          "13"
+        ]
+      },
+      "09": {
+        "constant": -0.15649246181076037,
+        "inner_n": 36130,
+        "ntest": 22816,
+        "ntrain": 36130,
+        "training": [
+          "08",
+          "10",
+          "13"
+        ]
+      },
+      "10": {
+        "constant": -0.11717712749059946,
+        "inner_n": 37772,
+        "ntest": 21174,
+        "ntrain": 37772,
+        "training": [
+          "08",
+          "09",
+          "13"
+        ]
+      },
+      "13": {
+        "constant": -0.13110084547424103,
+        "inner_n": 50271,
+        "ntest": 8675,
+        "ntrain": 50271,
+        "training": [
+          "08",
+          "09",
+          "10"
+        ]
+      }
+    },
+    "sklearn": "1.6.1"
+  },
+  "diag": 58946,
+  "front": "631d957841e08479b8faa6c43b7dbc13f39da6d05986d1d2c0476cfdba1066cb",
+  "front_model": "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5",
+  "issues": {},
+  "labels_cal": "bf16d41bf90bd8d7f6d58d683094f489c476aa71a1e9dddc6cdbebb7d0b3a870",
+  "paired": 58946,
+  "partition": "ef3de3cfefc550bf99e2d95e1b2632ef480558aa9cba88cf9773ea77f31ed110",
+  "planes": "bf2d6be7bc014a4dd6ea2eb8e2d3bccb7bcd340b38698c21a703e1d14d180c7f",
+  "split": "aa4463de9bf4515a2209be25fa986bdff5e18a9e6d2afde27b8abda511a157a1",
+  "valid": 58946
+}

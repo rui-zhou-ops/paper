@@ -1,0 +1,77 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>亦庄 · 逐车定位核查</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f7;color:#152e43;font:15px/1.58 'Segoe UI','Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}main{margin:auto;padding:24px;max-width:1380px}h1{font-size:26px;margin:4px 0}h2{font-size:17px;margin:0}small,.note{font-size:13px;color:#526c80}a{color:#007167;text-decoration:none}.eyebrow{color:#11796f;font-weight:650;font-size:13px;letter-spacing:1.5px}.row,nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+nav{margin:18px 0 12px;justify-content:flex-start}button,select{border:1px solid #c4d5df;padding:8px 11px;border-radius:7px;color:#153548;background:white;cursor:pointer;font:inherit;font-size:14px}button:hover{background:#007a6e;color:white}.card{background:white;border:1px solid #d5e2e7;border-radius:12px;padding:15px 18px;min-width:0}.summary{display:grid;grid-template-columns:repeat(4,1fr);border-radius:12px;background:#102d42;color:white;padding:15px;gap:12px}.summary div{padding-left:10px;border-left:1px solid #486272}.summary div:first-child{border:0}.summary b{display:block;font-size:23px;font-weight:600}.summary small{color:#bcd2df}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:#4d6175}.legend span:before{content:'';background:var(--c);border-radius:4px;width:18px;height:4px;display:inline-block;margin:0 5px 3px 0}.panels{display:grid;grid-template-columns:1.1fr 1fr;gap:12px;margin:14px 0}.stack{display:grid;gap:12px;min-width:0}
+svg{display:block;width:100%;overflow:visible}#error{cursor:crosshair}#points{margin-top:8px}#range{width:100%;accent-color:#04796f;cursor:pointer}#stamp{font-size:18px;font-weight:600}.review{margin-top:12px;padding:9px 14px;background:#f1f6f7;border-radius:8px;font-size:14px}footer{font-size:13px;margin-top:12px;color:#516e83}strong{color:#006e66}.active{color:#a44320}
+@media(max-width:860px){.panels{grid-template-columns:1fr}.summary{grid-template-columns:1fr 1fr}.summary b{font-size:18px}main{padding:12px}nav{gap:6px}.card{padding:12px}}
+</style><main>
+<div class="row"><div class="eyebrow">北京亦庄　 /　 开发集　 /　 逐车核查</div><a href="index.html">返回四路口总览 ↗</a></div>
+<div class="row"><h1>同一辆车的定位偏差如何变化？</h1><div class="legend"><span style="--c:#182f49">官方三维中心</span><span style="--c:#d5712c">原固定高度</span><span style="--c:#008578">自适应校正</span></div></div>
+<div class="note">共 1,179 条序列内参考轨迹，816 条至少配对一次。用参考编号查阅，预测遇到漏配、跳帧、区段或跟踪编号变化时断开。</div>
+<nav><select aria-label="路口" id="site"></select><select aria-label="序列" id="seq"></select><select aria-label="车辆" id="vehicle"></select><button id="travel">首尾位移最长</button><button id="longest">配对最多</button><button id="bad">校正后最大误差</button><button id="worse">均值退步最多</button><button id="miss">从未配对</button></nav>
+<div class="summary" id="summary"></div>
+<div class="panels">
+<section class="card"><div class="row"><h2>俯视轨迹 · 米</h2><small>等比例　右为世界 X 正向　上为 Y 正向</small></div>
+<svg id="points" viewBox="0 0 610 430"></svg><div class="note">以该车首个参考位置为原点。圆点指示所选帧，细线连接预测与参考。无配对时仅显示参考。</div></section>
+<div class="stack"><section class="card"><div class="row"><h2>水平误差 · 米</h2><small>点按曲线可定位到对应帧</small></div><svg id="error" viewBox="0 0 530 212"></svg>
+<div class="note">虚线为 2 米。横轴为原始帧号，缺失处不插值。</div></section>
+<section class="card"><div class="row"><span id="stamp"></span><div><button id="prev">← 上一帧</button> <button id="next">下一帧 →</button></div></div><input type="range" id="range" min="0" value="0" aria-label="参考帧"><div class="note" id="loc"></div><div class="review" id="detail"></div></section></div></div>
+<footer>四轮各留出一个开发路口。快捷例子依开发结果选取。首尾位移取至少配对 10 次的轨迹中首末配对时的参考位置直距。误差半径只供诊断，全体配对实际覆盖率 84.40%。本地文件包含逐车参考，请勿公开上传。</footer>
+</main><script>
+const all=/*TRACKS*/null,$=x=>document.getElementById(x),colors=['#182f49','#d5712c','#008578'],fmt=x=>x==null?'—':x.toFixed(2);
+for(const t of all){
+ const v=t[4].filter(p=>p[4]!=null);t.n=v.length;
+ t.avg=k=>v.length?v.reduce((s,p)=>s+p[k],0)/v.length:null;
+ t.change=v.length?t.avg(11)-t.avg(10):-Infinity;
+ t.max=Math.max(...v.map(p=>p[11]));
+ t.travel=v.length>=10?Math.hypot(v.at(-1)[1]-v[0][1],v.at(-1)[2]-v[0][2]):-Infinity;
+}
+let track,P,i=0;
+function options(el,pairs){el.replaceChildren(...pairs.map(([k,v])=>new Option(v,k)))}
+function sites(s){options($('seq'),Array.from(new Set(all.filter(t=>t[0]===s).map(t=>t[1]))).sort().map(n=>[n,'序列 '+n]))}
+function seq(n){options($('vehicle'),all.filter(x=>x[1]===n).sort((a,b)=>b.n-a.n).map(t=>[t[2],'#'+t[2]+' · '+t[3]+' · '+t.n+'/'+t[4].length]))}
+function change(id){track=all.find(t=>t[1]===$('seq').value&&t[2]==id);P=track[4];i=track.n?P.findIndex(p=>p[11]===track.max):0;$('range').max=P.length-1;
+$('summary').innerHTML=[['配对数 / 参考时刻',track.n+' / '+P.length],['平均误差 · 米',fmt(track.avg(10))+' → '+fmt(track.avg(11))],['校正后最大误差 · 米',track.n?fmt(track.max):'—'],['预测编号数 · 分区段',new Set(P.filter(p=>p[4]!=null).map(p=>p[4]+'_'+p[5])).size]].map(([a,b])=>'<div><small>'+a+'</small><b>'+b+'</b></div>').join('');draw()}
+function choose(t){$('site').value=t[0];sites(t[0]);$('seq').value=t[1];seq(t[1]);$('vehicle').value=t[2];change(t[2])}
+function peak(k){return all.reduce((a,b)=>a[k]>=b[k]?a:b)}
+options($('site'),['08','09','10','13'].map(v=>[v,'亦庄 '+v]));
+$('site').onchange=()=>{sites($('site').value);$('seq').onchange()};$('seq').onchange=()=>{seq($('seq').value);change($('vehicle').value)};$('vehicle').onchange=()=>change($('vehicle').value);
+$('longest').onclick=()=>choose(peak('n'));$('bad').onclick=()=>choose(peak('max'));$('worse').onclick=()=>choose(peak('change'));$('miss').onclick=()=>choose(all.filter(t=>!t.n).sort((a,b)=>b[4].length-a[4].length)[0]);
+const line=(x,y,X,Y,c='#e0e8ed',w=1,d='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>';
+const text=(x,y,s,align='middle')=>'<text x="'+x+'" y="'+y+'" font-size="12" text-anchor="'+align+'" fill="#526c80">'+s+'</text>';
+const dot=(x,y,c,r)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="white" stroke-width="'+(r>3?1.5:0)+'"/>';
+function trace(x,y,c,ref=false){
+ let s='',last=null;
+ for(let p of P){if(y(p)==null){last=null;continue}
+ if(last&&p[0]===last[0]+1&&(ref||(last[4]===p[4]&&last[5]===p[5])))s+=line(x(last),y(last),x(p),y(p),c,2.1);
+ s+=dot(x(p),y(p),c,1.35);last=p}
+ return s}
+function tick(d){const b=10**Math.floor(Math.log10(d));return b*[1,2,5,10].find(x=>x*b>=d)}
+function draw(){
+ const p=P[i],start=P[0],end=P[P.length-1];$('range').value=i;
+ let X=[],Y=[];for(let a of P)for(let j of [1,6,8])if(a[j]!=null){X.push(a[j]-start[1]);Y.push(a[j+1]-start[2])}
+ let x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y),cx=(x0+x1)/2,cy=(y0+y1)/2,sc=Math.min(500/Math.max(5,x1-x0),340/Math.max(5,y1-y0)),x=v=>322+(v-cx)*sc,y=v=>196-(v-cy)*sc;
+ let s='',step=tick(66/sc);
+ for(let k=Math.ceil((cx-266/sc)/step)*step;x(k)<590;k+=step)s+=line(x(k),10,x(k),385)+text(x(k),407,+k.toFixed(1));
+ for(let k=Math.ceil((cy-187/sc)/step)*step;y(k)>7;k+=step)s+=line(55,y(k),590,y(k))+text(47,y(k)+4,+k.toFixed(1),'end');
+ let marks='';
+ for(let [idx,j] of [1,6,8].entries()){
+ const u=a=>a[j]==null?null:x(a[j]-start[1]),v=a=>a[j+1]==null?null:y(a[j+1]-start[2]);s+=trace(u,v,colors[idx],!idx);
+ if(u(p)!=null){if(idx)marks+=line(x(p[1]-start[1]),y(p[2]-start[2]),u(p),v(p),colors[idx],1.5,'5 3');marks+=dot(u(p),v(p),colors[idx],5.7)}}
+ $('points').innerHTML=s+marks;
+ let span=end[0]-start[0],bound=Math.max(2.5,...P.map(a=>Math.max(a[10],a[11])))*1.1,u=a=>span?42+462*(a[0]-start[0])/span:273,v=b=>180-159*b/bound;
+ s='';for(let k=0;k<=bound;k+=tick(bound/4))s+=line(42,v(k),504,v(k))+text(35,v(k)+4,+k.toFixed(1),'end');
+ s+=line(42,v(2),504,v(2),'#8799a7',1.4,'5 3')+line(u(p),13,u(p),182,'#72869c',1.2);
+ for(let j=0;j<=Math.min(4,span);j++){let k=span?Math.round(j*span/Math.min(4,span)):0;s+=text(u([start[0]+k]),202,start[0]+k)}
+ for(let j of [10,11]){s+=trace(u,a=>a[j]==null?null:v(a[j]),colors[j-9]);if(p[j]!=null)s+=dot(u(p),v(p[j]),colors[j-9],4.7)}
+ $('error').innerHTML=s;
+ $('stamp').textContent='帧 '+p[0]+'　·　'+(i+1)+' / '+P.length;
+ $('loc').textContent='参考前向距离 '+fmt(p[3])+' 米　·　'+(p[4]==null?'未配对':'区段 '+p[4]+'　跟踪编号 '+p[5]);
+ $('detail').innerHTML=p[4]==null?'当前参考车没有配对框，位置误差缺失。':'定位误差　'+fmt(p[10])+' → <strong class="'+(p[11]>p[10]?'active':'')+'">'+fmt(p[11])+' 米</strong><br>预测半径　'+fmt(p[12])+' 米　·　'+(p[11]<=p[12]?'覆盖参考点':'未覆盖参考点');
+}
+$('range').oninput=()=>{i=+$('range').value;draw()};$('prev').onclick=()=>{i=Math.max(i-1,0);draw()};$('next').onclick=()=>{i=Math.min(i+1,P.length-1);draw()};
+$('error').onclick=e=>{let r=$('error').getBoundingClientRect(),v=P[0][0]+((e.clientX-r.left)*530/r.width-42)/462*(P[P.length-1][0]-P[0][0]);i=P.reduce((j,p,k)=>Math.abs(p[0]-v)<Math.abs(P[j][0]-v)?k:j,0);draw()};
+$('travel').onclick=()=>choose(peak('travel'));choose(peak('travel'))
+</script></html>
