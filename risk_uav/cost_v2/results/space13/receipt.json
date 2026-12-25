@@ -1,0 +1,17 @@
+{
+  "SPACE13_EXTRA.md": "0f29dd70b8d380524ebc9dfcb2621335757e9d721fc1328c20f2707ece9ffeae",
+  "SPACE13_PLAN.md": "865fb70f327bc0f62ec88c9057650a55649f11753c18194c9fdc416f3127c2e2",
+  "SPACE13_RADIUS.md": "1d4d4824f523f9d4750f2d62aae971f7c54e733a4c7eb60c669fad781671eea1",
+  "results/space13/comparison.csv": "0619613e5cac218424df24f749b5a2d055e7137d59576e24588f88db3fd6fdda",
+  "results/space13/consistency.csv": "0a4615c98b2f73076da9b127cbde3b3a9c142d755ad11d126da834d2b9be2385",
+  "results/space13/cuts.csv": "3adde693127c3b0a0eac89e2fa2f78b025d69521f0a947469f27d3e0058aa07b",
+  "results/space13/matched.csv": "e13dab852ecaf4c06dbf3857d46b05ffbcbaf37c7efe94d6c1c3e1d23173a20c",
+  "results/space13/radius.csv": "e4b8382ef0e175894eb922b5ca12c9027b2e41eb75713d6771ea80e68b7a8973",
+  "results/space13/rays.csv": "3cf96cf6691ac2aae209a7c219caffca21989dc80d49a0e959eb82437cd3c40e",
+  "results/space13/returns.csv": "04eca818a6c1a823db79fe9d1e3872f89e5f1619c7c84e4be5fb8ff45c1d3320",
+  "results/space13/signals.csv": "c1e57654f8478b499a3c1b06e34304622852543ae0f4c33344adce4fcccd11af",
+  "results/space13/switch.csv": "2c0eefca68b2588f35fabdc8b57a02657042d3b496fc0c19f5c58d92d8429e0d",
+  "results/space13/terms.csv": "6333cd393b6ad5a59e8c1f835489ae1e7a6378c6d08fcf2fe863627c4278819a",
+  "results/space5/solver.json": "959ed28567ace1e9c737578fc74b238026d4963f7a0ab814e7b051c01e577e98",
+  "results/space7/receipt.json": "9298827d070f224e046b3469110a43d9ad8ccfd11fa654ed45f7d12daf184c46"
+}

@@ -1,0 +1,38 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>极端误差复核 · 四个开发路口</title>
+<style>body{font:16px/1.65 'Microsoft YaHei',sans-serif;background:#0f1b29;color:#eef4ff;margin:4vw auto;max-width:1250px;padding:0 3vw}small,p{color:#b3c6d6}h1{font-size:clamp(23px,3vw,36px);margin:6px 0 12px}button,select{font:inherit;background:#22405a;color:white;border:1px solid #58758c;border-radius:6px;padding:6px 10px;margin:4px;max-width:96%}button{cursor:pointer}button:hover{background:#375771}section,.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.grid{grid-template-columns:repeat(4,1fr)}article{background:#192e42;padding:14px;border-radius:8px}b{display:block;font-size:24px;color:white}canvas{display:block;width:100%;background:#081522}strong{font-weight:500;padding-right:1em}#detail{background:#182939;padding:20px;border-left:4px solid #60dcca} @media(max-width:760px){section{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}}</style>
+<small>路线 A　/　阶段 13　/　开发侧事后复核　·　仅本地</small>
+<h1>同一个参考编号，前后帧指向哪里？</h1>
+<button id="prev">← 上一例</button><select aria-label="超限记录" id="pick"></select><button id="next">下一例 →</button>
+<div class="grid" id="metrics"></div>
+<strong style="color:#ffe564">黄框　官方相机二维框</strong><strong style="color:#44ffcc">青框　当前跟踪框</strong><strong style="color:#ff8bd4">粉十字　同号雷达三维中心投影</strong>
+<section><div>前一帧<canvas></canvas></div><div>评分帧<canvas></canvas></div><div>后一帧<canvas></canvas></div></section>
+<div id="detail"></div>
+<p>三图固定在同一像素窗口，使用第一阶段半分辨率缓存放大显示。编号取自相机参考，框变化也可能来自遮挡、投影或对应关系。缺框表示该帧未找到同号车辆参考。插值用时间上相邻的同号观测，未必是相邻视频帧。</p>
+<p>按 K 误差从大到小列出 302 次，可能多次涉及同一辆车。重置平滑使用参考换号位置，雷达射线使用标注，二者均只作事后诊断。回波数不等于身份确认。原始误差全部保留。</p>
+<script>
+const rows=/*ROWS*/, $=x=>document.getElementById(x),pick=$('pick')
+rows.forEach(([site,seq,f,id,a,k],i)=>pick.add(new Option((i+1)+' / 302　'+site+' · '+seq+'　帧 '+f+'　#'+id+'　'+k.toFixed(2)+' m',i)))
+let gen=0
+function show(){
+const token=++gen,[site,seq,f,id,arr,k,y,b,lu,lv,u,v,w,h,c,z,n,m,l,t,mixed]=rows[pick.selectedIndex]
+$('metrics').innerHTML=['运动前 Y','原评分 K','换号前切开后','改用雷达射线的 Y'].map((a,i)=>'<article>'+a+'<b>'+[y,k,b,l][i].toFixed(2)+' m</b></article>').join('')
+$('detail').textContent=(mixed?'多编号段':'单编号段')+'　·　相机与雷达中心投影偏差 '+c.toFixed(2)+' 个框宽或框高（取大）　·　框底高差 '+z.toFixed(2)+' m　·　同号相机框中心偏离邻帧插值 '+(t==null?'不可算':t.toFixed(1)+' px')+'　·　外扩 0.30 m 后回波数　相机中心 '+n+'　雷达中心 '+m
+const span=Math.min(1920,Math.max(210,w*2,h*2.8,Math.abs(lu-u)*2.5,Math.abs(lv-v)*3.2)),left=Math.max(0,Math.min((u+lu-span)/2,1920-span)),top=Math.max(0,Math.min((v+lv-span*.7)/2,1080-span*.7))
+document.querySelectorAll('canvas').forEach((canvas,i)=>{
+canvas.width=800;canvas.height=560
+const ctx=canvas.getContext('2d'),[path,rect]=arr[i],im=new Image()
+ctx.fillStyle='#fff';ctx.font='30px sans-serif'
+if(!path){ctx.fillText('无相邻开发帧',25,70);return}
+im.onload=()=>{if(token!==gen)return
+let s=800/span
+ctx.drawImage(im,-left*s,-top*s,s*1920,s*1080)
+ctx.lineWidth=4
+function mark(x,y,r,d,color){ctx.strokeStyle=color;ctx.strokeRect((x-left)*s,(y-top)*s,r*s,d*s)}
+if(rect)mark(rect[0],rect[1],rect[2]-rect[0],rect[3]-rect[1],'#ffe564')
+if(i===1){ctx.setLineDash([10,6]);mark(u-w/2,v-h/2,w,h,'#44ffcc');ctx.setLineDash([]);ctx.strokeStyle='#ff8bd4';ctx.beginPath();let a=(lu-left)*s,b=(lv-top)*s;ctx.moveTo(a-18,b);ctx.lineTo(a+18,b);ctx.moveTo(a,b-18);ctx.lineTo(a,b+18);ctx.stroke()}
+canvas.dataset.ready=token}
+im.src=path})
+}
+function move(k){pick.selectedIndex=(pick.selectedIndex+k+rows.length)%rows.length;show()}
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);pick.onchange=show;show()
+</script></html>
