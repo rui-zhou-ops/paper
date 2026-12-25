@@ -1,0 +1,39 @@
+1 Lipschitz selection disks sequence prescribed Lipschitz constant exact finiteness principle Hilbert plane Helly theorem convex sets Shvartsman counterexample
+Lipschitz selections exact constant no finiteness Helly path finite subsets convex sets balls Euclidean plane Fefferman Lipschitz selection on line L infinity
+Lipschitz selection translates of balls constant one discrete line plane moving disks bounded speed tracking points optimization minimum max error
+bounded speed tracking moving point approximate trajectory minimum maximum error speed constraint geometric problem Lipschitz regression Euclidean minimum error tracking disks
+Helly theorem bounded velocity trajectory in convex sets disk sequence minimum speed reachability algorithm disks stabbing points time ordered
+existence of speed bounded trajectory through sequence ordered disks point tracking uncertainty minimal speed conflict infeasible Lipschitz movements plane
+Lipschitz metric projection finite determination nonexistence finiteness theorem optimal Lipschitz constant exact selection polygonal sequence Euclidean
+"Lipschitz selection" "exact" finiteness principle sharp finiteness constants no exact Helly theorem disks planar
+Helly theorem translates unit balls intersection constraint linked chains Lipschitz selection convex body chasing line norm bounded acceleration
+Clarabel Python SOCP documentation standard second order cones example
+SCIP 10 second order cone nonlinear MIQCP solver pyscipopt quadratic constraints SCIP documentation
+HiGHS scipy.optimize.milp solver official optimization docs branch and cut
+Lipschitz selections line domain real line R2 compact convex sets "constant" finiteness criterion exact 1 Shvartsman explicit two dimensional example optimal constant
+Finiteness principle Lipschitz selection constant equality 1 R2 finite cannot exact same constant Fefferman ball Lipschitz seminorm counterexample sharp
+Lipschitz interpolation approximate data force all points Lipschitz regression l infinity convex sequence additional bounded slope errors polyline simplification
+site:arxiv.org Shvartsman Lipschitz selection algorithms two-dimensional optimal seminorm finiteness constant gamma
+site:arxiv.org Lipschitz selection on line disks velocity constraints set-valued maps sweeping cone selection
+site:arxiv.org Shvartsman sharp finiteness principles Lipschitz selection finiteness theorem optimal lipschitz constant
+bounded velocity trajectory through ordered disks minimum speed test exact Fréchet time trajectories imprecise positions possible speed trajectory compliance kinetic uncertainty
+time respecting curve fitting minimum maximum distance bounded speed uneven time time series smoothing exact l infinity bounded derivative Lipschitz regression Euclidean
+geometric minimum speed imprecise trajectories ordered disks time compliance maximum velocity speed uncertainty
+"Lipschitz" selections sharp "same" Lipschitz constant finiteness principle counterexample norm-preserving exact constant Euclidean balls planar line ordering finite sets
+"finiteness principle" Lipschitz selection "same constant" counterexample no finiteness constant 1 Euclidean plane balls exact Lipschitz seminorm
+Helly theorem Lipschitz selectors paths speed constraints moving disks sharp obstruction finite family sequence interpolation planar uniform error
+kinetic data cleaning maximum physically consistent trajectory errors disks speed constraint moving disks imprecise tracks measurement uncertainty outliers algorithm trajectory
+bounded speed points uncertain trajectories maximum subsequence measurement regions errors disks maximum physically consistent trajectories Custers 2024 2025 accuracy
+trajectory "disks" maximum speed time series point measurement uncertainty outliers segmentation dynamic programming exact uncertainty disks trajectory distance
+sharp finiteness principle Lipschitz selection isometric "constant" exact extensions one dimensional domain no finiteness arbitrary obstruction Banach infinite extension Whitney
+"Lipschitz selections" exact seminorm witness finite subset no uniform finiteness expansion constant Shvartsman scalar planar
+几何 轨迹分段 离群点 速度约束 误差圆 最大 物理一致 子轨迹 Lipschitz 选择 定理 速度上界
+"Partial" "Lipschitz selection" "finiteness" gamma 1 isometry examples counterexamples finiteness principle optimal constant 1 Euclidean space selection problem
+Lipschitz selection exact seminorm "isometric" 1 Lipschitz selections no finiteness theorem intervals Euclidean plane example Shvartsman Lipschitz constant 1
+"Lipschitz selection" "Helly" exact constant 1 convex disk optimal value metric path parametrization counterexample Euclidean norm
+time series segmentation algorithms outliers bounded error subsegments optimal minimum number splits failure local global approximate segmentation hereditary property witness size geometric validation
+sharp gap checking consecutive trajectory segments bounded speed discrete convex positions tracking feasible paths imprecise points "physically consistent" trajectories acceleration discs upper bound example
+Helly-type theorem line transversals translates equal disks unbounded Helly number line order pins convex bodies axes
+position tracking uncertainty regions time stamps imprecise trajectory speed acceleration physically consistent reachability algorithm sequence interval convex verification trajectory points measurement positions moving points compliance
+"Maximum Physically Consistent Trajectories" noise disks future measurements instead of point uncertainty regions animation simplification observation model velocity
+uncertainty-aware data cleaning physical constraints trajectory disk speed bound trajectory outliers consistency path kinematic measurements imprecise trajectories interpolation correction
