@@ -1,0 +1,53 @@
+{
+  "decision": {
+    "G_E3": {
+      "all_sites": true,
+      "far_sites": false,
+      "whole_paths": false
+    },
+    "KB_E3": {
+      "all_sites": true,
+      "far_sites": true,
+      "whole_paths": false
+    },
+    "K_E3": {
+      "all_sites": true,
+      "far_sites": false,
+      "whole_paths": false
+    },
+    "K_E4": {
+      "all_sites": true,
+      "far_sites": true,
+      "whole_paths": false
+    }
+  },
+  "lock": "9a18a0a844f610e157d4ad873acca05540dbd130b2b4545d2938d31b5808c97a",
+  "methods": [
+    "H_Q1",
+    "G_basic",
+    "G_scale",
+    "K_old",
+    "KB_cond",
+    "G_E0",
+    "G_E1",
+    "G_E2",
+    "G_E3",
+    "G_E4",
+    "K_E0",
+    "K_E1",
+    "K_E2",
+    "K_E3",
+    "K_E4",
+    "KB_E0",
+    "KB_E1",
+    "KB_E2",
+    "KB_E3",
+    "KB_E4"
+  ],
+  "references": "cf4f80c23505108c037c97447a64f920230b41b209ca0c45817195f629bfa9f8",
+  "tables": {
+    "coverage": "cb0afa42aaf06c78ef5936be5c235b8e880831ebff66848ecb95b5d2ecdbd27e",
+    "paths": "1c29db4c028f447341e881c2d001a2f3ee1ae51fcb432a9d4e7bcefb6808b0dc",
+    "triage": "e3f2ea35958d22427fd613dd9bc22ae029b676fc797906b68e7a3a42a566d794"
+  }
+}

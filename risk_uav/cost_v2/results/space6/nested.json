@@ -1,0 +1,247 @@
+{
+  "features": [
+    "dist",
+    "sens",
+    "perpx",
+    "sidepx",
+    "bearing",
+    "ph",
+    "pw",
+    "h",
+    "w",
+    "aspect",
+    "margin",
+    "edge",
+    "overlap",
+    "mass2",
+    "mass4",
+    "alpha",
+    "gapRH",
+    "gapLH",
+    "gapRL",
+    "obs_shift",
+    "seg_time",
+    "seg_n",
+    "speed",
+    "acceleration",
+    "end",
+    "med_shift",
+    "p90_shift",
+    "med_overlap",
+    "max_gap"
+  ],
+  "folds": {
+    "08": {
+      "fit": 6281,
+      "paths": 1451,
+      "predict": [
+        "09",
+        "10",
+        "13"
+      ],
+      "reused": false,
+      "rows": 63152,
+      "sha": "de285c814dad62f3db57b7546f26bb432f0a43ce959cedaa3c0e28963cecc3bd",
+      "train": [
+        "08"
+      ]
+    },
+    "08-09": {
+      "fit": 29097,
+      "paths": 831,
+      "predict": [
+        "10",
+        "13"
+      ],
+      "reused": false,
+      "rows": 36915,
+      "sha": "d38765dd5b967ffc159f3d41dc42653d184d06d5e02a2a686264b0afd2e0d033",
+      "train": [
+        "08",
+        "09"
+      ]
+    },
+    "08-09-10": {
+      "fit": 50271,
+      "paths": 274,
+      "predict": [
+        "13"
+      ],
+      "reused": true,
+      "rows": 10073,
+      "sha": "01134f228cfb9be36c692c34e630cbb1d844edefc654a2b8f9a1a9c944d9a4c4",
+      "train": [
+        "08",
+        "09",
+        "10"
+      ]
+    },
+    "08-09-13": {
+      "fit": 37772,
+      "paths": 557,
+      "predict": [
+        "10"
+      ],
+      "reused": true,
+      "rows": 26842,
+      "sha": "b900754ddc3984203fb869dcc028eac03b17cfa739a9b5dd3f964fd4aa66467e",
+      "train": [
+        "08",
+        "09",
+        "13"
+      ]
+    },
+    "08-10": {
+      "fit": 27455,
+      "paths": 894,
+      "predict": [
+        "09",
+        "13"
+      ],
+      "reused": false,
+      "rows": 36310,
+      "sha": "4b77204d205bd0a228489ac09f575e441f7618419b3605d9e7ab2ff95f494ed6",
+      "train": [
+        "08",
+        "10"
+      ]
+    },
+    "08-10-13": {
+      "fit": 36130,
+      "paths": 620,
+      "predict": [
+        "09"
+      ],
+      "reused": true,
+      "rows": 26237,
+      "sha": "711f6fcfc74e5e3e71caad1114e8c2c8fa381b9c113f5551d068070e79b79f47",
+      "train": [
+        "08",
+        "10",
+        "13"
+      ]
+    },
+    "08-13": {
+      "fit": 14956,
+      "paths": 1177,
+      "predict": [
+        "09",
+        "10"
+      ],
+      "reused": false,
+      "rows": 53079,
+      "sha": "b8b17b3920df9dca3431df22de82ee6b2f0bf60f4f86d012888f4ab0efc1de85",
+      "train": [
+        "08",
+        "13"
+      ]
+    },
+    "09": {
+      "fit": 22816,
+      "paths": 1007,
+      "predict": [
+        "08",
+        "10",
+        "13"
+      ],
+      "reused": false,
+      "rows": 43995,
+      "sha": "0602b3fa3e583fd46193344ed1279741483b314be938c0294c603cc304990293",
+      "train": [
+        "09"
+      ]
+    },
+    "09-10": {
+      "fit": 43990,
+      "paths": 450,
+      "predict": [
+        "08",
+        "13"
+      ],
+      "reused": false,
+      "rows": 17153,
+      "sha": "292e6834b16075338e192ff7d1cee089e09056ba2fcc1a2d2909a0538d484a24",
+      "train": [
+        "09",
+        "10"
+      ]
+    },
+    "09-10-13": {
+      "fit": 52665,
+      "paths": 176,
+      "predict": [
+        "08"
+      ],
+      "reused": true,
+      "rows": 7080,
+      "sha": "a35fe835cc14616505660edd8b3d6c62815ea46c94068016976922006c7aebff",
+      "train": [
+        "09",
+        "10",
+        "13"
+      ]
+    },
+    "09-13": {
+      "fit": 31491,
+      "paths": 733,
+      "predict": [
+        "08",
+        "10"
+      ],
+      "reused": false,
+      "rows": 33922,
+      "sha": "32aa793864966321e3fff72510eca4d90ffad522c65f426fb395c5f1df0d6a12",
+      "train": [
+        "09",
+        "13"
+      ]
+    },
+    "10": {
+      "fit": 21174,
+      "paths": 1070,
+      "predict": [
+        "08",
+        "09",
+        "13"
+      ],
+      "reused": false,
+      "rows": 43390,
+      "sha": "0d7d61015036bc4c3ed15c52d38f946586b422b3614f34779a2fa4dffee0d8fc",
+      "train": [
+        "10"
+      ]
+    },
+    "10-13": {
+      "fit": 29849,
+      "paths": 796,
+      "predict": [
+        "08",
+        "09"
+      ],
+      "reused": false,
+      "rows": 33317,
+      "sha": "7ae159148bb2e1e1d3018c11f8d1bcca5f6fe82fa71e7f2908ece487d3b13dfe",
+      "train": [
+        "10",
+        "13"
+      ]
+    },
+    "13": {
+      "fit": 8675,
+      "paths": 1353,
+      "predict": [
+        "08",
+        "09",
+        "10"
+      ],
+      "reused": false,
+      "rows": 60159,
+      "sha": "aabb11e641b6bb9fdc5249f85b8fa40201123d1f5ad11b5764cdf5302ce994ff",
+      "train": [
+        "13"
+      ]
+    }
+  },
+  "lock": "959ed28567ace1e9c737578fc74b238026d4963f7a0ab814e7b051c01e577e98",
+  "plan": "499cc83037f5afcf2fd9409c6870078f650f54d709557c6a6959d8c5962deed1"
+}
