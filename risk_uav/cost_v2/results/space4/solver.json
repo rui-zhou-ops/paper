@@ -1,0 +1,253 @@
+{
+  "features": [
+    "dist",
+    "sens",
+    "perpx",
+    "sidepx",
+    "bearing",
+    "ph",
+    "pw",
+    "h",
+    "w",
+    "aspect",
+    "margin",
+    "edge",
+    "overlap"
+  ],
+  "folds": [
+    {
+      "fit": 52665,
+      "held": "08",
+      "predict": 7080,
+      "role": "L",
+      "training": [
+        "09",
+        "10",
+        "13"
+      ]
+    },
+    {
+      "fit": 36130,
+      "held": "09",
+      "predict": 26237,
+      "role": "L",
+      "training": [
+        "08",
+        "10",
+        "13"
+      ]
+    },
+    {
+      "fit": 37772,
+      "held": "10",
+      "predict": 26842,
+      "role": "L",
+      "training": [
+        "08",
+        "09",
+        "13"
+      ]
+    },
+    {
+      "fit": 50271,
+      "held": "13",
+      "predict": 10073,
+      "role": "L",
+      "training": [
+        "08",
+        "09",
+        "10"
+      ]
+    },
+    {
+      "fit": 52665,
+      "held": "08",
+      "predict": 7080,
+      "role": "L25",
+      "training": [
+        "09",
+        "10",
+        "13"
+      ]
+    },
+    {
+      "fit": 36130,
+      "held": "09",
+      "predict": 26237,
+      "role": "L25",
+      "training": [
+        "08",
+        "10",
+        "13"
+      ]
+    },
+    {
+      "fit": 37772,
+      "held": "10",
+      "predict": 26842,
+      "role": "L25",
+      "training": [
+        "08",
+        "09",
+        "13"
+      ]
+    },
+    {
+      "fit": 50271,
+      "held": "13",
+      "predict": 10073,
+      "role": "L25",
+      "training": [
+        "08",
+        "09",
+        "10"
+      ]
+    },
+    {
+      "fit": 52665,
+      "held": "08",
+      "predict": 7080,
+      "role": "L50",
+      "training": [
+        "09",
+        "10",
+        "13"
+      ]
+    },
+    {
+      "fit": 36130,
+      "held": "09",
+      "predict": 26237,
+      "role": "L50",
+      "training": [
+        "08",
+        "10",
+        "13"
+      ]
+    },
+    {
+      "fit": 37772,
+      "held": "10",
+      "predict": 26842,
+      "role": "L50",
+      "training": [
+        "08",
+        "09",
+        "13"
+      ]
+    },
+    {
+      "fit": 50271,
+      "held": "13",
+      "predict": 10073,
+      "role": "L50",
+      "training": [
+        "08",
+        "09",
+        "10"
+      ]
+    }
+  ],
+  "positions": "6ce65124f1249c839108cc3aedc406f1c5788128c8ce84ce1804776c1ec23705",
+  "prior": "3fd4dfed2a00a5376e307d8257c2488423f0076911f119001b45e18595006000",
+  "solver": {
+    "J": {
+      "accel": 3,
+      "converged": true,
+      "delta": 5.900264118714867e-07,
+      "final": 2832.1125639281986,
+      "initial": 15751337.237594064,
+      "iterations": 23,
+      "robust": true,
+      "source": "L",
+      "speed": 0,
+      "weighted": true
+    },
+    "J25": {
+      "accel": 3,
+      "converged": true,
+      "delta": 5.479294125089572e-07,
+      "final": 2902.787711447898,
+      "initial": 15802812.53741118,
+      "iterations": 24,
+      "robust": true,
+      "source": "L25",
+      "speed": 0,
+      "weighted": true
+    },
+    "J50": {
+      "accel": 3,
+      "converged": true,
+      "delta": 8.808507611992734e-07,
+      "final": 2909.8553224268417,
+      "initial": 15634275.16071536,
+      "iterations": 23,
+      "robust": true,
+      "source": "L50",
+      "speed": 0,
+      "weighted": true
+    },
+    "Jm": {
+      "accel": 3,
+      "converged": true,
+      "delta": 7.319160092918215e-07,
+      "final": 2724.4920606231644,
+      "initial": 31050236.626054294,
+      "iterations": 21,
+      "robust": true,
+      "source": "HL",
+      "speed": 0,
+      "weighted": true
+    },
+    "Ju": {
+      "accel": 3,
+      "converged": true,
+      "delta": 31.440983286844865,
+      "final": 15804.750706933413,
+      "initial": 15751337.237594064,
+      "iterations": 1,
+      "robust": false,
+      "source": "L",
+      "speed": 0,
+      "weighted": false
+    },
+    "Jv": {
+      "accel": 3,
+      "converged": true,
+      "delta": 5.007470393057337e-07,
+      "final": 6628.9204175035375,
+      "initial": 15757356.05276949,
+      "iterations": 22,
+      "robust": true,
+      "source": "L",
+      "speed": 20,
+      "weighted": true
+    },
+    "Ps": {
+      "accel": 3,
+      "converged": true,
+      "delta": 4.6835516730213256e-07,
+      "final": 2857.9036571881256,
+      "initial": 15105031.044914206,
+      "iterations": 19,
+      "robust": true,
+      "source": "P",
+      "speed": 0,
+      "weighted": true
+    },
+    "Ss": {
+      "accel": 3,
+      "converged": true,
+      "delta": 9.027483981961168e-07,
+      "final": 2774.0200070140736,
+      "initial": 16154838.430695735,
+      "iterations": 18,
+      "robust": true,
+      "source": "S",
+      "speed": 0,
+      "weighted": true
+    }
+  },
+  "source": "05b7e0b63e5536f754d723f402433f724a01f864bcf9d848dc8517d5fdddd5e1",
+  "terrain": "638777a880634938b0338dbfb21e67963987069b9e49ea9f3956b3d2c9731e32"
+}

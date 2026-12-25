@@ -1,0 +1,62 @@
+{
+  "baseline": "T",
+  "decision": {
+    "H": {
+      "far": true,
+      "far_macro": true,
+      "far_over": true,
+      "macro": true,
+      "max": false,
+      "over": true,
+      "passed": false,
+      "sites": true,
+      "tail": true
+    },
+    "R": {
+      "far": true,
+      "far_macro": true,
+      "far_over": true,
+      "macro": true,
+      "max": false,
+      "over": true,
+      "passed": false,
+      "sites": false,
+      "tail": true
+    },
+    "T": {
+      "far": true,
+      "far_macro": true,
+      "far_over": true,
+      "macro": true,
+      "max": false,
+      "over": true,
+      "passed": false,
+      "sites": false,
+      "tail": true
+    },
+    "TA": {
+      "far": true,
+      "far_macro": true,
+      "far_over": true,
+      "macro": true,
+      "max": false,
+      "over": true,
+      "passed": false,
+      "sites": false,
+      "tail": true
+    }
+  },
+  "primary": "J",
+  "references": "cf4f80c23505108c037c97447a64f920230b41b209ca0c45817195f629bfa9f8",
+  "solver": "b521933b473de8a21d0018521bb8eba0b206a8c0f4ea3080a00a51658cb34f6f",
+  "tables": {
+    "change": "282f074a576790d06f67a6d522b918635805c280a346d55fc8204be20ced93e7",
+    "direction": "25521a1e93edd9cae72623cfd1f381f8c13601bd87856edb305c4382734c37b1",
+    "kinematics": "f47ac3e883506f1dd0c44993fc4f01202204a204ef0875f13c550e5d3715dc13",
+    "macro": "eaedae0b18edcbd7ef5c061470a728bf55d138f176e277869ce7fa1475c6542c",
+    "position": "87fc4ecc64ad4d6e49657016a79a4b6f0c33458248d6d8c8b6c1eb5265737ae6",
+    "sequences": "3b8b6f3402860c2ce421d48598ecd02f3518bcd81b816cbe7b8bc18e896139f4",
+    "subgroups": "3b762d599529022feb619a6cac66ef07490ac11f6bf51417d81b2c68307ce5c5",
+    "units": "10c5e7400b870beba9c3b3a5850a10282e6048238ea6f048d16175e53c02ad02"
+  }
+}
