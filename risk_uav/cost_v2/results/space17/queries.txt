@@ -1,0 +1,30 @@
+Chebyshev approximation discrete minimax convex constraints support sets active constraints dual sparse certificate maximum consensus fitting basis quasiconvex optimization
+coresets minimum enclosing ball L infinity fitting active constraints small basis support dimension constraints scenario optimization
+sensitivity support constraints convex scenario approach helly rank support dimension optimizer sparse constraints
+monotone trajectory segmentation algorithms joint local global minimum intervals hereditary criteria greedy Aronov Buchin outliers
+segmentation local and global trajectory simplifications maximum local versus global directed Hausdorff lower bounds L infinity time series segmentation error
+trajectory segmentation bounded acceleration speed sparse motion consensus minimax position error active sets
+Lipschitz selection finite exact constant additive epsilon Helly theorem selections disks 1-Lipschitz finite local global counterexample Fefferman Lipschitz extension finiteness principle
+approximate Helly theorem quantitative dimension free convex sets Adiprasito approximation distance sparse certificate
+trajectory Chebyshev approximation multi-dimensional time series second difference bounded derivative speed constrained uniform approximation minimax Lipschitz regression
+distance to convex set dual support function sparse duality distance block norm flow path group lasso maximum errors
+线性规划 切比雪夫逼近 最小最大误差 有限个约束 支撑点 轨迹 分段 简化 速度 加速度 约束 轨迹修复
+minimum k local constraints global trajectory maximisation minimum cuts interval stabbing Gallai packing piercing theorem bad subintervals segmentation
+minimal infeasible subsystem maximal feasible subsystems blocker hitting set minimum infeasible subsystem Min IIS cover Amaldi Pfetsch implicit hitting set SMUS
+smallest minimal unsatisfiable subset implicit hitting set corrections sets optimal unsatisfiable subsets Hitting Set Ignatiev
+packing disjoint correction subsets lower bound smallest unsatisfiable subset minimal correction sets MaxSAT hitting set duality
+dual certificate support constraints reduced subset convex minimax optimal approximation Chebyshev sparse active constraints coreset L infinity fitting
+minimum enclosing ball coreset approximate support sets fischer Gartner large minimum radius lower bound
+time series convex optimal control Lipschitz selection local global finiteness principle jets Whitney sharp finiteness pseudometrics Shvartsman
+site:frontiersin.org OR site:arxiv.org minimum number trajectory cuts constrained maximum acceleration positions segmentation physically consistent trajectories
+periodic obstruction local consistency minimum hitting set trajectory ordered disks velocity acceleration minimax adversarial position error
+轨迹压缩 速度约束 轨迹异常检测 位置约束 局部 最小不可行子系统 命中集
+scenario optimization support constraints compression sets Campi Garatti convex optimization supporting scenarios support rank exact characterization
+L infinity minimax geometric vision quasiconvex optimization support set basis active constraints convex programs Kahl
+interval piercing disjoint intervals packing Gallai proof theorem pdf
+"finiteness principle" "1-Lipschitz" selection failure exact constant local global Lipschitz selection planar discs exact Lipschitz constant Shvartsman optimal
+"local" "global" Lipschitz selection closed disks plane velocity constraints extension sharp finiteness constant time trajectory
+"finite" "Lipschitz selection" exact constants negative results Fefferman Lipschitz seminorm bound Euclidean two dimensional sharp finiteness
+"minimal unsatisfiable subsets" "hitting sets" smallest unsatisfiable subset algorithm implicit hitting set correction set duality SMUS smallest MUS site:arxiv.org
+site:ijcai.org smallest unsatisfiable subsets hitting set correction sets smallest MUS
+optimal segmentation local global trajectory constraints large gap counterexamples minimum segments local error versus global error shortcut Fréchet complexity
