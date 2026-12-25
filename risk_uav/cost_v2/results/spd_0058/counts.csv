@@ -1,0 +1,2 @@
+seq,offset,frames,tracks,gt_cars,gt_boxes,roi_boxes,matched,cars_seen,events,candidates,eligible,eligible_events,direct_events,max_scene,sort_majority_hits,sort_one_id_80,sort_mixed,net_majority_hits,net_one_id_80,net_mixed,full_same_id,multiple_ids,full_moving35,moving35,improved,over10,over10_far,elapsed_s,max_gap_s,min_gap_s
+spd_yizhuang09,0,251,66,63,3833,3492,3200,44,39,61,57,34,9,0.7272252402,3049,28,4,3049,28,4,2,12,0,25,3015,158,155,24.972,0.120999,0.079

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>北京亦庄 09 · 单车轨迹与误差</title>
+<style>
+:root{color-scheme:dark;--fg:#f3f5f9;--sea:#49d7db;--dim:#9cacc1;--orange:#ffbe66;--vio:#e0afff;--card:#111f31;--line:#283b50}
+*{box-sizing:border-box}body{margin:0;background:#091320;color:var(--fg);font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1510px;margin:auto;padding:22px 3.2% 20px}header,.tools,.row,.head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1{font-size:26px;letter-spacing:.5px;margin:0;font-weight:620}.sub,small{color:var(--dim);font-size:13px}.sub b{color:var(--sea);letter-spacing:1.5px}header{padding-bottom:16px;border-bottom:1px solid var(--line)}
+button,select{border-radius:7px;background:#15283b;border:1px solid #324861;color:var(--fg);padding:7px 12px;font:inherit;cursor:pointer}
+button:hover,select:hover,button.active{color:var(--sea);border-color:var(--sea)}#play{background:var(--sea);color:#071824;font-weight:bold;min-width:82px;border-color:transparent}
+.tools{padding:15px 0}.group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#pick{max-width:100%;font-weight:600}
+.grid{display:grid;grid-template-columns:1.64fr 1fr;gap:14px}.pane{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);min-width:0}.head{padding:11px 16px;font-weight:600;font-size:15px}.head small{font-weight:400}
+canvas{display:block;width:100%}#photo{aspect-ratio:16/9}#chart{cursor:crosshair;height:117px}#map{height:100%;position:absolute;inset:0}.mapbox{position:relative;min-height:340px;flex:1}
+.right{display:flex;flex-direction:column}.legend{display:flex;flex-wrap:wrap;gap:14px;padding:10px 14px;color:var(--dim);font-size:13px}
+.pink{color:var(--vio)}.aqua{color:var(--sea)}.yellow{color:var(--orange)}.legend b{font-size:16px}
+.controls{padding:13px 0}.controls input{flex:1;min-width:100px;accent-color:var(--sea);cursor:pointer}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.nums div{padding:0 14px;border-right:1px solid var(--line)}.nums div:last-child{border:none}.nums strong{display:block;font-size:21px;font-weight:580}
+.note{margin:13px 0 0;color:#a8b8cc;font-size:13px;line-height:1.8}.note b{color:#dce7f5}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.mapbox{min-height:425px}h1{font-size:22px}.nums{grid-template-columns:1fr 1fr;row-gap:12px}.nums div:nth-child(2){border:none}.nums strong{font-size:17px}.nums div{padding:0 7px}}
+</style></head><body><main>
+<header><div><div class="sub"><b>V2X-SEQ SPD</b>　 /　 北京亦庄 09　 /　 0058</div><h1>单车轨迹与位置误差</h1></div><div class="sub">251 帧　·　63 辆参考车　·　3,200 次配对<br>路侧相机 01　 /　 仅供本地科研复核</div></header>
+<div class="tools"><div class="group"><label for="pick">参考车辆</label><select id="pick"></select></div>
+<div class="group" id="cases"><button data-k="4027">横穿路口</button><button data-k="4004">编号变化</button><button data-k="3974">远端偏差</button><button data-k="3905">全程未配对</button></div></div>
+<div class="grid">
+<section class="pane"><div class="head"><span>路侧画面</span><small id="where"></small></div>
+<canvas id="photo" width="1152" height="648"></canvas>
+<div class="head"><span>水平误差 <small>（米）</small></span><small id="now"></small></div><canvas id="chart"></canvas></section>
+<section class="pane right"><div class="head">官方道路俯视图<small>上方为相机前方 · 等比例</small></div><div class="mapbox"><canvas id="map"></canvas></div>
+<div class="legend"><span class="pink"><b>✕</b> 三维参考</span><span class="aqua"><b>●</b> 框底落地</span><span class="yellow"><b>○</b> 框中心 0.80 米</span></div></section>
+</div>
+<div class="row controls"><button id="play">▶ 播放</button><button id="prev" aria-label="上一帧">◀</button><button id="next" aria-label="下一帧">▶</button><span id="at"></span><input aria-label="当前车时间轴" type="range" id="pos" min="1" max="251"><span id="end"></span>
+<select id="speed" aria-label="播放速度"><option value=".25">0.25 倍</option><option value=".5">0.5 倍</option><option value="1" selected>原速</option><option value="2">2 倍</option></select></div>
+<div class="nums"><div><small>参考首尾直距</small><strong id="span"></strong></div><div><small>配对 / 参考时刻</small><strong id="hits"></strong></div><div><small>关联到的跟踪编号数</small><strong id="ids"></strong></div><div><small>当前跟踪编号</small><strong id="track"></strong></div></div>
+<p class="note"><b>读图方法</b>　每辆车按官方参考编号回看，预测编号可能变化。紫框为标注，青框为配对的跟踪框。地图和误差图显示整段，亮点与竖线标示当前时刻。缺失帧和编号变化处断开，误差图空白表示缺少配对。逐车视图用于事后核对，不能当作算法已自动接回的完整轨迹。<br>用左右方向键逐帧查看，空格播放或暂停。时间从全片首帧起算，拖动范围为所选车辆首末标注之间。图像和地图来自清华大学 AIR 等发布的 V2X-Seq 数据集。</p>
+</main>
+<script>
+'use strict';
+const D=/*PAYLOAD*/null, $=id=>document.getElementById(id);
+const CY='#49e5e2',AM='#ffba53',PK='#eca9ff',GRAY='#93a7c0',fg='#f1f5fa';
+const pic=$('photo'),ctx=pic.getContext('2d'),pick=$('pick'),slider=$('pos'),time=f=>D.ts[f-1];
+const ft='px "Segoe UI","Microsoft YaHei",sans-serif';
+const names={Van:'面包车',Truck:'货车',Bus:'客车',Car:'轿车'};
+let car,rows,f,lo,hi,run=false,origin,base,imCache=new Map(),mapF,stills,plot;
+for(let a of D.cars)pick.add(new Option('#'+a.id+'　'+names[a.kind]+'　·　'+a.hits+'/'+a.n+' 配对',a.id));
+function line(c,a,b,col,w=1){c.beginPath();c.strokeStyle=col;c.lineWidth=w;c.moveTo(...a);c.lineTo(...b);c.stroke()}
+function size(id){const x=$(id),w=x.clientWidth,h=x.clientHeight;x.width=w*2;x.height=h*2;let c=x.getContext('2d');c.scale(2,2);c.lineCap='round';c.lineJoin='round';return [c,w,h]}
+function disk(c,[x,y],r,col,solid=true){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=solid?col:'#11202f';c.fill();c.strokeStyle=solid?'#061824':col;c.lineWidth=2.3;c.stroke()}
+function cross(c,[x,y]){for(let s of [-1,1]){line(c,[x-6,y-s*6],[x+6,y+s*6],'#172035',5);line(c,[x-6,y-s*6],[x+6,y+s*6],PK,2.5)}}
+function trace(c,fn,col,key,width){
+ let last=null;for(const r of car.a){
+ if(r[key]==null){last=null;continue}
+ if(last&&last[0]+1===r[0]&&(key===1||last[7]===r[7]))line(c,fn(last),fn(r),col,width);
+ else disk(c,fn(r),width/2+1,col);last=r;
+ }}
+function setup(){
+ const [c,w,h]=size('map'),pt=[];
+ for(let r of car.a)for(let i of [1,3,5])if(r[i]!=null)pt.push([r[i],r[i+1]]);
+ const bounds=[0,1].map(i=>[Math.min(...pt.map(p=>p[i])),Math.max(...pt.map(p=>p[i]))]);
+ const [[x0,x1],[y0,y1]]=bounds,scale=Math.min((w-52)/Math.max(40,x1-x0+13),(h-87)/Math.max(34,y1-y0+13));
+ const P=([x,y])=>[w/2+(x-(x0+x1)/2)*scale,h/2-7-(y-(y0+y1)/2)*scale];mapF=P;
+ c.fillStyle='#142635';c.fillRect(0,0,w,h);
+ function path(points,fill,color,th=1){c.beginPath();for(let q of points)c.lineTo(...P(q));if(fill){c.fillStyle=fill;c.fill()}if(color){c.strokeStyle=color;c.lineWidth=th;c.stroke()}}
+ for(let v of D.junctions)path(v,'#2b4052');
+ for(let [l,r,j,k] of D.lanes)path(l.concat([...r].reverse()),k?'#2b4052':'#26394b');
+ for(let [l,r,j,k] of D.lanes)if(!j){for(let v of [l,r])path(v,null,k?'#546c81':'#3d566a',.8)}
+ for(let v of D.walks){
+  path(v,'#42566b','#61788d',.5);
+  if(v.length!==4)continue;
+  let [a,b,d,e]=v,dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+  if(dist(a,b)<dist(b,d))[a,b,d,e]=[b,d,e,a];
+  const n=Math.max(3,Math.round(dist(a,b)/1.1)),at=(x,y,t)=>[x[0]+(y[0]-x[0])*t,x[1]+(y[1]-x[1])*t];
+  for(let i=0;i<n;i++){let t=(i+.5)/n;line(c,P(at(a,b,t)),P(at(e,d,t)),'#7b92a4',Math.max(.8,.45*scale))}
+ }
+ for(let [i,col] of [[1,PK],[3,CY],[5,AM]]){
+ c.globalAlpha=.85;trace(c,r=>P(r.slice(i,i+2)),col,i,i===1?3:2);c.globalAlpha=1}
+ let step=scale>13?5:10;
+ line(c,[18,h-25],[18+step*scale,h-25],fg,2.5);
+ c.font='12'+ft;c.fillStyle=fg;c.fillText(step+' m',18,h-34);
+ c.fillStyle=GRAY;c.textAlign='right';c.fillText('参考 #'+car.id,w-15,h-20);c.textAlign='left';
+ stills=c.getImageData(0,0,w*2,h*2);
+ const [a,cw,ch]=size('chart'),top=Math.max(2,...car.a.flatMap(r=>[r[8]||0,r[9]||0]));
+ const max=Math.ceil(top/2)*2, X=k=>38+((time(k)-time(lo))/(time(hi)-time(lo)||1))*(cw-58),Y=y=>ch-24-(ch-36)*y/max;
+ a.font='11'+ft;a.fillStyle=GRAY;
+ for(let y of [0,max/2,max]){line(a,[38,Y(y)],[cw-20,Y(y)],'#334961');a.fillText(y,10,Y(y)+3)}
+ a.fillText(time(lo).toFixed(1)+' s',38,ch-6);a.textAlign='right';a.fillText(time(hi).toFixed(1)+' s',cw-20,ch-6);
+ for(let [i,col] of [[8,CY],[9,AM]])trace(a,r=>[X(r[0]),Y(r[i])],col,i,2.1);
+ plot={X,Y,bg:a.getImageData(0,0,cw*2,ch*2)};
+ redraw()
+}
+function getPic(k){
+ if(!imCache.has(k)){
+ let im=new Image();im.onload=()=>{if(f===k)showPhoto(im)};im.src='data:image/jpeg;base64,'+D.img[k-1];imCache.set(k,im);
+ if(imCache.size>12)imCache.delete(imCache.keys().next().value)}
+ return imCache.get(k)
+}
+function showPhoto(im){
+ ctx.drawImage(im,0,0);const r=rows.get(f);if(!r)return;
+ for(let [i,col] of [[10,PK],[14,CY]]){
+ if(r[i]==null)continue;
+ const [x,y,u,v]=r.slice(i,i+4).map(x=>.6*x);
+ ctx.lineWidth=5;ctx.strokeStyle='#0e182aaa';ctx.strokeRect(x,y,u-x,v-y);
+ ctx.lineWidth=2.5;ctx.strokeStyle=col;ctx.strokeRect(x,y,u-x,v-y)
+ }
+ let x=Math.min(921,Math.max(6,r[10]*.6)),y=Math.max(34,r[11]*.6-3);
+ ctx.fillStyle='#051221ef';ctx.fillRect(x,y-31,224,31);ctx.font='bold 17'+ft;ctx.fillStyle=PK;
+ ctx.fillText('参考 '+car.id,x+7,y-9);ctx.fillStyle=CY;ctx.fillText(r[7]!=null?'跟踪 '+r[7]:'未配对',x+119,y-9)
+}
+function redraw(){
+ const r=rows.get(f),im=getPic(f);if(im.complete&&im.naturalWidth)showPhoto(im);
+ else {ctx.fillStyle='#0e1b29';ctx.fillRect(0,0,pic.width,pic.height)}
+ if(f<hi)getPic(f+1);if(f+1<hi)getPic(f+2);
+ $('where').textContent='第 '+f+' / 251 帧　·　源帧 '+String(10698+f).padStart(6,'0');
+ $('at').textContent=time(f).toFixed(2)+' s';slider.value=f;
+ $('track').textContent=!r?'无参考':r[7]==null?'未配对':'#'+r[7];
+ $('now').innerHTML=r&&r[7]!=null?'<span class="aqua">框底 '+r[8].toFixed(2)+' m</span>　<span class="yellow">固定高度 '+r[9].toFixed(2)+' m</span>':'当前无配对误差';
+ const c=$('map').getContext('2d');c.putImageData(stills,0,0);
+ const a=$('chart').getContext('2d');a.putImageData(plot.bg,0,0);
+ line(a,[plot.X(f),7],[plot.X(f),$('chart').clientHeight-22],fg,1.1);
+ if(!r)return;
+ if(r[7]!=null){for(let [i,j,col] of [[3,8,CY],[5,9,AM]]){
+ disk(c,mapF(r.slice(i,i+2)),i===3?6:8,col,i===3);
+ disk(a,[plot.X(f),plot.Y(r[j])],4.5,col)
+ }}
+ cross(c,mapF(r.slice(1,3)))
+}
+function stop(){run=false;$('play').textContent='▶ 播放'}
+function seek(k){stop();f=Math.max(lo,Math.min(hi,k));redraw()}
+function choose(key,initial=false){
+ stop();car=D.cars.find(a=>a.id===Number(key));pick.value=key;rows=new Map(car.a.map(r=>[r[0],r]));
+ lo=car.a[0][0];hi=car.a.at(-1)[0];f=initial?Math.round((lo+hi)/2):lo;
+ slider.min=lo;slider.max=hi;$('end').textContent=time(hi).toFixed(2)+' s';$('span').textContent=car.span.toFixed(1)+' m';
+ $('hits').textContent=car.hits+' / '+car.n;$('ids').textContent=car.ids;
+ for(let b of $('cases').children)b.classList.toggle('active',+b.dataset.k===car.id);
+ setup()
+}
+function tick(t){
+ if(!run)return;
+ let target=base+(t-origin)/1000*+$('speed').value,n=f;
+ while(n<hi&&time(n+1)<=target)n++;
+ if(f!==n){f=n;redraw()}if(f===hi){stop();return}requestAnimationFrame(tick)
+}
+function toggle(){
+ if(run){stop();return}if(f===hi)f=lo;
+ base=time(f);origin=performance.now();run=true;$('play').textContent='Ⅱ 暂停';redraw();requestAnimationFrame(tick)
+}
+pick.onchange=()=>choose(pick.value);
+for(let b of $('cases').children)b.onclick=()=>choose(b.dataset.k);
+$('play').onclick=toggle;$('next').onclick=()=>seek(f+1);$('prev').onclick=()=>seek(f-1);
+$('speed').onchange=()=>{origin=performance.now();base=time(f)};
+slider.oninput=()=>seek(+slider.value);
+$('chart').onclick=e=>{let best=lo;for(let k=lo;k<=hi;k++)if(Math.abs(plot.X(k)-e.offsetX)<Math.abs(plot.X(best)-e.offsetX))best=k;seek(best)};
+window.addEventListener('keydown',e=>{
+ if(e.target.tagName==='SELECT')return;
+ if(['ArrowLeft','ArrowRight',' '].includes(e.key)){e.preventDefault();if(e.key===' ')toggle();else seek(f+(e.key==='ArrowLeft'?-1:1))}
+});
+window.addEventListener('resize',()=>setup());choose(4027,true)
+</script></body></html>

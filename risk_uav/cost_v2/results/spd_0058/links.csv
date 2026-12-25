@@ -1,0 +1,5 @@
+seq,offset,method,events,auto,manual,failed,unknown,wrong,returns,skip,direct,risk,predicted_loss,passes
+spd_yizhuang09,0,fixed2,39,2,37,0,0,0,0,0,2,0,,False
+spd_yizhuang09,0,score,39,6,33,1,1,0,0,0,5,0.1666666667,,False
+spd_yizhuang09,0,count,39,0,39,0,0,0,0,0,0,,,False
+spd_yizhuang09,0,net,39,0,39,0,0,0,0,0,0,,,False
