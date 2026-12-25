@@ -1,0 +1,40 @@
+1	Lipschitz selections exact seminorm finite subsets C1,1 finiteness principle approximate optimal Fefferman Shvartsman
+2	Lipschitz selection finiteness constant one norm counterexample disks intervals Euclidean line dimension bounded constant selection
+3	Lipschitz selection almost sharp finiteness principle 1+epsilon Whitney extension trace functions norm approximation
+4	"Lipschitz regression" core sets constraints L infinity vector valued additive approximation Lipschitz trajectories planar time series
+5	trajectory simplification "coreset" Fréchet lower bounds curves maximum distance number of points
+6	coresets for time series approximation k-segment mean additive error curves bounded speed
+7	Helly theorem discrete moving speed reaching convex sets path points prescribed times discs speed limit example local constraints
+8	imprecise trajectories speed constraints sequence balls minimum maximum speed traversal reachability trajectory realization geometric algorithms
+9	minimum Lipschitz constant selection discrete time disks trajectory minimum speed moving imprecise points
+10	bounded speed "imprecise trajectories" disks physical realistic trajectory speed Custers speed bound maximum physically consistent subsequence acceleration
+11	trajectory data cleaning movement constrained speed acceleration constraints maximum error online trajectory segmentation
+12	planar time series fitting bounded speed set membership constrained smoothing trajectory velocity
+13	maximum physically consistent subsequence trajectories Custers imprecise measurements disks "speed"
+14	longest subsequence trajectories speed imprecise regions Custers acceleration 2021
+15	approximation of planar curves by curves of bounded speed uniform norm "Lipschitz" metric prescribed time constrained minimax
+16	"Lipschitz approximation" vector valued uniform norm euclidean trajectory kinematics discrete ℓ∞ exact Lipschitz constant coreset
+17	"Lipschitz selections" approximation algorithm constant 1 epsilon sharp lower bound finiteness principle plane Euclidean compact convex sets Shvartsman
+18	sharp constants finiteness principle exact Lipschitz seminorm functions nearly optimal extension approximate finite sets epsilon Klartag Fefferman
+19	"Helly" transversals prescribed order congruent balls 2d+1 2d lines sharp disjoint diameter
+20	"coreset" "Lipschitz" interpolation uniform error constrained Chebyshev approximation trajectory square root support bounded derivative speed
+21	line transversal translates prescribed abscissas "Helly" vertical segments disks affine predictor linear motion feasibility balls in Euclidean space
+22	approximation Helly theorem no dimension distance closest point bounded diameter sets quantitative Adiprasito
+23	Helly Lipschitz selection exact additive error cardinality compact convex discs 轨迹分段 有界加速度 速度约束 数据清洗
+24	速度约束 时序数据清洗 轨迹 离群点 加速度 Song Speed constraints temporal cleaning trajectories minimal changes pointwise
+25	trajectory bounded speed acceleration time series cleaning constraints multivariate maximum error Song MTCSC
+26	"finiteness" "almost isometric" Lipschitz selection exact constant 1 compact valued dimension disks core set
+27	"Lipschitz selection" additive epsilon finiteness edge path arboricity disk sequence
+28	set valued Lipschitz "finiteness principle" exact pseudometric space path intervals Whitney Sobolev interpolation bounded second differences second derivative
+29	Fefferman sharp finiteness principle near optimal interpolation counterexample epsilon norm how many points optimal bound needed Fefferman Klartag "sharp"
+30	finiteness constants spline interpolation univariate 2 optimal constants epsilon Fefferman Shvartsman "three points"
+31	site:arxiv.org "finiteness principle" "1+ε" Lipschitz C1,1 interpolation Shvartsman approximate
+32	"Finiteness principle" nearly optimal "Fefferman" 1+epsilon sharp constant counterexample Israel Luli sharp Whitney 1+eps
+33	Helly Lipschitz selections exact constants e finiteness qualitative sharp seminorm Shvartsman Przeslawski additive
+34	"one-dimensional" "finiteness principle" "almost minimal" Whitney seminorm Shvartsman spline exact interval
+35	sharp finiteness principle C1,1 R1 norm optimal bounded interpolation epsilon Whitney 1D extension constant knots Popov
+36	"bounded second differences" "approximation" l infinity minimizing changes interpolation discrete constraints bounded first derivative acceleration
+37	uniform approximation "second differences" extreme points constrained spline sequence data approximation Chebyshev piecewise linear bounded acceleration
+38	"second-order" Lipschitz regression constrained derivatives speed limit uniform constraints line L infinity
+39	Durfee shape-constrained function fitting second order 2019 SIAM 2024 erratum algorithm flaw optimal bounded acceleration time series L∞ 2026
+40	second-order shape constrained function fitting "Durfee" convex hull data structure bounds derivative linear time complexity
