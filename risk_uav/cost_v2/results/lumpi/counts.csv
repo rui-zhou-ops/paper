@@ -1,0 +1,2 @@
+seq,offset,frames,tracks,gt_cars,gt_boxes,roi_boxes,matched,cars_seen,events,candidates,eligible,eligible_events,direct_events,max_scene,sort_majority_hits,sort_one_id_80,sort_mixed,net_majority_hits,net_one_id_80,net_mixed,source_frames,max_dt_ms,corrected,ground_valid,center_valid,common,improved
+lumpi_m4c6,0,8120,3186,599,176768,182693,106215,597,2613,7654,5923,2044,415,0.9581420214,89489,298,29,91114,313,30,24580,16.66388935,277672,182693,182693,106215,98856

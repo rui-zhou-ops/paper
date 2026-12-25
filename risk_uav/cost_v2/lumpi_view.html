@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>汉诺威路口 · 单车轨迹核查</title>
+<style>
+* {
+    box-sizing: border-box
+}
+
+body {
+    background: #0c151d;
+    color: #eff6fa;
+    font: 15px/1.6 "Microsoft Yahei", sans-serif;
+    margin: 0;
+    padding: 18px 3vw 30px;
+    max-width: 1900px;
+    margin: auto
+}
+
+header,
+.flex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap
+}
+
+h1,
+h2 {
+    margin: 0;
+    font-size: 24px;
+    letter-spacing: 1px
+}
+
+h2 {
+    font-size: 17px
+}
+
+header,
+p,
+section {
+    margin: 0 0 12px
+}
+
+main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(320px, 1fr);
+    gap: 18px
+}
+
+section {
+    background: #142330;
+    border: 1px solid #2a4352;
+    padding: 15px;
+    border-radius: 12px
+}
+
+video {
+    width: 100%;
+    background: #080f15;
+    display: block;
+    border-radius: 6px
+}
+
+button,
+select,
+a {
+    color: #e6faf9;
+    background: #243b4a;
+    padding: 7px 11px;
+    border: 1px solid #436172;
+    border-radius: 6px;
+    font: inherit;
+    cursor: pointer;
+    text-decoration: none;
+    max-width: 100%
+}
+
+button:hover,
+a:hover {
+    background: #245565
+}
+
+#play {
+    background: #24dbb3;
+    color: #0c151d;
+    font-weight: bold
+}
+
+p,
+small,
+footer {
+    color: #aec6d5
+}
+
+small {
+    font-size: 13px
+}
+
+.c {
+    color: #32f0c4
+}
+
+.b {
+    color: #ffb13a
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    background: #0d1c27;
+    border-radius: 8px;
+    margin: 10px 0
+}
+
+#err {
+    cursor: crosshair
+}
+
+#msg {
+    min-height: 26px
+}
+
+#car {
+    width: 100%;
+    margin: 12px 0
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: 4px 0 10px;
+    color: #b2c6d2
+}
+
+b {
+    display: block;
+    color: white;
+    font-size: 21px
+}
+
+@media(max-width:1000px) {
+    main {
+        display: block
+    }
+
+    body {
+        padding: 12px
+    }
+
+    h1 {
+        font-size: 20px
+    }
+}
+</style></head>
+<body>
+<header>
+<h1>汉诺威路口　<span class="c">车辆轨迹核查</span>
+</h1>
+<small>LUMPI　/　M4 · C6　/　10 Hz</small>
+</header>
+<main>
+<div>
+<section>
+<video id="v" controls playsinline preload="metadata" src="intersection.mp4" poster="intersection.jpg">
+</video>
+<div class="flex" style="margin-top:12px">
+<button id="play">从该车起点播放</button>
+<button id="prev">前一帧</button>
+<button id="next">后一帧</button>
+<select id="rate">
+<option value=".5">0.5 倍速</option>
+<option selected value="1">原速</option>
+<option value="2">2 倍速</option>
+</select>
+<button id="all">从头看全片</button>
+</div>
+</section>
+<section>
+<div class="flex">
+<h2>单车平面位置误差 · 米</h2>
+<small>点击曲线定位到视频</small>
+</div>
+<canvas id="err" width="1200" height="230">
+</canvas>
+<div id="msg">
+</div>
+</section>
+</div>
+<section>
+<div class="flex">
+<h2 id="count">穿越路口的车辆</h2>
+<select id="order">
+<option value="best">同号覆盖从高到低</option>
+<option value="worst">同号覆盖从低到高</option>
+<option value="time">按入场时间</option>
+</select>
+</div>
+<select id="car">
+</select>
+<div id="stats" class="stats">
+</div>
+<div class="flex">
+<span>○ 三维参考</span>
+<span class="b">框底落地</span>
+<span class="c">框中心 · 0.8 米</span>
+</div>
+<canvas id="map" width="840" height="570">
+</canvas>
+<p>上图按道路平面等比例绘制，横轴为数据集 X，纵轴为 Y。白线起点标有圆点，方块表示终点。每条彩线由该参考车逐帧配对的预测点组成，缺帧或预测编号变化时断开。</p>
+<small>本页只列达到穿越几何条件的参考车。同号覆盖为单个预测编号匹配帧数的最大值占该车参考帧数的比例。它和有配对帧的定位误差分别评价。</small>
+</section>
+</main>
+<footer>本地开发分析　•　Busch, Koetsier &amp; Axmann (2022), LUMPI　•　doi.org/10.25835/z54qcu1b　•　CC BY-NC 3.0　•　图像已叠加跟踪结果与道路投影。</footer>
+<script>
+const records = /*RECORDS*/[],
+    el = id => document.getElementById(id),
+    v = el('v'),
+    car = el('car'),
+    colors = ['#f3f8fc', '#ffb13a', '#32f0c4'];
+let d, mode = 'single';
+const fmt = i => String(Math.floor(i / 600)).padStart(2, '0') + ':' + (i % 600 / 10).toFixed(1).padStart(4, '0');
+
+function sort() {
+    let a = records.slice();
+    if (el('order').value == 'worst') a.reverse();
+    if (el('order').value == 'time') a.sort((a, b) => a.start - b.start);
+    car.replaceChildren(...a.map(q => new Option(fmt(q.start) + '　参考车 ' + q.id + '　·　预测 ' + (q.k < 0 ? '无' : q.k) + '　·　' + (100 * q.hits / q.a.length).toFixed(0) + '%', q.id)));
+    pick()
+}
+
+function pick() {
+    d = records.find(x => x.id == car.value);
+    mode = 'single';
+    v.pause();
+    v.currentTime = d.start / 10 + .002;
+    el('stats').innerHTML = '<span>同号覆盖<b>' + (100 * d.hits / d.a.length).toFixed(1) + '%</b></span><span>配对帧数<b>' + d.matched + ' / ' + d.a.length + '</b></span><span>首尾直距<b>' + d.span + ' m</b></span>';
+    draw()
+}
+
+function draw() {
+    if (!d) return;
+    let n = d.a.length,
+        i = Math.floor(v.currentTime * 10 + 1e-5) - d.start;
+    for (let name of ['map', 'err']) {
+        let a = el(name),
+            c = a.getContext('2d'),
+            w = a.width,
+            h = a.height,
+            road = name == 'map';
+        c.clearRect(0, 0, w, h);
+        c.font = '24px sans-serif';
+        c.lineJoin = 'round';
+        c.lineCap = 'round';
+        const values = j => d.a.flatMap(p => [p[j], p[j + 2], p[j + 4]]).filter(t => t != null);
+        let X = values(0),
+            Y = values(1),
+            mx = (Math.max(...X) + Math.min(...X)) / 2,
+            my = (Math.max(...Y) + Math.min(...Y)) / 2;
+        let scale = Math.min((w - 98) / (Math.max(...X) - Math.min(...X)), (h - 105) / (Math.max(...Y) - Math.min(...Y))),
+            maxE = Math.max(2, Math.ceil(Math.max(...d.a.flatMap(p => p.slice(6, 8)))));
+        c.fillStyle = '#97b6c3';
+        c.lineWidth = 1;
+        c.strokeStyle = '#294453';
+
+        function line(x, y, u, v) {
+            c.beginPath();
+            c.moveTo(x, y);
+            c.lineTo(u, v);
+            c.stroke()
+        }
+        if (road) {
+            for (let k = -30; k <= 30; k++) {
+                let x = w / 2 + (10 * k - mx) * scale,
+                    y = h / 2 - (10 * k - my) * scale;
+                line(x, 0, x, h);
+                line(0, y, w, y)
+            }
+            c.strokeStyle = '#c4d6dc';
+            c.lineWidth = 4;
+            line(24, h - 23, 24 + 10 * scale, h - 23);
+            c.fillText('10 m', 34 + 10 * scale, h - 16)
+        } else {
+            for (let k = 0; k < 3; k++) {
+                let y = h - 42 - k * (h - 65) / 2;
+                line(65, y, w - 25, y);
+                c.fillText(String(k * maxE / 2), 9, y + 6)
+            }
+            c.fillText(fmt(d.start), 65, h - 8);
+            c.fillText(fmt(d.start + n - 1), w - 120, h - 8);
+            if (i >= 0 && i < n) {
+                let x = 65 + (w - 90) * i / (n - 1);
+                c.strokeStyle = '#a2bac6';
+                line(x, 5, x, h - 35)
+            }
+        }
+        for (let k = road ? 0 : 1; k <= 2; k++) {
+            const xy = (p, j) => road ? [w / 2 + (p[k * 2] - mx) * scale, h / 2 - (p[k * 2 + 1] - my) * scale] : [65 + (w - 90) * j / (n - 1), h - 42 - (h - 65) * p[k + 5] / maxE];
+            c.strokeStyle = c.fillStyle = colors[k];
+            c.lineWidth = road ? 4 : 3;
+            c.beginPath();
+            let last = null;
+            d.a.forEach((p, j) => {
+                if (p[road ? 2 * k : k + 5] == null) {
+                    last = null;
+                    return
+                }
+                let [x, y] = xy(p, j);
+                if (last == null || (k && last !== p[8])) c.moveTo(x, y);
+                else c.lineTo(x, y);
+                last = k ? p[8] : 0
+            });
+            c.stroke();
+            if (!k) {
+                let [x, y] = xy(d.a[0], 0);
+                c.beginPath();
+                c.arc(x, y, 9, 0, 7);
+                c.stroke();
+                [x, y] = xy(d.a[n - 1], n - 1);
+                c.fillRect(x - 8, y - 8, 16, 16)
+            }
+            if (i >= 0 && i < n && d.a[i][road ? 2 * k : k + 5] != null) {
+                let [x, y] = xy(d.a[i], i);
+                c.beginPath();
+                c.arc(x, y, road ? 10 : 6, 0, 7);
+                c.fill()
+            }
+        }
+    }
+    let row = d.a[i];
+    el('msg').textContent = !row ? '视频当前时刻在所选车辆的参考区间外。' : fmt(d.start + i) + '　' + (row[6] == null ? '无有效配对位置' : '预测编号 ' + row[8] + '　　框底 ' + row[6].toFixed(2) + ' m　　框中心 ' + row[7].toFixed(2) + ' m')
+}
+
+function tick() {
+    if (!v.paused) {
+        if (mode == 'single' && d && v.currentTime >= (d.start + d.a.length) / 10) {
+            v.pause();
+            v.currentTime = (d.start + d.a.length - 1) / 10 + .002
+        }
+        draw();
+        requestAnimationFrame(tick)
+    }
+}
+v.onplay = tick;
+v.onseeked = draw;
+v.onpause = draw;
+car.onchange = pick;
+el('order').onchange = sort;
+el('count').textContent = '穿越路口的 ' + records.length + ' 辆车';
+el('play').onclick = () => {
+    pick();
+    v.play()
+};
+el('rate').onchange = e => v.playbackRate = +e.target.value;
+el('all').onclick = () => {
+    mode = 'all';
+    v.currentTime = 0;
+    v.play()
+};
+for (let [id, step] of [
+        ['prev', -1],
+        ['next', 1]
+    ]) el(id).onclick = () => {
+    v.pause();
+    v.currentTime = Math.max(0, Math.floor(v.currentTime * 10 + .001) + step) / 10 + .002
+};
+el('err').onclick = e => {
+    v.pause();
+    v.currentTime = (d.start + Math.round((d.a.length - 1) * Math.max(0, Math.min(1, (e.offsetX / e.target.clientWidth * 1200 - 65) / 1110)))) / 10 + .002
+};
+if (records.length) sort()
+</script></body></html>

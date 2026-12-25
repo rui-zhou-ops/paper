@@ -1,0 +1,5 @@
+seq,offset,method,events,auto,manual,failed,unknown,wrong,returns,skip,direct,risk,predicted_loss,passes
+lumpi_m4c6,0,fixed2,2613,131,2482,98,98,0,0,0,33,0.7480916031,,False
+lumpi_m4c6,0,score,2613,511,2102,327,326,1,0,6,178,0.6399217221,,False
+lumpi_m4c6,0,count,2613,97,2516,40,39,1,0,0,57,0.412371134,0.09991419607,False
+lumpi_m4c6,0,net,2613,97,2516,41,40,1,0,0,56,0.4226804124,0.09997712869,False
