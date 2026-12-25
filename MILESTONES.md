@@ -75,6 +75,7 @@
 | 2026-12-24 21:19–21:35 | 节点 25 补充 L · [约定](risk_uav/cost_v2/SELECT25_PLAN.md) · [高分误判与选择后校准](risk_uav/cost_v2/SELECT25.md) · [理论及反例](risk_uav/cost_v2/SELECT25_THEORY.md) · [复现](risk_uav/cost_v2/SELECT25_REPRO.md) · [汇总](risk_uav/cost_v2/results/select25/) | 仅开发四批，16 项消融加两个对照。RS 初选 2/43，RSPG 仅剩 1 条，S 为 5/79。排序与整体位移分开验证，联合容量下界筛查不保证可实现。保留原 10% 及全部对照，无新视频，未启动节点 26。16 项测试及公开复算通过。 |
 | 2026-12-24 21:49–22:04 | 节点 25 补充 M · [约定](risk_uav/cost_v2/NEST25_PLAN.md) · [嵌套风险和匹配](risk_uav/cost_v2/NEST25.md) · [证明与反例](risk_uav/cost_v2/NEST25_THEORY.md) · [复算](risk_uav/cost_v2/NEST25_REPRO.md) · [汇总](risk_uav/cost_v2/results/nest25/) | 原四批开发数据，12 种配置。主方案 CST 仅自动 1 条，P 为 7/112，仍多留 152 项人工。保序消除矛盾，未改善同量选择。原 10% 和全部对照不变，联合目标未通过。公开核验及 15 项测试通过。无新验证，节点 26 未启动。 |
 | 2026-12-24 22:14–22:34 | 节点 25 补充 N · [约定](risk_uav/cost_v2/EVID25_PLAN.md) · [证据、排序和自适应保序](risk_uav/cost_v2/EVID25.md) · [上界与证明](risk_uav/cost_v2/EVID25_THEORY.md) · [复现](risk_uav/cost_v2/EVID25_REPRO.md) · [汇总](risk_uav/cost_v2/results/evid25/) | 仅原四批开发数据。10 种配置均未达联合目标。ERW 为 10/124，仍多留 140 项人工，第 22 批 7/61 超标。事后两种界均给出第 19 批严格通过容量至多 101 条，至少需 105 条。原 10% 与对照不变，公开核验及 13 项测试通过，未消耗新验证视频，节点 26 未启动。 |
+| 2026-12-25 11:25–11:41 | 固定机位路口探索 · [约定](risk_uav/cost_v2/FIXED_PILOT_PLAN.md) · [报告与数据集](risk_uav/cost_v2/FIXED_PILOT.md) · [公开汇总](risk_uav/cost_v2/results/fixed_pilot/) | Urban Tracker 两段共 2,002 帧。低位和高位主跟踪参考框覆盖为 88.14% 和 31.77%。低位净收益与固定两帧均无自动，高位分别 0/5 与 0/9，净收益多留 4 项人工。原联合目标未过。只复现像素轨迹，无新工时或独立验证。无人机补充 O、节点 26 均未启动。 |
 
 ## 从仓库根目录运行
 

@@ -1,0 +1,5 @@
+seq,tracker,boxes,tracks,matched,seen,majority_hits,one_id_80,mixed
+fix_rene,sort,4011,146,2569,21,1879,3,0
+fix_rene,byte,7841,36,3889,21,3703,5,0
+fix_sherbrooke,sort,4197,27,1776,15,1691,9,0
+fix_sherbrooke,byte,4262,26,1658,15,1652,7,0

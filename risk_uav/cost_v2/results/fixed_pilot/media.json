@@ -1,0 +1,14 @@
+{
+  "fix_sherbrooke": {
+    "fps": 30.0,
+    "full_rows": 12466,
+    "roi_rows": 4197,
+    "frames": 1001
+  },
+  "fix_rene": {
+    "fps": 29.97002997002997,
+    "full_rows": 10683,
+    "roi_rows": 4011,
+    "frames": 1001
+  }
+}

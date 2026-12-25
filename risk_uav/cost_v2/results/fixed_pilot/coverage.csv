@@ -1,0 +1,7 @@
+seq,offset,frames,tracks,gt_cars,gt_boxes,roi_boxes,matched,cars_seen,events,candidates,eligible,eligible_events,direct_events,max_scene,sort_majority_hits,sort_one_id_80,sort_mixed,net_majority_hits,net_one_id_80,net_mixed
+fix_rene,0,1001,146,27,8087,4011,2569,21,99,162,132,80,39,0.924547374234,1879,3,0,1966,3,0
+fix_rene,-1,1001,146,27,8067,4011,2562,21,99,162,132,80,39,0.924547374234,1873,3,0,1960,3,0
+fix_rene,1,1001,146,27,8087,4011,2574,21,99,162,132,80,39,0.924547374234,1883,3,0,1970,3,0
+fix_sherbrooke,0,1001,27,15,2015,4197,1776,15,8,9,7,6,0,0.815556419764,1691,9,0,1691,9,0
+fix_sherbrooke,-1,1001,27,15,2015,4197,1758,15,8,9,7,6,0,0.815556419764,1673,9,0,1673,9,0
+fix_sherbrooke,1,1001,27,15,2015,4197,1771,15,8,9,7,6,0,0.815556419764,1686,9,0,1686,9,0
