@@ -1,0 +1,236 @@
+{
+  "features": {
+    "box": [
+      "dist",
+      "sens",
+      "perpx",
+      "sidepx",
+      "bearing",
+      "ph",
+      "pw",
+      "h",
+      "w",
+      "aspect",
+      "margin",
+      "edge",
+      "overlap",
+      "pw_middle",
+      "pw_relative",
+      "pw_iqr",
+      "pw_anchor",
+      "pw_ratio",
+      "ph_middle",
+      "ph_relative",
+      "ph_iqr",
+      "ph_anchor",
+      "ph_ratio",
+      "aspect_middle",
+      "aspect_relative",
+      "aspect_iqr",
+      "aspect_anchor",
+      "aspect_ratio",
+      "anchor_n",
+      "anchor_dist",
+      "from_h",
+      "from_w",
+      "box_n",
+      "box_range",
+      "median_overlap"
+    ],
+    "main": [
+      "dist",
+      "sens",
+      "perpx",
+      "sidepx",
+      "bearing",
+      "ph",
+      "pw",
+      "h",
+      "w",
+      "aspect",
+      "margin",
+      "edge",
+      "overlap",
+      "pw_middle",
+      "pw_relative",
+      "pw_iqr",
+      "pw_anchor",
+      "pw_ratio",
+      "ph_middle",
+      "ph_relative",
+      "ph_iqr",
+      "ph_anchor",
+      "ph_ratio",
+      "aspect_middle",
+      "aspect_relative",
+      "aspect_iqr",
+      "aspect_anchor",
+      "aspect_ratio",
+      "anchor_n",
+      "anchor_dist",
+      "from_h",
+      "from_w",
+      "box_n",
+      "box_range",
+      "median_overlap",
+      "speed",
+      "acc",
+      "radial",
+      "cosine",
+      "turn",
+      "duration",
+      "shift"
+    ],
+    "move": [
+      "dist",
+      "sens",
+      "perpx",
+      "sidepx",
+      "bearing",
+      "ph",
+      "pw",
+      "h",
+      "w",
+      "aspect",
+      "margin",
+      "edge",
+      "overlap",
+      "speed",
+      "acc",
+      "radial",
+      "cosine",
+      "turn",
+      "duration",
+      "shift"
+    ]
+  },
+  "folds": {
+    "08": {
+      "fit": 52665,
+      "predict": 7080,
+      "train": [
+        "09",
+        "10",
+        "13"
+      ]
+    },
+    "09": {
+      "fit": 36130,
+      "predict": 26237,
+      "train": [
+        "08",
+        "10",
+        "13"
+      ]
+    },
+    "10": {
+      "fit": 37772,
+      "predict": 26842,
+      "train": [
+        "08",
+        "09",
+        "13"
+      ]
+    },
+    "13": {
+      "fit": 50271,
+      "predict": 10073,
+      "train": [
+        "08",
+        "09",
+        "10"
+      ]
+    }
+  },
+  "methods": [
+    "H",
+    "R",
+    "T",
+    "J",
+    "Jm",
+    "K",
+    "Y",
+    "G",
+    "KB",
+    "D",
+    "A",
+    "W",
+    "Wbox",
+    "Wmove",
+    "Wdirect",
+    "Whalf",
+    "Wraw",
+    "WB"
+  ],
+  "paths": 1627,
+  "plan": "ade2e767fa758971227a54d698ec196d2ceb391678b3266efb13094c22680f5f",
+  "positions": "483c21f1a9e4d9ea370aa74c0f8832a6e723da59b1acd6dd23e1fc56b665bd72",
+  "predictions": 70232,
+  "solver": {
+    "W": {
+      "accel": 3,
+      "converged": true,
+      "delta": 7.232331879035569e-07,
+      "final": 2374.2494937201263,
+      "initial": 16563187.937513325,
+      "iterations": 17,
+      "robust": true,
+      "speed": 0
+    },
+    "Wbox": {
+      "accel": 3,
+      "converged": true,
+      "delta": 5.786899728246677e-07,
+      "final": 2651.961747823082,
+      "initial": 20544371.728380732,
+      "iterations": 19,
+      "robust": true,
+      "speed": 0
+    },
+    "Wdirect": {
+      "accel": 3,
+      "converged": true,
+      "delta": 7.48476517864862e-07,
+      "final": 1703.2003454528908,
+      "initial": 7877863.671250781,
+      "iterations": 16,
+      "robust": true,
+      "speed": 0
+    },
+    "Whalf": {
+      "accel": 3,
+      "converged": true,
+      "delta": 6.628294503896312e-07,
+      "final": 2514.5318785898344,
+      "initial": 17859632.8273498,
+      "iterations": 18,
+      "robust": true,
+      "speed": 0
+    },
+    "Wmove": {
+      "accel": 3,
+      "converged": true,
+      "delta": 3.674958513580342e-07,
+      "final": 2490.4122276913204,
+      "initial": 17598672.46401115,
+      "iterations": 18,
+      "robust": true,
+      "speed": 0
+    },
+    "coarse": {
+      "accel": 3,
+      "converged": true,
+      "delta": 8.648550039263964e-07,
+      "final": 3771.1322012849623,
+      "initial": 12628873.86993883,
+      "iterations": 18,
+      "robust": true,
+      "speed": 0
+    }
+  },
+  "sources": {
+    "5": "959ed28567ace1e9c737578fc74b238026d4963f7a0ab814e7b051c01e577e98",
+    "8": "bc4f0903c97f6c5ca6cd699c793ae642820f5bb0ee91e411b2c2f0af1fc2d6e9",
+    "9": "a683259143551308672a9c8c2ae4ef3d604665fe31b7bb31c8de7c219c3d894b"
+  }
+}

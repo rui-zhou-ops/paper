@@ -89,6 +89,7 @@
 | 2026-12-25 16:24–16:34 | 固定机位第七阶段 · [预定方案](risk_uav/cost_v2/SPACE7_PLAN.md) · [固定配对下的运动可行性与超限次数](risk_uav/cost_v2/SPACE7.md) · [汇总](risk_uav/cost_v2/results/space7/) | 给定配对时刻速度 30 m/s、加速度 8 m/s² 上限，最大误差最优约 29.98 m，超 10、20 m 分别最少 59、11 次。只作事后能力诊断。 |
 | 2026-12-25 16:34–16:37 | 固定机位第八阶段 · [预定方案](risk_uav/cost_v2/SPACE8_PLAN.md) · [有符号径向偏差的跨路口外推](risk_uav/cost_v2/SPACE8.md) · [汇总](risk_uav/cost_v2/results/space8/) | D 等路口均值 1.418 m、超 10 m 共 280 次，远端 3.393 m、最大 81.50 m。相对 G、K 均未通过。 |
 | 2026-12-25 16:37–16:40 | 固定机位第九阶段 · [预定方案](risk_uav/cost_v2/SPACE9_PLAN.md) · [方向相关的运动估计](risk_uav/cost_v2/SPACE9.md) · [汇总](risk_uav/cost_v2/results/space9/) | 远端横向绝对误差 7.73 → 6.16 cm，但径向仍约 3.67 m，超 10 m 的 302 次不变。未替代 K。 |
+| 2026-12-25 16:41–16:44 | 固定机位第十阶段 · [预定方案](risk_uav/cost_v2/SPACE10_PLAN.md) · [跨帧车框尺寸与运动特征](risk_uav/cost_v2/SPACE10.md) · [汇总](risk_uav/cost_v2/results/space10/) | W 全参考 2 m 内命中比 K 多 734 次，超 10 m 也多 8 次。远端长段均值改善，短段退步，未替代 K。 |
 
 ## 从仓库根目录运行
 

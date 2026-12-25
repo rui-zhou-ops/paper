@@ -1,0 +1,139 @@
+{
+  "baseline": "K",
+  "bounded": {
+    "far": true,
+    "far_macro": false,
+    "far_over": false,
+    "macro": true,
+    "max": false,
+    "over": false,
+    "passed": false,
+    "sites": false,
+    "tail": true
+  },
+  "decision": {
+    "A": {
+      "far": false,
+      "far_macro": false,
+      "far_over": false,
+      "macro": true,
+      "max": false,
+      "over": false,
+      "passed": false,
+      "sites": false,
+      "tail": true
+    },
+    "D": {
+      "far": true,
+      "far_macro": false,
+      "far_over": false,
+      "macro": false,
+      "max": true,
+      "over": false,
+      "passed": false,
+      "sites": false,
+      "tail": true
+    },
+    "G": {
+      "far": true,
+      "far_macro": false,
+      "far_over": false,
+      "macro": true,
+      "max": false,
+      "over": false,
+      "passed": false,
+      "sites": false,
+      "tail": true
+    },
+    "H": {
+      "far": true,
+      "far_macro": true,
+      "far_over": true,
+      "macro": true,
+      "max": false,
+      "over": true,
+      "passed": false,
+      "sites": true,
+      "tail": true
+    },
+    "J": {
+      "far": true,
+      "far_macro": true,
+      "far_over": false,
+      "macro": true,
+      "max": true,
+      "over": false,
+      "passed": false,
+      "sites": false,
+      "tail": true
+    },
+    "Jm": {
+      "far": true,
+      "far_macro": true,
+      "far_over": false,
+      "macro": true,
+      "max": false,
+      "over": false,
+      "passed": false,
+      "sites": true,
+      "tail": true
+    },
+    "K": {
+      "far": false,
+      "far_macro": false,
+      "far_over": false,
+      "macro": true,
+      "max": false,
+      "over": false,
+      "passed": false,
+      "sites": false,
+      "tail": true
+    },
+    "R": {
+      "far": true,
+      "far_macro": true,
+      "far_over": true,
+      "macro": true,
+      "max": false,
+      "over": true,
+      "passed": false,
+      "sites": true,
+      "tail": true
+    },
+    "T": {
+      "far": true,
+      "far_macro": true,
+      "far_over": true,
+      "macro": true,
+      "max": false,
+      "over": true,
+      "passed": false,
+      "sites": true,
+      "tail": true
+    },
+    "Y": {
+      "far": true,
+      "far_macro": true,
+      "far_over": true,
+      "macro": true,
+      "max": false,
+      "over": true,
+      "passed": false,
+      "sites": true,
+      "tail": true
+    }
+  },
+  "far_sites": false,
+  "primary": "W",
+  "references": "cf4f80c23505108c037c97447a64f920230b41b209ca0c45817195f629bfa9f8",
+  "solver": "4f0bf24ba03e0611666f9fe144d222f8d2cfef3cd3e6d5c91be02ca39a24974f",
+  "tables": {
+    "durations": "af4910041ad7437771e0dac68f0f684d0e0617f47bf11664d06a205e7bfff9bc",
+    "kinematics": "bfd11a7873aae140fb8905637f1295b23ede0bd955e5ad2ca33b24c61a89b19b",
+    "macro": "5ee8e57242772de3ba6f20cf859de5b899cad98582b799ecead93d8189ddc1a6",
+    "position": "b489952df00838af27138249a2829fb3f1f140b07957b9b0d399f2d9c5aa64af",
+    "sequences": "53bc143d7fccf151f0352c6a26f5d0203ae10647a70b6b4e186ce984b1daca6b",
+    "subgroups": "bf8c497458e3599f2124cf3832adcb276a2dca926069dd894d49590b87d8908e",
+    "units": "ce93402d4c0a671d1104943b6952d6d495f2eac98a0b81ba1d306a73f0d951c3"
+  }
+}
