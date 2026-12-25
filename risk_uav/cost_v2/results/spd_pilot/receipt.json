@@ -1,0 +1,22 @@
+{
+  "n": 30,
+  "plan": "02a013c9ce68efc6220e363ea80ff444ec5b4aa4a300215f2c0e8983b92c3106",
+  "frames": "854c0e55f23cb4661a2ba1ac03440da9c10c386df929923daf8184dfe1c6094e",
+  "metadata": "2fc0c35d8bcd8c735e748e790f79e118f8e576c4306c3f7c27794844a27c4372",
+  "cloud": "b6b48a9bd2cad064df2b3c523576b1c23132cc11c397918c8a137d76d7a83bc2",
+  "road_map": "8660655ae17d4b238645fffe8fc942f0313c2f89530e8cda1459aff93d3dd6d7",
+  "ground": [
+    -0.0003370834430008278,
+    0.0011759496048409565,
+    -1.6636483478658606
+  ],
+  "hashes": {
+    "front/spd_yizhuang09/sort.txt": "b168f095d034daeaae125d1b04f2339d9559a9491209ca1bbfbb0050d82856bf",
+    "front/spd_yizhuang09/detections.txt": "7b8946eda4d21dee7b98ae62ce111a8c5ca9f241d7e699fd73e83827f94f1fee",
+    "front/spd_yizhuang09/byte.txt": "e1f4a10111c49e5f9079cafa8884a10eb69453cea191f08e8f51b1497536a750",
+    "locked/lock.json": "44c8e3988b2aa8a2d5c2fe175ca98c1e1144579306d22f4ba376ab9aeb3c9a58",
+    "evidence/lock.json": "27fb45db0fe9363be43a2f72d0934af31ae741f9976784fc9d9e017ac8ea28d8",
+    "pred/lock.json": "66875c3ee63bd6d0fc1b034e21ed7eeb6d3f03bf4f160163047427af0da1e358",
+    "pixels_world.csv": "22376289d146c6371f25c8ed374919fc3566ce636e8aa098c3be0630f68cc6ad"
+  }
+}
