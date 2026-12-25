@@ -1,0 +1,43 @@
+"Lipschitz" "finiteness principle" almost isometric Lipschitz selections 1+epsilon finiteness balls real line Fefferman Shvartsman
+Lipschitz selections convex bodies optimal constant no finiteness principle exact selection balls time dimension metric counterexample sharp seminorm
+"isometric" Lipschitz selection finiteness principle euclidean disk necessary constant counterexample path
+Whitney extension sharp constant 1+epsilon Fefferman optimal finiteness not exists seminorm counterexample jets Wells C1,1 exact algorithm
+finiteness principle almost isometric Lipschitz selection counterexample bounded degree turns k checking local extension real domain infinite nonexistence 1+epsilon
+optimal lipschitz constant selection interval plane sweep disks Hausdorff trajectory exact Lipschitz constant checking every subset
+uniform approximation linear functions data planar vector-valued Chebyshev approximation best straight line velocity minimum maximum deviation alternation Helly subset
+Helly theorem affine fitting balls constraints vector valued Chebyshev approximation reference sets dimensionality extremal points uniform weighted
+Quantitative Helly dimension-free approximation convex sets selection tolerance bounds approximate Helly theorem unit balls planar discs
+bounded speed movement trajectory through ordered disks imprecise points shortest time local consistency physically consistent imprecise data speed trajectory reachability uncertainty subsequences arbitrary size
+minimum number cuts removing forbidden intervals trajectory segmentation robust infeasibility witness hypergraph greedy packing piercing intervals Gallai
+最大物理一致轨迹 速度约束 加速度约束 轨迹分段 误差上界 时间序列清洗 轨迹修复 位置误差
+"Helly" "Lipschitz selection" counterexamples optimal Lipschitz constant exact finite subsets Hilbert space Johnston metric projection gamma line
+"Finiteness Principle" "Lipschitz" almost optimal Fefferman exact seminorm Shvartsman exponentially large subset Lipschitz selections finiteness constant negative results
+"1-Lipschitz selection" Helly disks time Euclidean planar exact Lipschitz selection sequence counterexample
+Gallai interval piercing theorem maximum number of disjoint intervals transversal number elementary proof theorem arxiv Kaiser
+minimal infeasible subsystems hitting set cover separation constraints MaxFS Chinneck Parker hitting cuts paper
+exact algorithm maximum consensus infeasible subsets geometric vision Chin infeasible subset removal conflict graph
+Helly theorem convex sets in R^d intersection d+1 affine constraints convexity approximate Helly Barany Matousek
+Lipschitz selection metric plane balanced refinement Shvartsman sharp finiteness seminorm factor 1 all subsets counterexample algorithm planar 2025
+speed constraints planar time series acceleration constraint trajectory error repairing minimum modification ball outliers China Song
+trajectory accuracy estimates curvature bound second derivative error chord linear interpolation bound twice differentiable norm h squared 8 interpolation numerical analysis
+Time series cleaning stream data speed and acceleration constraints paper acceleration bounds song multidimensional speed time series error repair minimum edits arxiv
+interval packing hitting set minimax bottleneck segmentation time series monotone minimum number segments feasible solution maximum error DP minimax piecewise approximation
+"robust" "maximum feasible subsystem" constraint uncertainty perturbations infeasibility maxFS inner outer robust feasible systems radius infeasibility
+inverse optimization perturbation minimum norm constraint cause infeasibility robust distance infeasibility inconsistent linear programming IIS cover maximal infeasible subsystem
+"radius of robust feasibility" uncertain linear programs Farkas duality probability constraints Goberna robust optimization
+trajectory simplification robust uncertainty worst case realization disks Hausdorff Fréchet curves segmentation imprecise vertices worst best case uncertainty segments
+minimax trajectory segmentation under uncertainty intervals best worst case indecisive points simplification imprecise trajectories uncertain curve worst case
+"uncertain" trajectories "physical" speed constraints bounded uncertainty maximum consistent tracking temporal
+Gallai theorem closed intervals pairwise disjoint piercing number equality maximal disjoint intervals arxiv theorem Gallai match
+Helly theorem convex intersections d+1 classical theorem chapter pdf convex geometry arxiv
+minimax theorem Sion theorem compact convex affine bilinear von Neumann pdf
+piecewise linear second differences vector approximation by affine function sup norm diameter chord error best affine approximant bounded second derivative 1/16 1/12 uniform convex
+"best linear approximation" uniform norm bound second derivative one sixteenth chord error approximate Green function affine functions vector-valued
+轨迹清洗 速度 加速度 时间序列 最小 修改 点数 三点 约束 凸优化 有界误差
+"local to global" "Lipschitz selections" exact Lipschitz extensions fixed Lipschitz constant Fefferman finiteness Helly balls disks selection additive loss theorem
+小误差 轨迹分段 最小分段数 有界误差 速度约束 运动学 轨迹数据清洗 物理一致性 轨迹
+"Gallai" "intervals" matching piercing number equal theorem site:arxiv.org
+"best linear approximation" "1/16" bounded second derivative Chebyshev sharp uniform approximation interpolation affine
+"1/16" vector valued functions best affine approximation second derivative Chebyshev polynomial degree one derivative bound approximation theory
+discrete Chebyshev polynomials monic least deviation integer grid second differences minimax approximation degree two uniform on equidistant points discrete Chebychev theorem
+Chebyshev interpolation two nodes error bound f second derivative monic minimax 16 approximation polynomial math university
