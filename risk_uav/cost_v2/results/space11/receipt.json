@@ -1,0 +1,22 @@
+{
+  "decision": {
+    "E3": {
+      "over": false,
+      "over20": true,
+      "passed": false,
+      "sites": false
+    },
+    "distance": {
+      "over": false,
+      "over20": true,
+      "passed": false,
+      "sites": false
+    }
+  },
+  "references": "cf4f80c23505108c037c97447a64f920230b41b209ca0c45817195f629bfa9f8",
+  "solver": "8fce805644139ace13bfcccb58c0133599964f0bc786ef376f9b67306146d5e2",
+  "tables": {
+    "events": "0cdb39313a960e0e7adb1495972f7f441fa5a841fc5260b38f1cb061b4e2acd8",
+    "flags": "dae21dc3ae94a086d3d70541c968dee31a2fd4957478e9c33667ebdedce48f65"
+  }
+}
