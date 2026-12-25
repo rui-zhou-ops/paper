@@ -1,0 +1,88 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>固定机位 02 · 路面和车辆定位</title>
+<style>
+*{box-sizing:border-box}body{background:#edf2f4;color:#142d40;font:15px/1.56 "Segoe UI","Microsoft YaHei",sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main{max-width:1400px;margin:auto;padding:24px 30px}.row,nav,header{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}nav{justify-content:flex-start}
+h1{font-size:27px;margin:5px 0;line-height:1.4}h2{font-size:18px;margin:0}.tag{letter-spacing:1.6px;color:#11756c;font-size:13px;font-weight:650}
+small,.note,footer{color:#546f81;font-size:13px}.note{margin-top:8px}footer{margin-top:12px}
+select,a,button{background:white;border-radius:7px;border:1px solid #c8d7dd;padding:7px 11px;color:#1b4159;cursor:pointer;text-decoration:none;font:inherit;font-size:14px}
+a:hover,button.on{background:#126e68;border-color:#126e68;color:white}header{margin-bottom:17px}
+section{border:1px solid #d2e1e6;border-radius:12px;padding:17px 20px;background:white;min-width:0}section>.row:first-child{margin-bottom:10px}
+.wrap{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.wide{grid-column:1/-1}.summary{display:grid;grid-template-columns:repeat(4,1fr);border-radius:12px;background:#102e43;color:white;gap:5px;padding:17px 8px;margin-top:14px}
+.summary>div{padding-left:20px;border-left:1px solid #425f72}.summary>div:first-child{border:0}.summary small{color:#c8dce4}.summary b{display:block;font-weight:600;font-size:23px}.summary em{font-style:normal;color:#79e2cc}
+.good{color:#067368}.warn{color:#af461e}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;text-align:right;font-size:14px}
+td,th{padding:7px 6px;border-bottom:1px solid #e4ecf0;white-space:nowrap}th{font-size:13px;font-weight:500;color:#52697c}td:first-child,th:first-child{text-align:left}
+.mark{background:#eef8f6}td:nth-child(1){font-weight:500}td.val{font-weight:600}b{font-weight:600}
+.line{display:grid;grid-template-columns:136px 1fr 68px;gap:10px;margin:12px 0;align-items:center;font-size:14px}.bg{border-radius:3px;background:#f1f4f5}.strip{border-radius:3px;height:16px}.line b{text-align:right}
+#notice{border-radius:8px;background:#faf0e6;color:#803e20;padding:9px 13px;margin-top:14px;font-size:14px}.key{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:7px}
+canvas{width:100%;display:block;cursor:crosshair}.small{font-size:13px}#plot label{font-size:13px;color:#5a7283}#plot nav{margin:4px 0}#hover{min-height:25px;font-size:13px;padding:4px 0}
+@media(max-width:920px){main{padding:12px}.wrap{grid-template-columns:1fr}.summary{grid-template-columns:1fr 1fr;padding:12px;row-gap:14px}.summary>div{border:0;padding-left:0}.summary b{font-size:18px}section{padding:13px}h1{font-size:22px}.line{grid-template-columns:122px 1fr 62px;gap:6px}.line b{font-size:13px}nav{gap:6px}}
+</style></head><body><main>
+<header><div><div class="tag">北京亦庄　 /　 固定机位 02　 /　 V2X-SEQ SPD</div>
+<h1>多帧点云能否改善远距离车辆定位？</h1>
+<small>仅用四个开发路口 · 49 段 · 7,480 帧点云 · 58,946 次车辆配对　｜　06、16 继续封存</small></div><nav id="links" hidden></nav></header>
+<div class="row"><nav id="choose"><button class="on" value="S">预定曲面 S</button><button value="R">事后融合 R</button><button value="F">事后回退 F</button><button value="M">事后均分 M</button></nav>
+<nav><label for="band">前向距离</label><select id="band"><option value="all">全部距离</option><option value="90+">≥ 90 米</option><option value="120+">≥ 120 米</option><option value="0-30">＜ 30 米</option><option value="30-60">30 至 60 米</option><option value="60-90">60 至 90 米</option><option value="90-120">90 至 120 米</option></select></nav></div>
+<div id="stats" class="summary"></div><div id="notice"></div>
+<div class="wrap">
+<section><div class="row"><h2>每一步对定位的影响</h2><small>四路口等权平均误差 · 米</small></div><div id="bars"></div>
+<div class="note">A 对齐每帧与首帧的坐标，P 使用其他序列的融合平面，S 在 P 上增加局部曲面。三者各自重新拟合有效高度。</div></section>
+<section><div class="row"><h2>各路口与第一阶段 H 对比</h2><small id="scope"></small></div>
+<div class="scroll"><table><thead><tr><th>路口</th><th>配对数</th><th>平均误差 · 米</th><th>P90 · 米</th><th>超过 10 米</th></tr></thead><tbody id="sites"></tbody></table></div><div class="note">末行将全部配对合并，配对数多的路口占比更大。上方两项平均指标对路口等权。</div></section>
+<section class="wide"><div class="row"><h2>误差半径是否覆盖参考位置？</h2><nav><label for="method">坐标</label><select id="method"><option value="S">预定曲面 S</option><option value="H">第一阶段 H</option><option value="R">事后融合 R</option></select></nav></div>
+<div class="scroll"><table><thead><tr><th>半径计算方式</th><th>08 覆盖率</th><th>09 覆盖率</th><th>10 覆盖率</th><th>13 覆盖率</th><th>合并覆盖率</th><th>平均半径 · 米</th><th>分位损失 · 米</th></tr></thead><tbody id="rad"></tbody></table></div>
+<div class="note" id="legend"></div></section>
+<section id="plot"><div class="row"><h2>构图用的稳定低处回波</h2><nav>
+<select id="mapsite" aria-label="构图路口"><option>08</option><option>09</option><option>10</option><option selected>13</option></select><select id="part" aria-label="地图分组"><option value="0">地图 0</option><option value="1" selected>地图 1</option></select></nav></div>
+<canvas width="1230" height="531" id="map"></canvas><div id="hover"></div><div class="note" id="mapdesc"></div></section>
+<section id="sub"><div class="row"><h2>曲面有多少点云支持？</h2><small>同一组配对 · 只比较 H 和 S</small></div>
+<div class="scroll"><table><thead><tr><th>初始投影附近</th><th>配对</th><th>占比</th><th>均值 H → S</th><th>超 10 米</th></tr></thead><tbody id="sup"></tbody></table></div>
+<div class="note">直接支持表示初始位置落在可用网格内。邻近支持表示周边有网格。无支持时曲面退回融合平面，但 S 仍使用重新训练的高度模型，可能与 H 不同。</div>
+<div class="row" style="margin:15px 0 6px"><h2>跨序列高度核查</h2><small>所有距离 · 厘米</small></div>
+<div id="ground" class="small"></div><div class="note">两半序列互相核对。方向重复的网格分别计数。低处回波可能包含路缘和静止物体，无法替代地面测量。</div></section>
+</div><footer>按整路口留出拟合位置与半径，建图用同机位的另一半序列。真实距离仅用于分组。所有结果均为开发评价，事后方案单列，不代表身份复接或人工节时效果。</footer>
+</main><script>
+const D=/*DATA*/null,$=id=>document.getElementById(id),fmt=(x,n=2)=>x===''?'—':Number(x).toFixed(n),pct=x=>fmt(x*100,2)+'%';
+const pos=D.position.concat(D.fallback),unc=D.uncertainty.concat(D.containment),names=['08','09','10','13'],labels={H:'H　第一阶段',A:'A　首帧对齐',P:'P　多帧平面',S:'S　局部曲面',R:'R　按支持融合',M:'M　等权平均',F:'F　无支持回退'};
+let test='S',band='all';
+const get=(m,site='all')=>pos.find(z=>z.site===site&&z.method===m&&z.band===band),avg=(m,k='mean')=>names.reduce((p,v)=>p+Number(get(m,v)[k])/4,0);
+const cell=(x,y,d=2)=>'<td class="'+(+y>+x?'warn':+y<+x?'good':'')+'">'+fmt(x,d)+' → '+fmt(y,d)+'</td>';
+if(D.links){$('links').hidden=false;$('links').innerHTML='<a href="tracks_S.html">逐车核查 S ↗</a><a href="tracks_R.html">逐车核查 R ↗</a>'}
+function draw(){
+band=$('band').value;let h=get('H'),e=get(test);
+$('stats').innerHTML=[['路口等权均值 · 米',fmt(avg('H'),3),fmt(avg(test),3)],['路口等权 P90 · 米',fmt(avg('H','p90'),3),fmt(avg(test,'p90'),3)],['误差超过 10 米 · 次',h.over,e.over],['全参考配对且 ≤ 2 米',pct(h.full),pct(e.full)]].map(([l,x,y],i)=>'<div><small>'+l+'</small><b>'+x+' → <em style="color:'+((parseFloat(y)-parseFloat(x))*(i===3?-1:1)>0?'#ffba8b':'#79e2cc')+'">'+y+'</em></b></div>').join('');
+let bad=names.filter(s=>+get(test,s).mean>+get('H',s).mean);
+$('notice').textContent=(test==='S'?'预定主方案未通过替换条件。':'此处为事后检验。')+'当前范围中，'+(bad.length?'路口 '+bad.join('、')+' 的均值上升。':'四个路口均值均未上升。')+'超过 10 米的误差消除 '+e.fixed+' 次，新增 '+e.new+' 次。';
+let list=['H','A','P','S'];if(test!=='S')list.push(test);
+let mx=Math.max(...list.map(m=>avg(m)));$('bars').innerHTML=list.map(m=>'<div class="line"><span>'+labels[m]+'</span><div class="bg"><div class="strip" style="background:'+(m===test?'#0b8077':m==='H'?'#56708c':'#a6b8c5')+';width:'+100*avg(m)/mx+'%"></div></div><b>'+fmt(avg(m),3)+'</b></div>').join('');
+$('scope').textContent='H → '+test;
+$('sites').innerHTML=names.concat('all').map(s=>{let a=get('H',s),b=get(test,s);return '<tr><td>'+(s==='all'?'合并':s)+'</td><td>'+a.n+'</td>'+cell(a.mean,b.mean,3)+cell(a.p90,b.p90)+cell(a.over,b.over,0)+'</tr>'}).join('');
+$('sup').innerHTML=['direct','nearby','none'].map((k,i)=>{let t=D.support.find(t=>t.site==='all'&&t.band===band&&t.source===k);return '<tr><td>'+['直接支持','邻近支持','无支持'][i]+'</td><td>'+t.n+'</td><td>'+pct(t.n/h.n)+'</td>'+cell(t.H,t.S)+cell(t.H_over,t.S_over,0)+'</tr>'}).join('');radius()}
+function radius(){
+const role=$('method').value,r=role==='R';
+$('rad').innerHTML=(r?[1,3]:[0,1,2,3]).map(k=>{let a=unc.filter(t=>t.band===band&&t.method===role&&t.radius==='Q'+k),t=a.find(v=>v.site==='all');
+return '<tr class="'+(k===3?'mark':'')+'"><td>'+(r?'包含原圆 · ':'')+['Q0　原始','Q1　整体校准','Q2　按最差路口','Q3　分距离校准'][k]+'</td>'+names.concat('all').map(s=>{let v=a.find(e=>e.site===s).coverage;return '<td class="'+(+v<.90?'warn':'good')+'">'+pct(v)+'</td>'}).join('')+'<td>'+fmt(t.mean)+'</td><td>'+fmt(t.pinball,3)+'</td></tr>'}).join('');
+$('legend').textContent=(r?'R 用 H 的校准半径加两种位置的间距，保守地包含原圆。':'Q3 在预测距离分组内取训练路口的最大校准系数。')+'橙色低于 90% 目标。分位损失同时惩罚半径过大与漏覆盖，越小越好。后三列按配对合并。'}
+$('band').onchange=draw;$('method').onchange=radius;
+for(let e of $('choose').children)e.onclick=()=>{test=e.value;for(let b of $('choose').children)b.classList.toggle('on',b===e);$('method').value=test==='R'?'R':'S';draw()};
+const gt=D.terrain.filter(t=>t.band==='all'),wt=k=>gt.reduce((x,v)=>x+v[k]*v.n,0)/gt.reduce((x,v)=>x+(+v.n),0);
+$('ground').innerHTML='融合平面　<b>'+fmt(wt('P')*100,1)+'</b>　→　局部曲面　<b class="good">'+fmt(wt('S')*100,1)+'</b>　·　3,580 个网格观测';
+function map(){
+if(!D.cells){$('plot').style.display='none';$('sub').classList.add('wide');return}
+const site=$('mapsite').value,f=$('part').value, a=D.cells[site+'_'+f],info=D.map.find(v=>v.site===site&&v.map_part===f);
+let canvas=$('map'),c=canvas.getContext('2d'),X=x=>86+x*4.8,Y=y=>225-4.8*y;
+c.clearRect(0,0,1230,531);
+c.fillStyle='#f1f4f6';c.fillRect(X(0),Y(42),4.8*230,4.8*84);
+c.font='24px "Microsoft YaHei"';c.textAlign='center';c.fillStyle='#516d81';c.strokeStyle='#d2dfe5';
+for(let i=0;i<=210;i+=30){c.fillText(i,X(i),460);c.beginPath();c.moveTo(X(i),Y(42));c.lineTo(X(i),Y(-42));c.stroke()}
+for(let j=-30;j<=30;j+=15){c.fillText(j,45,Y(j)+7);c.beginPath();c.moveTo(X(0),Y(j));c.lineTo(X(230),Y(j));c.stroke()}
+c.fillText('前向距离（米）',640,510);c.save();c.beginPath();c.rect(X(0),Y(42),230*4.8,84*4.8);c.clip();
+for(let [x,y,h,n] of a){
+let b=Math.min(1,Math.abs(h)/.45),color=h<0?[29,88,177]:[210,80,25];
+c.fillStyle='rgb('+color.map((v,i)=>Math.round(v*b+[163,211,199][i]*(1-b))).join(',')+')';c.fillRect(X(x-2.5)+.5,Y(y+1.5)+.5,23,13.4)}
+c.restore();c.strokeStyle='#aa461c';c.lineWidth=2;c.setLineDash([8,6]);c.beginPath();c.moveTo(X(120),Y(42));c.lineTo(X(120),Y(-42));c.stroke();c.setLineDash([]);c.lineWidth=1;
+const hint='地图 '+f+'　·　'+info.scans+' 帧　·　全图 '+info.used+' 格可用，120 米以外 '+info.stable120+' 格';
+$('hover').textContent=hint;$('mapdesc').innerHTML='<span style="color:#2356a7">■ 低于平面</span>　<span style="color:#478678">■ 接近平面</span>　<span style="color:#bc4f20">■ 高于平面</span>　灰底为无可用网格。虚线标出 120 米。图中仅显示前方 230 米、横向 ±42 米，统计包含图外区域。';
+canvas.onmousemove=e=>{let r=canvas.getBoundingClientRect(),u=((e.clientX-r.left)*1230/r.width-86)/4.8,v=(225-(e.clientY-r.top)*531/r.height)/4.8,t=a.find(([x,y])=>Math.abs(x-u)<=2.5&&Math.abs(y-v)<=1.5);$('hover').textContent=t?'前向 '+t[0]+' 米　横向 '+t[1]+' 米　高差 '+fmt(t[2]*100,1)+' 厘米　'+t[3]+' 帧有回波':hint};canvas.onmouseleave=()=>{$('hover').textContent=hint}}
+$('mapsite').onchange=$('part').onchange=map;map();draw()
+</script></body></html>
