@@ -1,0 +1,143 @@
+{
+  "domain": {
+    "08": {
+      "limit": 200.8466458768961,
+      "n": 65328,
+      "training": [
+        "09",
+        "10",
+        "13"
+      ]
+    },
+    "09": {
+      "limit": 202.69037772754518,
+      "n": 44844,
+      "training": [
+        "08",
+        "10",
+        "13"
+      ]
+    },
+    "10": {
+      "limit": 202.69037772754518,
+      "n": 50079,
+      "training": [
+        "08",
+        "09",
+        "13"
+      ]
+    },
+    "13": {
+      "limit": 202.69037772754518,
+      "n": 57324,
+      "training": [
+        "08",
+        "09",
+        "10"
+      ]
+    }
+  },
+  "input": "6ce65124f1249c839108cc3aedc406f1c5788128c8ce84ce1804776c1ec23705",
+  "methods": [
+    "H",
+    "R",
+    "T",
+    "TA",
+    "J",
+    "Jm",
+    "K",
+    "G",
+    "KB",
+    "GB",
+    "Y",
+    "Equal",
+    "Shrink",
+    "Post",
+    "Kv",
+    "Kavg",
+    "HB",
+    "RB",
+    "TB",
+    "TAB",
+    "JB",
+    "JmB",
+    "K110",
+    "Kpre"
+  ],
+  "plan": "917b9324375e6c23519602a6b4dd56a2784e311b7150ed26d002bc81c13abae8",
+  "positions": "1a8fd897cba50a20aefca1cd788140ef2c0c30bf09c43c567b8389b970767175",
+  "previous": "b521933b473de8a21d0018521bb8eba0b206a8c0f4ea3080a00a51658cb34f6f",
+  "solver": {
+    "Equal": {
+      "accel": 3,
+      "converged": true,
+      "delta": 5.129300167629307e-07,
+      "final": 2619.451032238237,
+      "initial": 19751711.641347542,
+      "iterations": 20,
+      "robust": true,
+      "speed": 0
+    },
+    "G": {
+      "accel": 3,
+      "converged": true,
+      "delta": 4.5754940826550474e-07,
+      "final": 4309.058745943941,
+      "initial": 20927116.83820418,
+      "iterations": 20,
+      "robust": true,
+      "speed": 0
+    },
+    "K": {
+      "accel": 3,
+      "converged": true,
+      "delta": 6.810403563651277e-07,
+      "final": 2720.608288240237,
+      "initial": 20927116.83820418,
+      "iterations": 19,
+      "robust": true,
+      "speed": 0
+    },
+    "Kavg": {
+      "accel": 3,
+      "converged": true,
+      "delta": 6.389695844137434e-07,
+      "final": 2723.485478496231,
+      "initial": 20097740.17904444,
+      "iterations": 19,
+      "robust": true,
+      "speed": 0
+    },
+    "Kpre": {
+      "accel": 3,
+      "converged": true,
+      "delta": 6.057200377300359e-07,
+      "final": 2846.191162460662,
+      "initial": 12522513.55013822,
+      "iterations": 16,
+      "robust": true,
+      "speed": 0
+    },
+    "Kv": {
+      "accel": 3,
+      "converged": true,
+      "delta": 5.966323985295045e-07,
+      "final": 6531.989673874674,
+      "initial": 20933526.2792403,
+      "iterations": 24,
+      "robust": true,
+      "speed": 20
+    },
+    "Shrink": {
+      "accel": 3,
+      "converged": true,
+      "delta": 9.372340281484239e-07,
+      "final": 2702.2593125467315,
+      "initial": 22177507.206956185,
+      "iterations": 25,
+      "robust": true,
+      "speed": 0
+    }
+  },
+  "unbounded": "a6b0f6b3ee3f9be4da695254788489389b098cf8dc2f9253d12e6b81e8a3e517"
+}

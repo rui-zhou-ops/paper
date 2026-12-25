@@ -1,0 +1,218 @@
+{
+  "baseline": "T",
+  "decision": {
+    "H": {
+      "far": true,
+      "far_macro": true,
+      "far_over": true,
+      "macro": true,
+      "max": false,
+      "over": true,
+      "passed": false,
+      "sites": true,
+      "tail": true
+    },
+    "J": {
+      "far": true,
+      "far_macro": true,
+      "far_over": false,
+      "macro": true,
+      "max": true,
+      "over": false,
+      "passed": false,
+      "sites": false,
+      "tail": true
+    },
+    "Jm": {
+      "far": true,
+      "far_macro": true,
+      "far_over": false,
+      "macro": true,
+      "max": false,
+      "over": false,
+      "passed": false,
+      "sites": false,
+      "tail": true
+    },
+    "R": {
+      "far": true,
+      "far_macro": true,
+      "far_over": true,
+      "macro": true,
+      "max": false,
+      "over": true,
+      "passed": false,
+      "sites": true,
+      "tail": true
+    },
+    "T": {
+      "far": true,
+      "far_macro": true,
+      "far_over": true,
+      "macro": true,
+      "max": false,
+      "over": true,
+      "passed": false,
+      "sites": true,
+      "tail": true
+    },
+    "TA": {
+      "far": true,
+      "far_macro": true,
+      "far_over": true,
+      "macro": true,
+      "max": false,
+      "over": true,
+      "passed": false,
+      "sites": false,
+      "tail": true
+    }
+  },
+  "primary": "K",
+  "references": "cf4f80c23505108c037c97447a64f920230b41b209ca0c45817195f629bfa9f8",
+  "secondary": {
+    "H": {
+      "far": true,
+      "far_macro": true,
+      "far_over": true,
+      "macro": true,
+      "max": true,
+      "over": true,
+      "passed": true,
+      "sites": true,
+      "tail": true
+    },
+    "HB": {
+      "far": true,
+      "far_macro": true,
+      "far_over": true,
+      "macro": true,
+      "max": true,
+      "over": true,
+      "passed": true,
+      "sites": true,
+      "tail": true
+    },
+    "J": {
+      "far": true,
+      "far_macro": true,
+      "far_over": false,
+      "macro": true,
+      "max": true,
+      "over": false,
+      "passed": false,
+      "sites": false,
+      "tail": true
+    },
+    "JB": {
+      "far": true,
+      "far_macro": true,
+      "far_over": false,
+      "macro": true,
+      "max": true,
+      "over": false,
+      "passed": false,
+      "sites": false,
+      "tail": true
+    },
+    "Jm": {
+      "far": true,
+      "far_macro": true,
+      "far_over": false,
+      "macro": true,
+      "max": true,
+      "over": false,
+      "passed": false,
+      "sites": false,
+      "tail": true
+    },
+    "JmB": {
+      "far": true,
+      "far_macro": true,
+      "far_over": false,
+      "macro": true,
+      "max": true,
+      "over": false,
+      "passed": false,
+      "sites": false,
+      "tail": true
+    },
+    "R": {
+      "far": true,
+      "far_macro": true,
+      "far_over": true,
+      "macro": true,
+      "max": true,
+      "over": true,
+      "passed": true,
+      "sites": true,
+      "tail": true
+    },
+    "RB": {
+      "far": true,
+      "far_macro": true,
+      "far_over": true,
+      "macro": true,
+      "max": true,
+      "over": true,
+      "passed": true,
+      "sites": true,
+      "tail": true
+    },
+    "T": {
+      "far": true,
+      "far_macro": true,
+      "far_over": true,
+      "macro": true,
+      "max": true,
+      "over": true,
+      "passed": true,
+      "sites": true,
+      "tail": true
+    },
+    "TA": {
+      "far": true,
+      "far_macro": true,
+      "far_over": true,
+      "macro": true,
+      "max": true,
+      "over": true,
+      "passed": true,
+      "sites": true,
+      "tail": true
+    },
+    "TAB": {
+      "far": true,
+      "far_macro": true,
+      "far_over": true,
+      "macro": true,
+      "max": true,
+      "over": true,
+      "passed": false,
+      "sites": false,
+      "tail": true
+    },
+    "TB": {
+      "far": true,
+      "far_macro": true,
+      "far_over": true,
+      "macro": true,
+      "max": true,
+      "over": true,
+      "passed": true,
+      "sites": true,
+      "tail": true
+    }
+  },
+  "solver": "959ed28567ace1e9c737578fc74b238026d4963f7a0ab814e7b051c01e577e98",
+  "tables": {
+    "constraints": "1632bbf8909ba7c1257f030e333dd7d1fb7550c7b8f7df9101bea5da0cfeecd4",
+    "fusion": "74ed2069999451a7970812c06fdc1aa9e1808852f3f159a72f1a9965fb47ef65",
+    "kinematics": "0d5d97a2a4813df1c9db9d13f331a1061a9e3a21a025a0509d1344f639eb0dbd",
+    "macro": "cee21abcf428cd6bc04de0e4661629cd354af17f1acd5696c22699a231893495",
+    "position": "af92977b72b01b2d79228d831106228664bab4882c6cd8ca9b3258e86500fa84",
+    "sequences": "405d3c2c0a38b8471094fb6b86c652ecc3e3ad256991c55d9dd2224f4775b8ae",
+    "subgroups": "f37f0c1fbf9f3a76733c24079a7f0638f561da6b1d7316c5421f136e65e5f238",
+    "units": "3bd1a3a0e70430f873a19d16a4ffa038645c49f3fb8dcf2b9d83aaf59fbb07a1"
+  }
+}
