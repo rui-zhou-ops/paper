@@ -1,0 +1,10 @@
+{
+  "bounds": "4877610a9411d6f7a39ba71900aeb634be745d70a85f214b6499e117bf7fb8a1",
+  "failed": 0,
+  "max_violation": 0.0,
+  "plan": "7c02f089f156952cb20f2ca13d31f24fc38b489cb2c9300c55eb662e07cb6bbf",
+  "prior": "959ed28567ace1e9c737578fc74b238026d4963f7a0ab814e7b051c01e577e98",
+  "references": "cf4f80c23505108c037c97447a64f920230b41b209ca0c45817195f629bfa9f8",
+  "refined": 211,
+  "solves": 1141
+}
