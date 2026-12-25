@@ -1,0 +1,38 @@
+{
+  "baseline": "R",
+  "decision": {
+    "H": {
+      "far": true,
+      "far_macro": true,
+      "far_over": true,
+      "macro": true,
+      "max": false,
+      "over": true,
+      "passed": false,
+      "sites": true,
+      "tail": true
+    },
+    "R": {
+      "far": true,
+      "far_macro": true,
+      "far_over": true,
+      "macro": true,
+      "max": false,
+      "over": true,
+      "passed": false,
+      "sites": true,
+      "tail": true
+    }
+  },
+  "primary": "T",
+  "references": "cf4f80c23505108c037c97447a64f920230b41b209ca0c45817195f629bfa9f8",
+  "solver": "3fd4dfed2a00a5376e307d8257c2488423f0076911f119001b45e18595006000",
+  "tables": {
+    "kinematics": "62d663a7277626c91979db5c30ca8a298458eed439f10f4e5fa2639e7ecd173f",
+    "macro": "8318f68d60aa49b17443b5ab9a6db9dc5910560a0bf0945028d1fbfac3f81305",
+    "position": "aacfcd919ee0fcc8ff2639c24f24112d5dd87deb962c9a9bcdeaeb541c1a0829",
+    "sequences": "ea07cc0177cfa0733bbfced047e5868358c383fbfbae4e9a5eebb597c94978a5",
+    "subgroups": "16dfbff5dfbca6c322010d8edb0809bd2781b9da20ee556ee104bbb71512f2e4",
+    "units": "a316326684ee55cb78ac30845c212d337d5d27fbb6b78c4309b4e335103ea34c"
+  }
+}

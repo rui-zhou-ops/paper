@@ -1,0 +1,159 @@
+{
+  "input": "d19a561bf3ec5da284e88634932844a5fe714740a3ad4174e0bca3eca105ec20",
+  "plan": "23d276651cce487f70a0dbb8cbabe5e0e82ac7d097722326212310a0bb34e3bf",
+  "positions": "05b7e0b63e5536f754d723f402433f724a01f864bcf9d848dc8517d5fdddd5e1",
+  "prior": "af26a72d59cf784e1223856974eb043fd117fec05f4719a3fc48c64efad6a949",
+  "solver": {
+    "A3": {
+      "accel": 3,
+      "base": "R",
+      "converged": true,
+      "delta": 30.97896989342758,
+      "final": 18114.053229531983,
+      "initial": 36073867.35968084,
+      "iterations": 1,
+      "robust": false,
+      "speed": 0,
+      "weighted": false
+    },
+    "HT": {
+      "accel": 3,
+      "base": "H",
+      "converged": true,
+      "delta": 5.777134001058695e-07,
+      "final": 7655.844424128808,
+      "initial": 73426264.65589188,
+      "iterations": 25,
+      "robust": true,
+      "speed": 20,
+      "weighted": true
+    },
+    "Q": {
+      "accel": 3,
+      "base": "R",
+      "converged": true,
+      "delta": 31.165520514184113,
+      "final": 6706.075868296407,
+      "initial": 36081543.84553758,
+      "iterations": 1,
+      "robust": false,
+      "speed": 20,
+      "weighted": true
+    },
+    "T": {
+      "accel": 3,
+      "base": "R",
+      "converged": true,
+      "delta": 9.500115083883942e-07,
+      "final": 6571.880370935822,
+      "initial": 36081543.84553758,
+      "iterations": 25,
+      "robust": true,
+      "speed": 20,
+      "weighted": true
+    },
+    "TA": {
+      "accel": 3,
+      "base": "R",
+      "converged": true,
+      "delta": 9.964518211936865e-07,
+      "final": 2792.094619423896,
+      "initial": 36073867.35968084,
+      "iterations": 25,
+      "robust": true,
+      "speed": 0,
+      "weighted": true
+    },
+    "Ta15": {
+      "accel": 1.5,
+      "base": "R",
+      "converged": true,
+      "delta": 9.56722146580418e-07,
+      "final": 8996.190983403383,
+      "initial": 144303145.9245801,
+      "iterations": 25,
+      "robust": true,
+      "speed": 20,
+      "weighted": true
+    },
+    "Ta60": {
+      "accel": 6,
+      "base": "R",
+      "converged": true,
+      "delta": 9.275412161307294e-07,
+      "final": 5538.855926718066,
+      "initial": 9026143.325776953,
+      "iterations": 25,
+      "robust": true,
+      "speed": 20,
+      "weighted": true
+    },
+    "Tv10": {
+      "accel": 3,
+      "base": "R",
+      "converged": true,
+      "delta": 7.520598981550208e-07,
+      "final": 16929.29884548223,
+      "initial": 36104573.30310781,
+      "iterations": 19,
+      "robust": true,
+      "speed": 10,
+      "weighted": true
+    },
+    "Tv40": {
+      "accel": 3,
+      "base": "R",
+      "converged": true,
+      "delta": 8.991034563938778e-07,
+      "final": 3769.39031628549,
+      "initial": 36075786.481145024,
+      "iterations": 21,
+      "robust": true,
+      "speed": 40,
+      "weighted": true
+    },
+    "V": {
+      "accel": 0,
+      "base": "R",
+      "converged": true,
+      "delta": 6.409878535533213,
+      "final": 6153.709052366837,
+      "initial": 7676.485856743445,
+      "iterations": 1,
+      "robust": false,
+      "speed": 20,
+      "weighted": false
+    },
+    "VA": {
+      "accel": 3,
+      "base": "R",
+      "converged": true,
+      "delta": 30.944151765912686,
+      "final": 22157.67458322465,
+      "initial": 36081543.84553758,
+      "iterations": 1,
+      "robust": false,
+      "speed": 20,
+      "weighted": false
+    }
+  },
+  "source": {
+    "breaks": 34,
+    "detections": 70232,
+    "frames": 7480,
+    "max_dt": 0.479,
+    "median_dt": 0.1,
+    "min_dt": 0.020001,
+    "missing_one": 434,
+    "paths": 1627,
+    "sequences": 49,
+    "singletons": 121,
+    "sites": [
+      "08",
+      "09",
+      "10",
+      "13"
+    ],
+    "tracks": 1593
+  }
+}
