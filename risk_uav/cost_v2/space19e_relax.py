@@ -79,7 +79,7 @@ def propose(P, y, S, cap, audit=False, interior=False):
     return best, "over" if best is not None else "motion"
 
 
-def extra(y, h):
+def extra(y, h, builder=None):
     start = now()
     n = len(y)
     P = IntegerProof(y, h)
@@ -111,7 +111,10 @@ def extra(y, h):
         record(S, l, best, "first")
         if 1000 not in events and len(S) < n:
             stats["second"] += 1
-            sec, status = propose(P, y, S, u + 1)
+            if builder is None:
+                sec, status = propose(P, y, S, u + 1)
+            else:
+                sec, status = builder(P, y, S, u + 1, l + 999)
             if sec is not None:
                 best = min(best, sec)
                 record(S, l, best, "secondary" if status == "locked" else "unlocked")
@@ -132,17 +135,23 @@ def extra(y, h):
     return dict(events=events, status=status)
 
 
-def bench(root, out):
+def bench(root, out, builder=None):
     if not __debug__:
         raise ValueError("Enable assertions")
     guard(out)
     if list(out.iterdir()):
         raise ValueError("Fresh directory required")
-    methods = ("D0", "B1", "B3")
+    methods = ("D0", "B1", "B3") if builder is None else ("D0", "B1", "B3", "B4")
+
+    def dispatch(m, y, h):
+        if m == "B4":
+            return extra(y, h, builder)
+        return extra(y, h) if m == "B3" else run(m, y, h)
+
     for m in methods:
         y = np.array([[i, (-1.0) ** i] for i in range(9)])
         h = [100000] * 8
-        z = run(m, y, h) if m != "B3" else extra(y, h)
+        z = dispatch(m, y, h)
         assert all(0 <= a["L"] <= a["U"] < a["L"] + t for t, a in z["events"].items())
     data = frozen(paths(root))
     assert len(data) == 1141 and sum(len(y) for p, y, h in data) == 58946
@@ -153,9 +162,9 @@ def bench(root, out):
         f = out / f"private_round{r}.jsonl"
         with f.open("x", encoding="utf8") as writer:
             for i, (p, y, h) in enumerate(data):
-                j = (i + r) % 3
+                j = (i + r) % len(methods)
                 for m in methods[j:] + methods[:j]:
-                    z = extra(y, h) if m == "B3" else run(m, y, h)
+                    z = dispatch(m, y, h)
                     sig = (
                         [
                             {k: v for k, v in e.items() if k != "ns"}
