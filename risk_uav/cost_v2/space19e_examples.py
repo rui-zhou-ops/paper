@@ -122,18 +122,95 @@ def span(M):
         if abs(y[j] - y[i]) - 3 * (j - i) > F(198, 1000)
     ]
     assert good == [(0, M)]
+    for i in range(len(y) - 3):
+        a, b, c = y[i : i + 3]
+        if c - a <= 6:
+            assert abs(a - 2 * b + c) / 4 <= F(55, 1000)
+        else:
+            offsets = [v - 3 * j for j, v in enumerate((a, b, c))]
+            assert max(offsets) - min(offsets) <= F(1, 10)
+
+
+def signed_and_locked():
+    # Uniform time step 0.1 s. External extrapolation doubles the dual mass.
+    a = (1, 1)
+    g = (-1, 0, 1)
+    t = (0, 1, 2)
+    gg = (0, -2, 2)
+    assert dot(t, g) == dot(t, gg) and sum(map(abs, gg)) == 2 * sum(map(abs, g))
+    y = (0, 4, 8)
+    d7 = F(dot((0, -1, 1), y) - 3, 2)
+    new = (dot(gg, y) - 3 * sum(a) - F(8, 100)) / 4
+    assert new == d7 - F(2, 100)
+    # E(S)=a, E=a+d/2. Locked endpoints force x_1<=3+eps.
+    a, d, eps = F(1, 10), F(15, 10000), F(1, 10**6)
+    y = (-a, 3 + a + d, 6 + a)
+    x = (0, 3, 6)
+    assert (y[2] - y[0] - 6) / 2 == max(abs(y[i] - x[i]) for i in (0, 2)) == a
+    assert (
+        (y[1] - y[0] - 3) / 2
+        == max(abs(u - v - d / 2) for u, v in zip(y, x))
+        == a + d / 2
+    )
+    assert d / 2 < F(1, 1000) < y[1] - (3 + eps) - a
+
+
+def bridges():
+    # Exact Euclidean steering at the worst endpoint budget. Also test the sharp
+    # discrete envelope with external velocities sampled at adjacent midpoints.
+    from itertools import product
+
+    V, A, L = 30, 8, F(15, 2)
+    dirs = [(1, 0), (-1, 0), (F(3, 5), F(4, 5)), (0, -1)]
+    count = 0
+    for h in ([F(16)], [F(1, 10)] * 160, [F(v, 10) for v in (3, 23, 7, 36, 2, 49, 40)]):
+        T = sum(h)
+        assert T == 16
+        mids = [v - u / 2 for v, u in zip(accumulate(h), h)]
+        for e in (F(0), F(1, 20)):
+            a = [max(0, 1 - (t + e) / L) for t in mids]
+            b = [max(0, 1 - (T + e - t) / L) for t in mids]
+            P, Q = dot(a, h), dot(b, h)
+            R = V * (T - 2 * (P + Q))
+            assert R >= 30 and P <= L / 2 and Q <= L / 2
+            top = [min(V, -V + A * (t + e), -V + A * (T + e - t)) for t in mids]
+            assert dot(top, h) == R
+            if len(h) == 160 and not e:
+                assert R == 30
+            for l, r, d in product(dirs, repeat=3):
+                u, w, z = mul(V, l), mul(V, r), mul(R, d)
+                c = mul(1 / (T - P - Q), sub(sub(z, mul(P, u)), mul(Q, w)))
+                assert sq(c) <= V**2
+                speeds = [
+                    tuple(f * x + g * y + (1 - f - g) * s for x, y, s in zip(u, w, c))
+                    for f, g in zip(a, b)
+                ]
+                assert all(sq(v) <= V**2 for v in speeds)
+                assert tuple(dot(h, k) for k in zip(*speeds)) == z
+                vel = [u, *speeds, w]
+                t = [-e, *mids, T + e]
+                assert all(
+                    sq(sub(x, y)) <= (A * (s - t0)) ** 2
+                    for x, y, s, t0 in zip(vel, vel[1:], t, t[1:])
+                )
+                count += 1
+    assert count == 384
 
 
 def check():
     if not __debug__:
         raise ValueError("Enable assertions")
+    signed_and_locked()
+    bridges()
     for k in range(2, 7):
         bends(k)
     for m in [1, 2, 3, 5, 10, 20, 50, 100, 200, 500]:
         dense(m)
     for M in [3, 4, 7, 20, 50, 100, 200]:
         span(M)
-    print("20 deleted knots, 10 uniform refinements, 7 two-vs-three separations OK")
+    print(
+        "Signed dual, lock, 384 bridges, 20 deleted knots, 10 refinements, 7 span separations OK"
+    )
 
 
 if __name__ == "__main__":

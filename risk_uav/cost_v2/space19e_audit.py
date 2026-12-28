@@ -46,7 +46,7 @@ def conditional(P, S, cap, w):
     return max(0, N // (outside * P.D * US))
 
 
-def load(folder):
+def load(folder, nmethods=3):
     lock = json.loads((folder / "lock.json").read_bytes())
     tables = []
     for i in range(3):
@@ -58,7 +58,7 @@ def load(folder):
             k = r["path"], r["method"]
             assert k not in t
             t[k] = r
-        assert len(t) == 1141 * 3
+        assert len(t) == 1141 * nmethods
         tables.append(t)
     return tables
 
@@ -69,26 +69,29 @@ def main(root, dest, out):
     prior = readruns(dest)[0]
     runs = load(dest / "extra")
     tab = runs[0]
-    methods = ["D0", "B1", "B3"]
+    methods = ["D0", "B1", "B3", "B4"]
+    batch = load(dest / "margin", 4)
     rows = []
     elapsed = 0.0
     for p, site, mix, y, h in paths(root):
         r = d.loc[p]
-        for m in methods[:2]:
-            for t in map(str, LEVELS):
 
-                def sig(src):
-                    return {
-                        k: v for k, v in src[p, m]["events"][t].items() if k != "ns"
-                    }
+        def sig(src, m, t):
+            return {k: v for k, v in src[p, m]["events"][t].items() if k != "ns"}
 
-                assert sig(prior) == sig(tab)
-        for t in LEVELS:
-            e = tab[p, "B3"]["events"][str(t)]
-            assert (
-                0 <= e["L"] <= e["U"] < e["L"] + t and e["U"] >= r.lo and e["L"] <= r.hi
-            )
-            assert e["S"] == tab[p, "B1"]["events"][str(t)]["S"]
+        for t in map(str, LEVELS):
+            for m in methods[:2]:
+                assert sig(prior, m, t) == sig(tab, m, t)
+            for m in methods[:3]:
+                assert sig(batch[0], m, t) == sig(tab, m, t)
+            for src, m in [(tab, "B3"), (batch[0], "B4")]:
+                e = src[p, m]["events"][t]
+                assert (
+                    0 <= e["L"] <= e["U"] < e["L"] + int(t)
+                    and e["U"] >= r.lo
+                    and e["L"] <= r.hi
+                )
+                assert e["S"] == tab[p, "B1"]["events"][t]["S"]
         trial = prior[p, "B1"]["trials"]
         status = tab[p, "B3"]["status"]
         if not trial:
@@ -116,9 +119,15 @@ def main(root, dest, out):
             elapsed += perf_counter() - start
             assert flag != "locked" or L <= bound
             assert not recovered or good
+        ev = batch[0][p, "B4"]["events"]["1000"]
+        hit = ev["why"] == "secondary"
+        assert not hit or (not impossible and good and L <= ev["U"])
         rows.append(
             dict(
                 path=p,
+                margin_pass=int(hit),
+                margin_last=int(hit and not reach and not impossible and not recovered),
+                final_unknown=int(not (hit or reach or impossible or recovered)),
                 good=int(good),
                 over=int(status == "over"),
                 motion=int(status == "motion"),
@@ -139,44 +148,53 @@ def main(root, dest, out):
     assert len(z) == 889
     cond = []
     timings = []
+    previous = []
     for g, x in groups(d):
         q = z.loc[z.index.intersection(x.index)]
         cond.append(dict(group=g, count=len(x), tried=len(q), **q.sum().to_dict()))
-        for t in sorted(LEVELS):
+        for batch_runs, labels, output in [
+            (runs, methods[:3], previous),
+            (batch, methods, timings),
+        ]:
+            for t in sorted(LEVELS):
 
-            def times(m):
-                return np.array(
-                    [
-                        [run[p, m]["events"][str(t)]["ns"] for p in x.index]
-                        for run in runs
-                    ]
-                )
-
-            for m in methods:
-                events = [tab[p, m]["events"][str(t)] for p in x.index]
-                timings.append(
-                    dict(
-                        group=g,
-                        tol_um=t,
-                        method=m,
-                        count=len(events),
-                        size_sum=sum(e["size"] for e in events),
-                        width_max=max(e["U"] - e["L"] for e in events),
-                        **{
-                            k: sum(e["why"] == k for e in events)
-                            for k in (
-                                "first",
-                                "secondary",
-                                "unlocked",
-                                "bridge",
-                                "fallback",
-                            )
-                        },
-                        full=sum(e["full"] for e in events),
-                        **time_stats(times(m), times("D0")),
+                def times(m):
+                    return np.array(
+                        [
+                            [run[p, m]["events"][str(t)]["ns"] for p in x.index]
+                            for run in batch_runs
+                        ]
                     )
-                )
-    for name, values in [("conditional", cond), ("extra", timings)]:
+
+                for m in labels:
+                    events = [batch_runs[0][p, m]["events"][str(t)] for p in x.index]
+                    output.append(
+                        dict(
+                            group=g,
+                            tol_um=t,
+                            method=m,
+                            count=len(events),
+                            size_sum=sum(e["size"] for e in events),
+                            width_max=max(e["U"] - e["L"] for e in events),
+                            **{
+                                k: sum(e["why"] == k for e in events)
+                                for k in (
+                                    "first",
+                                    "secondary",
+                                    "unlocked",
+                                    "bridge",
+                                    "fallback",
+                                )
+                            },
+                            full=sum(e["full"] for e in events),
+                            **time_stats(times(m), times("D0")),
+                        )
+                    )
+    for name, values in [
+        ("conditional", cond),
+        ("extra", previous),
+        ("margin", timings),
+    ]:
         pd.DataFrame(values).to_csv(
             out / (name + ".csv"),
             index=False,

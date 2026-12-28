@@ -78,6 +78,8 @@ def detail(y, h, r, sets):
                 break
     return dict(
         W=W,
+        shorter15=int(sum(h) < 15000000),
+        below_time_bound=int(sum(h) < (k - 1) * 15000000),
         Jupper=J,
         closed=int(J == W),
         queries=count,
@@ -92,8 +94,31 @@ def run(root, dest, out):
     tab = readruns(dest)[0]
     d = cases(root, root / "space19d")
     ans = {}
+    pref = {}
     for p, site, mix, y, h in paths(root):
         r = d.loc[p]
+        k = int(r.k)
+        sa, sb = [tab[p, m]["events"]["1000"]["size"] for m in ("A1", "A2")]
+        if sa > k:
+            assert sb <= sa
+            if sb == k:
+                ok = True
+            else:
+                (trial,) = [s for s in tab[p, "A2"]["trials"] if s[0] == k]
+                _, _, lower, upper, _ = trial
+                ok = (
+                    True
+                    if r.hi - lower < 1000
+                    else False if r.lo - upper >= 1000 else None
+                )
+            pref[p] = dict(
+                A1_over=1,
+                A2_over=int(sb > k),
+                bad_order=int(ok is False),
+                A1_missed=int(ok is True),
+                A2_missed=int(sb > k and ok is True),
+                unresolved=int(ok is None),
+            )
         if not r.hard:
             continue
         sets = {
@@ -121,6 +146,18 @@ def run(root, dest, out):
             )
         )
     pd.DataFrame(rows).to_csv(out / "span.csv", index=False, lineterminator="\n")
+    assert len(pref) == 12
+    q = pd.DataFrame.from_dict(pref, orient="index")
+    pd.DataFrame(
+        [
+            dict(
+                group=g,
+                count=len(x),
+                **q.loc[q.index.intersection(x.index)].sum().to_dict()
+            )
+            for g, x in groups(d)
+        ]
+    ).to_csv(out / "prefix.csv", index=False, lineterminator="\n")
 
 
 if __name__ == "__main__":
