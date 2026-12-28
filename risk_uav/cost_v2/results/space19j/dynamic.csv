@@ -1,0 +1,19 @@
+group,cases,states,greedy_misses,first_V,first_c,first_greedy,first_optimal
+prior,483,2022,0,,,,
+all0,1,2,0,,,,
+all1,5,16,0,,,,
+all2,25,92,0,,,,
+all3,125,574,0,,,,
+all4,625,3278,0,,,,
+all5,3125,18908,0,,,,
+all6,15625,105720,0,,,,
+additional7,32,300,0,,,,
+additional8,32,312,0,,,,
+additional9,32,352,0,,,,
+additional10,32,372,0,,,,
+additional11,32,414,0,,,,
+additional12,32,448,0,,,,
+additional13,32,486,0,,,,
+additional14,32,496,0,,,,
+posthoc,2,16,2,100,198 10 1 1 100 199,4,5
+edge6,4096,32768,8,10,19 1 1 1 10 19,4,5
