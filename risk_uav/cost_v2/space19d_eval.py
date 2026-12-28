@@ -18,8 +18,8 @@ EQUAL = ("zero", "pair", "triple", "extended")
 REF = {"D1": "uniform", "D2": "chord", "D5": "dual4", "D6": "opt4"}
 
 
-def loadrounds(dest):
-    path = dest / "timed"
+def loadrounds(dest, group="timed"):
+    path = dest / group
     manifest = json.loads((path / "lock.json").read_bytes())
     allruns = {}
     for r in range(3):
@@ -31,7 +31,7 @@ def loadrounds(dest):
             key = row["path"], row["method"]
             assert key not in tab
             tab[key] = row
-        assert len(tab) == 1141 * 6
+        assert len(tab) == 1141 * (6 if group == "timed" else 2)
         allruns[r] = tab
     return manifest, allruns
 
