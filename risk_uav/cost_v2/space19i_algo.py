@@ -18,7 +18,7 @@ from space19h_algo import (
     combinations,
 )
 from space19h_extra import lazy
-from space19g_algo import columns, sp, cb
+from space19g_algo import columns, sp, cb, key
 from math import ceil, sqrt
 
 METHODS = ("G4", "I0", "I1", "I2", "I3")
