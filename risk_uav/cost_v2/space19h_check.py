@@ -124,6 +124,41 @@ def tables():
         assert int(z["at3"]) + int(z["over3"]) == int(z["n"])
     for r in table("extra"):
         assert r["same"] == r["same_bounds"] == r["complete"] == r["n"]
+    for z in table("margin"):
+        g = z["group"]
+        a = next(t for t in table("exact") if t["group"] == g)
+        assert z["was"] == a["closed"] and int(z["closed"]) >= int(z["was"])
+        assert int(z["lower"]) >= int(a["lower_total"]) and int(z["upper"]) <= int(
+            a["upper_total"]
+        )
+        hist = [t for t in table("margin_ranges") if t["group"] == g]
+        assert sum(int(t["n"]) for t in hist) == int(z["n"])
+        assert sum(
+            int(t["n"]) for t in hist if t["lower"] == t["upper_or_11plus"]
+        ) == int(z["closed"])
+        assert sum(int(t["lower"]) * int(t["n"]) for t in hist) == int(z["lower"])
+        methods = {
+            t["method"]: t for t in M if t["group"] == g and t["tol_um"] == "1000"
+        }
+        for t in table("timing"):
+            if t["group"] == g:
+                x, y = methods[t["method"]], methods[t["ref"]]
+                assert x["median_s"] == t["median_s"] and y["median_s"] == t["ref_s"]
+                assert sum(
+                    float(x[f"s{j}"]) < float(y[f"s{j}"]) for j in range(1, 4)
+                ) == int(t["rounds_faster"])
+        for m in ("H1", "H2", "H3"):
+            row = methods[m]
+            routes = [
+                t for t in table("routes") if t["group"] == g and t["method"] == m
+            ]
+            for key in ("n", "calls", "cones"):
+                assert sum(int(t[key]) for t in routes) == int(row[key])
+            assert sum(
+                int(t["queries"])
+                for t in table("steps")
+                if t["group"] == g and t["method"] == m
+            ) == int(row["calls"])
     c = table("conflict")[0]
     assert int(c["left_um"]) < 10000 <= int(c["right_um"])
     with (root / "discovery.tsv").open(encoding="utf8") as f:
