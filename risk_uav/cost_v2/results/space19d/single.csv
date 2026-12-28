@@ -1,0 +1,6 @@
+group,count,turn_ge_k,turn_le_k,turn_equal,min_shortage_L,max_k_gap_U,subsets,speed_zero,speed_two,max_two_gap_U
+hard,113,113,113,113,1006,966,149,107,6,2
+hard4,101,101,101,101,1006,614,127,96,5,2
+hard56,12,12,12,12,1016,966,22,11,1,1
+fixed,105,105,105,105,1006,966,138,101,4,1
+pack,8,8,8,8,1410,307,11,6,2,2

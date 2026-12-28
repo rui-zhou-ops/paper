@@ -20,20 +20,37 @@ def single(y, h, mode):
     r = r[J]
     if len(r) == 0:
         return 0, 0
-    M = sp.vstack([sp.eye(n), B])
+    x, w = fit(y, B, r, J, tuple(range(n)))
+    mu = x.mean(0)
+    f = max(1.0, (norm(B @ x) / r).max())
+    lo = P.lower(P.rows(w), tuple(range(n)))
+    for slack in [3e-9, 1e-8, 1e-7, 1e-6, 1e-5]:
+        q = mu + (x - mu) / (f * (1 + slack)) + y[0]
+        d2 = P.upper(q)
+        if d2 is not None:
+            hi = P.radius(max(d2))
+            assert 0 <= lo <= hi
+            return lo, hi
+    return lo, 10**15
+
+
+def fit(y, B, r, J, S):
+    n = len(y)
+    m = len(S)
+    M = sp.vstack([sp.eye(n, format="csr")[list(S)], B])
     K = sp.kron(-M, sp.eye(2), format="coo")
     mat = sp.csc_matrix(
         (
-            np.r_[-np.ones(n), K.data],
+            np.r_[-np.ones(m), K.data],
             (
-                np.r_[np.arange(n) * 3, K.row // 2 * 3 + 1 + K.row % 2],
-                np.r_[np.full(n, 2 * n), K.col],
+                np.r_[np.arange(m) * 3, K.row // 2 * 3 + 1 + K.row % 2],
+                np.r_[np.full(m, 2 * n), K.col],
             ),
         ),
-        shape=(3 * (n + len(r)), 2 * n + 1),
+        shape=(3 * (m + len(r)), 2 * n + 1),
     )
     rhs = np.column_stack(
-        [np.r_[np.zeros(n), r], np.vstack([y[0] - y, np.zeros((len(r), 2))])]
+        [np.r_[np.zeros(m), r], np.vstack([y[0] - y[list(S)], np.zeros((len(r), 2))])]
     ).ravel()
     opt = cb.DefaultSettings()
     opt.verbose = False
@@ -44,23 +61,13 @@ def single(y, h, mode):
         np.r_[np.zeros(2 * n), 1.0],
         mat,
         rhs,
-        [cb.SecondOrderConeT(3)] * (n + len(r)),
+        [cb.SecondOrderConeT(3)] * (m + len(r)),
         opt,
     ).solve()
     x = np.array(res.x[:-1]).reshape(n, 2)
-    mu = x.mean(0)
-    f = max(1.0, (norm(B @ x) / r).max())
     w = np.zeros((2 * n - 3, 2))
-    w[J] = np.array(res.z).reshape(-1, 3)[n:, 1:]
-    lo = P.lower(P.rows(w), tuple(range(n)))
-    for slack in [3e-9, 1e-8, 1e-7, 1e-6, 1e-5]:
-        q = mu + (x - mu) / (f * (1 + slack)) + y[0]
-        d2 = P.upper(q)
-        if d2 is not None:
-            hi = P.radius(max(d2))
-            assert 0 <= lo <= hi
-            return lo, hi
-    return lo, 10**15
+    w[J] = np.array(res.z).reshape(-1, 3)[m:, 1:]
+    return x, w
 
 
 def compare(lo, hi, t=1000):
