@@ -105,7 +105,7 @@ def ratio(x, h):
     return c
 
 
-def fitted(P, y, S):
+def fitted(P, y, S, defer=False):
     # Same rows, ordering and conic solver as space16_data.cone.
     n = len(y)
     h = np.array(P.h, dtype=float) / US
@@ -138,6 +138,9 @@ def fitted(P, y, S):
         d = P.upper(q)
         if d is None:
             continue
+        if defer:
+            U = P.radius(max(d))
+            return None, U, U, w
         rows = P.rows(w)
         L = P.lower(rows, S)
         u = P.radius(max(d[i] for i in S))
