@@ -62,21 +62,29 @@ def rows(X, h):
         yield (l * v1[0] - r * u[0], l * v1[1] - r * u[1]), 4 * l * r * (l + r)
 
 
-def enclose(y, h, S):
+def enclose(y, h, S, precise=None):
     """Return a rational centre, displacement radii and lower bound (all pm)."""
     P = IntegerProof(y, h)
     n = len(y)
     omitted = tuple(i for i in range(n) if i not in S)
-    for shrink in (2e-10, 1e-8, 1e-6):
-        x, _, _, _, w = cone(y, h, 30, 8, omitted, shrink)
-        if w is None or not np.isfinite(w).all():
+    if precise is not None:
+        ans = precise(y, h, S)
+        if ans is None:
             return
-        X = integer(x)
+        X, w = ans
         R = [cap for z, cap in rows(X, h) if sq(z) <= cap**2]
-        if len(R) == 2 * n - 3:
-            break
+        assert len(R) == 2 * n - 3
     else:
-        return
+        for shrink in (2e-10, 1e-8, 1e-6):
+            x, _, _, _, w = cone(y, h, 30, 8, omitted, shrink)
+            if w is None or not np.isfinite(w).all():
+                return
+            X = integer(x)
+            R = [cap for z, cap in rows(X, h) if sq(z) <= cap**2]
+            if len(R) == 2 * n - 3:
+                break
+        else:
+            return
     D, Y = P.D, P.y
 
     def distance(i):
@@ -126,11 +134,11 @@ def enclose(y, h, S):
     return X, err, L
 
 
-def proof(P, y, h, S):
+def proof(P, y, h, S, precise=None):
     a, b = S[0], S[-1]
     if len(S) == len(y):
         return True
-    data = enclose(y[a : b + 1], h[a:b], tuple(j - a for j in S))
+    data = enclose(y[a : b + 1], h[a:b], tuple(j - a for j in S), precise)
     if data is None:
         return False
     X, err, L = data
@@ -145,7 +153,16 @@ def proof(P, y, h, S):
         i < a or i + 2 > b for i in range(len(h) - 1)
     ]
     anchor = np.asarray(X, float) / Q
-    for shrink in (0.01, 0.0001, 1e-7):
+    margins = (0.01, 0.0001, 1e-7)
+    if precise is not None:
+        caps = [r for _, r in rows([(0, 0)] * len(y), h)]
+        margin = np.array(
+            [u / r + 1e-8 for u, r, used in zip(uncertainty, caps, outside) if used]
+        )
+        if max(margin) >= 1:
+            return False
+        margins = (margin,)
+    for shrink in margins:
         free = extend(y, h, a, b, anchor, shrink)
         Z = [None] * len(y)
         Z[a : b + 1] = X
