@@ -7,6 +7,12 @@ from math import isqrt
 
 def exact(h, e, f, U, W, V=30, A=8):
     # None cap means there is no given velocity at that endpoint.
+    h = tuple(map(F, h))
+    e, f, V, A = map(F, (e, f, V, A))
+    U = None if U is None else F(U)
+    W = None if W is None else F(W)
+    assert h and min(h) > 0 and min(e, f) >= 0 and min(V, A) > 0
+    assert all(c is None or 0 <= c <= V for c in (U, W))
     T = sum(h)
     both = U is not None and W is not None
     H = T + e + f
@@ -37,6 +43,9 @@ def exact(h, e, f, U, W, V=30, A=8):
     )
 
     def path(u, w, d):
+        u, w, d = (tuple(map(F, z)) for z in (u, w, d))
+        assert len(u) == len(w) == len(d) > 0
+        assert (U is None or sq(u) <= U**2) and (W is None or sq(w) <= W**2)
         assert R >= 0 and sq(d) <= R**2
         c = scale(1 / C, sub(sub(d, scale(P, u)), scale(Q, w)))
         v = [
@@ -67,8 +76,9 @@ def envelope(t, h):
     mid = [a + b for a, b in zip(t, t[1:])]
 
     def radius(i, j, left, right, old=False):
-        a = 2 * t[i] - (h[i - 1] if left else 0)
-        b = 2 * t[j] + (h[j] if right else 0)
+        # A singleton side in the split audit uses a virtual endpoint at offset zero.
+        a = 2 * t[i] - (h[i - 1] if left and i > 0 else 0)
+        b = 2 * t[j] + (h[j] if right and j < len(h) else 0)
         if left and right and b - a < 15 * US:
             return -1
         m = bisect_right(mid, (a + b) // 2, i, j) if left and right and not old else j

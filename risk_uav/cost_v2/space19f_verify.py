@@ -50,10 +50,8 @@ def grids():
         for i in range(len(h)):
             for j in range(i + 1, len(h) + 1):
                 for l, r in product((False, True), repeat=2):
-                    if (l and i == 0) or (r and j == len(h)):
-                        continue
-                    e = F(h[i - 1], 2 * US) if l else F(0)
-                    f = F(h[j], 2 * US) if r else F(0)
+                    e = F(h[i - 1], 2 * US) if l and i else F(0)
+                    f = F(h[j], 2 * US) if r and j < len(h) else F(0)
                     H = [F(d, US) for d in h[i:j]]
                     z = exact(H, e, f, 30 if l else None, 30 if r else None)
                     assert R(i, j, l, r) == (-1 if z is None else z[0] * US**2)
