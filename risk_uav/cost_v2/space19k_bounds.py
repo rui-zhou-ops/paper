@@ -69,6 +69,25 @@ def spin(n):
     return [(n, s, counts[s], too_strong[s]) for s in range(1, n)]
 
 
+def limits():
+    # Distinct inclusion-minimal sets at one optimum. Integer millimetres.
+    x = (0, 3000, 5960, 8860, 11840)
+    y = [v + e for v, e in zip(x, (-10, 10, 10, -10, 10))]
+    assert max(abs(a - b) for a, b in zip(x, y)) == 10
+    assert max(abs(a - b) for a, b in zip(x, x[1:])) == 3000
+    second = lambda z: [a - 2 * b + c for a, b, c in zip(z, z[1:], z[2:])]
+    assert max(map(abs, second(x))) == 80
+    assert y[1] - y[0] - 3000 == 2 * 10
+    assert second(y)[-1] - 80 == 4 * 10
+    assert all(abs(y[i] - y[j]) <= 3000 * (j - i) for j in (3, 4) for i in range(2, j))
+    # Plug-in bounds for E=10 mm, B1 and H at most one, r=18.
+    from fractions import Fraction as F
+
+    assert 10 * F(10, 17**2) * (2 + F(4, 17)) < F(78, 100)
+    assert 10 * F(2, 16) > 1 and 10 * F(10, 17**2) * (9 + F(4, 17)) > 1
+    print("PASS simultaneous pair and triple, 18-position bound")
+
+
 def weights():
     checked = failures = 0
     for k in [*range(1, 513), 1023, 2047, 4095]:
@@ -118,6 +137,7 @@ def weights():
 if __name__ == "__main__":
     if not __debug__:
         raise ValueError("Enable assertions")
+    limits()
     weights()
     data = [row for n in range(4, 14) for row in spin(n)]
     print(
