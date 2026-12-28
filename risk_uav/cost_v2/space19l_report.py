@@ -140,6 +140,22 @@ def summary(X, lock, out):
             dict(method=name, round1_ns=t, round2_ns="", round3_ns="", median_ns="")
         )
     out.mkdir(exist_ok=True)
+    joint = []
+    for group, L in groups.items():
+        both = sum(x["k"] < x["k0"] and x["W"] < x["w"] for x in L)
+        k = sum(x["k"] < x["k0"] for x in L)
+        w = sum(x["W"] < x["w"] for x in L)
+        joint.append(
+            dict(
+                group=group,
+                count=len(L),
+                both=both,
+                size_only=k - both,
+                window_only=w - both,
+                neither=len(L) - k - w + both,
+            )
+        )
+    save(out / "overlap.csv", joint)
     for f, data in [("windows", result), ("ratios", ratios), ("time", times)]:
         save(out / (f + ".csv"), data)
 

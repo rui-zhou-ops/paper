@@ -49,6 +49,14 @@ def main():
             assert int(z["median_ns"]) == median(
                 int(z["round" + str(j) + "_ns"]) for j in range(1, 4)
             )
+    for z in table("space19l/overlap.csv"):
+        b, k, w, n = [
+            int(z[q]) for q in ("both", "size_only", "window_only", "neither")
+        ]
+        assert b + k + w + n == int(z["count"])
+        assert b + w == int(win[z["group"], "ref"]["shorter"])
+        if z["group"] == "all":
+            assert (b, k, w, n) == (69, 18, 19, 1035)
     for z in table("space19l/odd.csv"):
         assert sum(int(z[key]) for key in ("finite", "infinite", "unknown")) == int(
             z["positive"]
