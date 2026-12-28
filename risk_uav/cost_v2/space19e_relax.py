@@ -27,7 +27,7 @@ from space19d_bench import (
 )
 
 
-def propose(P, y, S, cap, audit=False):
+def propose(P, y, S, cap, audit=False, interior=False):
     # Fixed selected radii. Minimize the maximum distance at the complement.
     n = len(y)
     B, r = stencils(np.array(P.h) / US, 30, 8)
@@ -45,7 +45,7 @@ def propose(P, y, S, cap, audit=False):
         shape=(3 * (n + len(r)), 2 * n + 1),
     )
     radii = np.zeros(n)
-    radii[list(S)] = cap / US
+    radii[list(S)] = (cap - 0.5 if interior else cap) / US
     rhs = np.column_stack(
         [np.r_[radii, r], np.vstack([y[0] - y, np.zeros((len(r), 2))])]
     ).ravel()

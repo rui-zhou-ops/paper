@@ -19,6 +19,7 @@ from space19e_eval import (
 from space19e_relax import propose, IntegerProof, US
 from space19d_algo import sq
 from math import isqrt
+from time import perf_counter
 
 
 def conditional(P, S, cap, w):
@@ -70,6 +71,7 @@ def main(root, dest, out):
     tab = runs[0]
     methods = ["D0", "B1", "B3"]
     rows = []
+    elapsed = 0.0
     for p, site, mix, y, h in paths(root):
         r = d.loc[p]
         for m in methods[:2]:
@@ -106,6 +108,14 @@ def main(root, dest, out):
         impossible = L - u >= 1000
         assert not (reach and impossible)
         assert not reach or good
+        recovered = False
+        if not reach and not impossible:
+            start = perf_counter()
+            bound, flag = propose(P, y, S, u + 1, interior=True)
+            recovered = flag == "locked" and bound - l < 1000
+            elapsed += perf_counter() - start
+            assert flag != "locked" or L <= bound
+            assert not recovered or good
         rows.append(
             dict(
                 path=p,
@@ -118,6 +128,9 @@ def main(root, dest, out):
                 proved=int(reach),
                 impossible=int(impossible),
                 unknown=int(not reach and not impossible),
+                midpoint_proved=int(recovered),
+                remaining=int(not reach and not impossible and not recovered),
+                unlocked_blocked=int(why == "unlocked" and impossible),
                 blocked_on_good=int(good and impossible),
                 no_locked_cert=int(L - l >= 1000),
             )
@@ -170,7 +183,7 @@ def main(root, dest, out):
             lineterminator="\n",
             float_format="%.12g",
         )
-    print(cond[0])
+    print(cond[0], "midpoint seconds", elapsed)
 
 
 if __name__ == "__main__":
