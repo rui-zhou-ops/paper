@@ -168,7 +168,7 @@ def search(tag, N, S, ok, nopairs, step):
     return best, W, "ordered", opts
 
 
-def solve(tag, y, h, t=1000):
+def solve(tag, y, h, t=1000, *, lazy=None):
     if tag.startswith("G"):
         assert t == 1000
         e = control(tag, y, h)
@@ -221,7 +221,7 @@ def solve(tag, y, h, t=1000):
         phase = name
 
     def nopairs():
-        if lo < target:
+        if lo < target or (lazy is not None and len(S) > 3):
             return False
 
         def check(i, j, margin):
@@ -255,7 +255,7 @@ def solve(tag, y, h, t=1000):
             b = a + 1
         else:
             z["cones"] += 1
-            q = local(y, h, K)
+            q = local(y, h, K) if lazy is None else lazy(P, y, h, K, lo - target, z)
             a, b = (1000 * q[0], 1000 * q[1]) if q else (0, 10**18)
         if U - a >= target and lo - b < target:
             z["fine"] += 1
