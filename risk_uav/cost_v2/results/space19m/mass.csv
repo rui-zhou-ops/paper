@@ -1,0 +1,13 @@
+group,condition,count,nonzero,any,sine
+eligible,any,568,528,527,528
+eligible,reducible,87,67,66,67
+hard,any,113,99,99,99
+hard,reducible,17,15,15,15
+08,any,76,71,70,71
+08,reducible,18,15,14,15
+09,any,215,202,202,202
+09,reducible,29,23,23,23
+10,any,185,172,172,172
+10,reducible,27,19,19,19
+13,any,92,83,83,83
+13,reducible,13,10,10,10

@@ -1,0 +1,6 @@
+group,positive,finite,infinite,unknown,witness,excluded,unresolved,disjoint,overlap,cases,remote_only,Xin,Xin_max_loss_nm_ceiling,Xout,Xout_max_loss_nm_ceiling
+all,1018,490,528,0,89,14,0,5,1,6,5,76,985298,77,985298
+08,130,59,71,0,18,0,0,0,0,0,0,18,882489,18,882489
+09,391,189,202,0,30,5,0,1,1,2,1,25,985298,26,985298
+10,319,147,172,0,27,6,0,3,0,3,3,21,701593,21,701593
+13,178,95,83,0,14,3,0,1,0,1,1,12,959766,12,959766
