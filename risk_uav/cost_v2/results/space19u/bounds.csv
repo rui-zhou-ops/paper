@@ -1,0 +1,9 @@
+group,n,measure,lo_nm,hi_nm
+all,568,loss,14525815,14525816
+all,568,incr,74329,74330
+miss,22,loss,507037,507038
+miss,22,incr,1429952,1429953
+gain,17,loss,464122,464127
+gain,17,incr,2203539,2203540
+hit,65,loss,120118,120119
+hit,65,incr,42034,42036
