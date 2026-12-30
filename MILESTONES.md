@@ -118,6 +118,7 @@
 | 2026-12-30 15:17–15:37 | 固定机位第十九阶段 19S · [数学审查与窗口评分分离](risk_uav/cost_v2/SPACE19S.md) | [a3fdfd3](https://github.com/rui-zhou-ops/paper/commit/a3fdfd3fcb06ec68921680f29062ea78cd3fe211) · 五点同分异判，命题 14 单片取等而最优合计评分占比趋零，23 个有理构造。保留 19R2，55 页重编，未投稿。 |
 | 2026-12-30 15:51–16:04 | 固定机位第十九阶段 19S2 · [两版合并复核](risk_uav/cost_v2/SPACE19S2.md) | [db9a7b3](https://github.com/rui-zhou-ops/paper/commit/db9a7b39afbfebdccf7c30911bb81f719a88cbff) · 式（S14）对称有限最小值与偶数长度严格改善、规则网格单片公式、Chalmers 1976 原文核查。57 页重编，保留旧版，未做实验，未投稿。 |
 | 2026-12-30 15:44–16:12 | 固定机位第十九阶段 19T · [最优单片与有限最坏倍数](risk_uav/cost_v2/SPACE19T.md) | [79c17b1](https://github.com/rui-zhou-ops/paper/commit/79c17b1df68a2e23481b322050ae63f1c1c203aa) · 命题 14 复推，定理 15、16 与反例。单片证出 65/87，双路验证无未决。合入 19S2，62 页重编，未投稿。 |
+| 2026-12-30 16:08–16:23 | 固定机位第十九阶段 19T2 · [19S2 与 19T 合并复审](risk_uav/cost_v2/SPACE19T2.md) | [3241024](https://github.com/rui-zhou-ops/paper/commit/32410249251cb9deb101d83c2d9ddda2eb9b0f7d) · 式（S14）原界保留，另证奇数长度自由最优对唯一，偶数增益为三次倒数阶。无新实验，65 页解包重编，未投稿。 |
 
 ## 从仓库根目录运行
 
