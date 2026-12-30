@@ -1,0 +1,7 @@
+bal=77 both=75 exact=5 free=82 inside=83 miss=5 outer=4 outside_bal=1 recovered=2 true=87
+lower,upper,count
+0,0,1
+6,6,1
+24,24,1
+44,44,1
+106,106,1
