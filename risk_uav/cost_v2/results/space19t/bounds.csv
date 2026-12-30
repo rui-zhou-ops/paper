@@ -1,0 +1,10 @@
+group,metric,n,median_lower_nm,median_upper_nm
+all,true,568,10730404,10731405
+all,loss,568,16423559,16423560
+all,gap,568,200956,201957
+hit,true,65,119307,120308
+hit,loss,65,323203,323204
+hit,gap,65,41999,43000
+miss,true,22,463483,464484
+miss,loss,22,4589735,4589736
+miss,gap,22,3825894,3826896
