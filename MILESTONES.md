@@ -123,6 +123,7 @@
 | 2026-12-30 16:48–17:11 | 固定机位第十九阶段 19U2 · [合并复核与偶数收益下界](risk_uav/cost_v2/SPACE19U2.md) | [28df649](https://github.com/rui-zhou-ops/paper/commit/28df649b44f3634432cec159f8b9846f23843b3a) · 奇数唯一、非零漂移放宽严格，偶数收益乘 k³ 的下极限至少 2/3。封存结果核对 17、1、4。无新实验，68 页作者版独立重编，早期原文未闭合。 |
 | 2026-12-30 17:20–17:40 | 固定机位第十九阶段 19V · [定理 16 最优附加量及外扩核查](risk_uav/cost_v2/SPACE19V.md) | [7f2bc4a](https://github.com/rui-zhou-ops/paper/commit/7f2bc4a3f478bc02674c32aaf9d1c9096e4dff6f) · 逐点与中央常数闭合，中央共同上确界 1/2。五例最小外扩 0、6、24、44、106。无新道路求解，70 页重编，未投稿。 |
 | 2026-12-30 17:17–17:43 | 固定机位第十九阶段 19V2 · [偶数权长首项与合并复核](risk_uav/cost_v2/SPACE19V2.md) | [f186dc7](https://github.com/rui-zhou-ops/paper/commit/f186dc72436e20a8b58aae4aaaec481634d6ff16) · 固定漂移差额、偶数改善系数 20/27 和定理 16 第二种解析检验，复核五例最小外扩。无新实验，作者稿 74 页重编一致，两篇早期原文待核。 |
+| 2026-12-30 17:47–18:07 | 固定机位第十九阶段 19W · [一致余项、反证与合并复核](risk_uav/cost_v2/SPACE19W.md) | [adbe16a](https://github.com/rui-zhou-ops/paper/commit/adbe16a693109c377961cd58c00ed185fa453a31) · 式（S14）偶数改善余项 O(k⁻⁴)，定理 16 中段短证，固定实例的极小不可行系统等价。71 页重编一致，无新实验，早期原文与外部数学审阅待办。 |
 
 ## 从仓库根目录运行
 
